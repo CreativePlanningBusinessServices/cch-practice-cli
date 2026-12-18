@@ -9,6 +9,7 @@ fn add_args(alias: &str) -> AddArgs {
         integrator_key: "integrator".into(),
         redirect_uri: "https://localhost:8765/callback".into(),
         scopes: account::DEFAULT_SCOPES.into(),
+        relay_port: authcode::DEFAULT_PORT,
         paste: false,
     }
 }

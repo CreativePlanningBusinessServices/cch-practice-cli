@@ -37,26 +37,57 @@ You need three things from CCH Axcess, plus a login:
 | Value | Where it comes from |
 | --- | --- |
 | Client id and client secret | The OAuth client application your firm registered in CCH Axcess |
-| Redirect URI | The redirect URI registered on that client application, character for character |
+| Redirect URI | One registered on that client application (see below) |
 | Integrator key | Your firm's subscription key from the [developer portal](https://developers.cchaxcess.com) |
 
 ```bash
-cch-practice-cli account add prod --client-id <clientId> --redirect-uri <redirectUri>
+cch-practice-cli account add prod --client-id <clientId>
 cch-practice-cli account test
 ```
 
 `account add` prompts for the client secret and the integrator key (or reads
 `CCH_PRACTICE_CLI_CLIENT_SECRET` and `CCH_PRACTICE_CLI_INTEGRATOR_KEY`); they are never
-command-line flags. It then opens the CCH Axcess login page and exchanges the resulting
-authorization code for tokens:
+command-line flags. It then opens the CCH Axcess login page, catches the redirect and
+exchanges the authorization code for tokens.
 
-- When the redirect URI points at this machine (`localhost`, `127.0.0.1` or
-  `redirect.localtest.me`, over `http` or `https`), the CLI listens on that port and
-  finishes on its own. An `https` loopback URI is served with a throwaway self-signed
-  certificate, so the browser shows a warning you have to click through.
-- For any other redirect URI, or with `--paste`, the browser ends up on that URI (the
-  page may fail to load). Copy the full URL from the address bar and paste it into the
+The redirect URI must be one registered on the client application, matched exactly
+(letter case aside):
+
+- **Default:** `http://localhost:8899/callback`. Change the port with `--port` and
+  register that URL instead.
+- **Another URL on this machine:** `--redirect-uri` with `localhost`, `127.0.0.1` or
+  `redirect.localtest.me`, over `http` or `https`. The CLI listens on exactly that URL.
+  An `https` one is served with a throwaway self-signed certificate, so the browser
+  shows a warning you have to click through.
+- **A relay page:** see below.
+- **`--paste`:** no listener. Copy the URL the browser ends on and paste it into the
   terminal.
+
+### Callback through a relay page
+
+When nobody can add a localhost URL to the client application but one of its registered
+redirect URIs is a page you control (for example the callback of another integration
+that shares the application), pass that URL:
+
+```bash
+cch-practice-cli account add prod --client-id <clientId> \
+  --redirect-uri 'https://example.com/oauth/callback?app=1'
+```
+
+The CLI sends that URL as `redirect_uri` in both the authorize request and the token
+exchange, and listens on `http://localhost:<port>/callback`. The relay page has one job:
+send the browser on to `http://localhost:<port>/callback` with the same query string CCH
+sent it (`code` and `state`, or `error` and `error_description`). Every login the CLI
+starts has a `state` beginning with `cli-`, so a page that is also a live integration's
+callback can relay only those and handle the rest as before. Keep the relay target
+hard-coded; taking it from a query parameter would make the page an open redirector.
+This is the same convention `salesforce-cli` uses. `--paste` still works through a
+relay: the browser lands on the localhost URL whether or not anything is listening.
+
+The relay must not exchange the code itself. A code is single-use, and exchanging it
+would also replace whatever refresh token the other integration has stored.
+
+`--redirect-uri` accepts any https URL, or http on this machine only.
 
 `--scope` overrides the requested scopes. The default is
 `openid offline_access IDInfo CCHAxcess_Profile CCHAxcess_data_writeaccess`;

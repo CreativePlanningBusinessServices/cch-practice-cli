@@ -103,6 +103,24 @@ fn account_list_is_empty_on_a_fresh_machine() {
 }
 
 #[test]
+fn account_add_rejects_a_cleartext_remote_redirect_uri_before_asking_for_secrets() {
+    cli()
+        .args([
+            "account",
+            "add",
+            "prod",
+            "--client-id",
+            "cid",
+            "--redirect-uri",
+            "http://relay.example.com/callback",
+        ])
+        .write_stdin("")
+        .assert()
+        .code(2)
+        .stderr(predicate::str::contains("must use https"));
+}
+
+#[test]
 fn account_add_refuses_to_run_non_interactively_without_secrets() {
     cli()
         .args([

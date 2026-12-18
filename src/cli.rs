@@ -6,6 +6,7 @@ use clap::{Arg, ArgAction, ArgMatches, CommandFactory, FromArgMatches, Parser, S
 use serde_json::Value;
 
 use crate::account::{self as domain, DEFAULT_SCOPES};
+use crate::auth::authcode::{self, DEFAULT_PORT};
 use crate::catalog::{Api, ApiKind, Operation, Param, catalog};
 use crate::commands::call::CallArgs;
 use crate::commands::{
@@ -109,16 +110,19 @@ cch-practice-cli skill install --dir ~/.config/claude/skills/cch-practice-cli")]
 pub enum AccountAction {
     /// Add or overwrite an account alias by logging in; the first account added becomes the default
     #[command(
-        after_help = "Examples:\n  cch-practice-cli account add prod --client-id CLIENT_ID --redirect-uri https://localhost:8765/callback\n  cch-practice-cli account add prod --client-id CLIENT_ID --redirect-uri https://example.com/oauth/done --paste\n\nThe client id, client secret and redirect URI come from the client application registered in CCH Axcess; the integrator key is your developer-portal subscription key. Secrets are never flags: set CCH_PRACTICE_CLI_CLIENT_SECRET and CCH_PRACTICE_CLI_INTEGRATOR_KEY, or run interactively to be prompted. When the redirect URI points at this machine (localhost, 127.0.0.1 or redirect.localtest.me) the CLI catches the redirect itself; otherwise it asks you to paste the URL the browser lands on."
+        after_help = "Examples:\n  cch-practice-cli account add prod --client-id CLIENT_ID\n  cch-practice-cli account add prod --client-id CLIENT_ID --redirect-uri 'https://example.com/oauth/callback?app=1'\n  cch-practice-cli account add prod --client-id CLIENT_ID --redirect-uri https://localhost:8765/callback\n\nThe client id and client secret come from the client application registered in CCH Axcess; the integrator key is your developer-portal subscription key. Secrets are never flags: set CCH_PRACTICE_CLI_CLIENT_SECRET and CCH_PRACTICE_CLI_INTEGRATOR_KEY, or run interactively to be prompted.\n\nThe redirect URI must be registered on that client application. Without --redirect-uri it is http://localhost:<port>/callback. A --redirect-uri on this machine (localhost, 127.0.0.1 or redirect.localtest.me) is served by the CLI itself. Any other --redirect-uri is treated as a relay page: the CLI sends it to CCH but listens on http://localhost:<port>/callback, where the relay page must forward the browser with the same query string. Every login's state starts with cli- so a relay page can recognize it. --paste skips listening and reads the final URL from stdin."
     )]
     Add {
         alias: String,
         /// Client id of the OAuth client application registered in CCH Axcess
         #[arg(long = "client-id")]
         client_id: String,
-        /// Redirect URI exactly as registered on that client application
+        /// Redirect URI exactly as registered on that client application (default: the localhost callback on --port)
         #[arg(long = "redirect-uri")]
-        redirect_uri: String,
+        redirect_uri: Option<String>,
+        /// Local port for the default redirect URI, and for the listener a relay page forwards to
+        #[arg(long, default_value_t = DEFAULT_PORT)]
+        port: u16,
         /// Space-separated OAuth scopes to request
         #[arg(long, default_value = DEFAULT_SCOPES)]
         scope: String,
@@ -325,9 +329,15 @@ async fn dispatch_account(cli: &Cli, action: &AccountAction) -> Result<Value, Cl
             alias,
             client_id,
             redirect_uri,
+            port,
             scope,
             paste,
         } => {
+            // Checked before prompting for secrets, so a bad value fails fast.
+            let redirect_uri = match redirect_uri {
+                Some(given) => authcode::validate_redirect_uri(given)?,
+                None => authcode::default_redirect_uri(*port),
+            };
             let args = account::AddArgs {
                 alias: alias.clone(),
                 client_id: client_id.clone(),
@@ -336,8 +346,9 @@ async fn dispatch_account(cli: &Cli, action: &AccountAction) -> Result<Value, Cl
                     "CCH_PRACTICE_CLI_INTEGRATOR_KEY",
                     "Integrator key",
                 )?,
-                redirect_uri: redirect_uri.clone(),
+                redirect_uri,
                 scopes: scope.clone(),
+                relay_port: *port,
                 paste: *paste,
             };
             account::add(&config_path, &KeyringStore, &reqwest::Client::new(), &args).await

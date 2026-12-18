@@ -198,6 +198,7 @@ async fn login_flow_catches_the_loopback_redirect_and_exchanges_the_code() {
             client_secret: "s3cret",
             redirect_uri: &redirect_uri,
             scopes: "openid offline_access",
+            relay_port: DEFAULT_PORT,
             paste: false,
         },
         act_as_browser,
@@ -255,6 +256,7 @@ async fn login_without_a_refresh_token_is_rejected_with_the_scope_hint() {
             client_secret: "s3cret",
             redirect_uri: &redirect_uri,
             scopes: "openid",
+            relay_port: DEFAULT_PORT,
             paste: false,
         },
         act_as_browser,
@@ -264,4 +266,67 @@ async fn login_without_a_refresh_token_is_rejected_with_the_scope_hint() {
         panic!("expected an auth error");
     };
     assert!(message.contains("offline_access"));
+}
+
+#[tokio::test]
+async fn login_through_a_relay_page_listens_on_localhost_but_exchanges_with_the_relay_uri() {
+    let server = MockServer::start().await;
+    Mock::given(method("POST"))
+        .and(path("/connect/token"))
+        .and(body_string_contains("code=relayed-code"))
+        .and(body_string_contains(
+            "redirect_uri=https%3A%2F%2Frelay.example.com%2Fscriptlet.nl%3Fscript%3D1%26deploy%3D1",
+        ))
+        .respond_with(ResponseTemplate::new(200).set_body_json(serde_json::json!({
+            "access_token": "relay-access", "expires_in": 3600, "refresh_token": "relay-refresh",
+        })))
+        .expect(1)
+        .mount(&server)
+        .await;
+
+    let relay_port = std::net::TcpListener::bind(("127.0.0.1", 0))
+        .unwrap()
+        .local_addr()
+        .unwrap()
+        .port();
+    let authorize_url = format!("{}/connect/authorize", server.uri());
+    let token_url = format!("{}/connect/token", server.uri());
+
+    // Stands in for the browser and the relay page together: the relay page receives the
+    // redirect and forwards the same query string to the CLI's localhost listener.
+    let act_as_browser_and_relay = |opened_url: &str| {
+        let opened = url::Url::parse(opened_url).unwrap();
+        let params: std::collections::HashMap<String, String> =
+            opened.query_pairs().into_owned().collect();
+        assert_eq!(
+            params["redirect_uri"],
+            "https://relay.example.com/scriptlet.nl?script=1&deploy=1"
+        );
+        assert!(params["state"].starts_with("cli-"));
+        let relayed_url = format!(
+            "http://localhost:{relay_port}/callback?code=relayed-code&state={}",
+            params["state"]
+        );
+        tokio::spawn(async move {
+            let _ = reqwest::get(&relayed_url).await;
+        });
+    };
+
+    let token = run_login_flow(
+        &reqwest::Client::new(),
+        &LoginRequest {
+            authorize_url: &authorize_url,
+            token_url: &token_url,
+            client_id: "client-123",
+            client_secret: "s3cret",
+            redirect_uri: "https://relay.example.com/scriptlet.nl?script=1&deploy=1",
+            scopes: "openid offline_access",
+            relay_port,
+            paste: false,
+        },
+        act_as_browser_and_relay,
+    )
+    .await
+    .unwrap();
+    assert_eq!(token.refresh_token.as_deref(), Some("relay-refresh"));
 }

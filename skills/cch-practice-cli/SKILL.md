@@ -68,7 +68,7 @@ Operation names are the portal's own, kebab-cased, so they are long
 ## Bootstrap (once per machine)
 
 ```bash
-cch-practice-cli account add prod --client-id <clientId> --redirect-uri <registered redirect URI>
+cch-practice-cli account add prod --client-id <clientId> [--redirect-uri <registered URI>]
 cch-practice-cli account test        # fetches the signed-in user's staff profile
 ```
 
@@ -76,13 +76,18 @@ cch-practice-cli account test        # fetches the signed-in user's staff profil
 `$CCH_PRACTICE_CLI_CLIENT_SECRET` and `$CCH_PRACTICE_CLI_INTEGRATOR_KEY`. They are never
 flags. It then opens the CCH Axcess login in a browser.
 
-- **Client id, client secret, redirect URI:** from the OAuth client application the firm
-  registered in CCH Axcess. The redirect URI must match the registered one exactly.
+- **Client id and client secret:** from the OAuth client application the firm registered
+  in CCH Axcess.
 - **Integrator key:** the firm's subscription key from the developer portal.
-- If the redirect URI is `localhost`, `127.0.0.1` or `redirect.localtest.me`, the CLI
-  listens there and finishes by itself (an `https` one shows a certificate warning:
-  proceed). For any other URI, or with `--paste`, copy the URL the browser lands on
-  and paste it into the terminal.
+- **Redirect URI:** must be registered on that application, matched exactly. The default
+  is `http://localhost:8899/callback` (`--port` changes the port). A `--redirect-uri` on
+  `localhost`, `127.0.0.1` or `redirect.localtest.me` is served by the CLI itself (an
+  `https` one shows a certificate warning: proceed).
+- **Relay page:** any other `--redirect-uri` is a page that must forward the browser to
+  `http://localhost:<port>/callback` with the same query string. CLI logins carry a
+  `state` starting with `cli-` so the page can tell them apart. Use this when the only
+  registered URI belongs to another integration.
+- **`--paste`:** copy the URL the browser ends on and paste it into the terminal.
 
 The first account added is the default; select another with `--account <alias>` or
 `$CCH_PRACTICE_ACCOUNT`. The login is per person: calls act as the user who logged in,

@@ -11,6 +11,14 @@ use crate::auth::{TokenProvider, TokenResponse, now_epoch};
 use crate::error::CliError;
 use crate::secrets::{AccountSecrets, CachedToken, SecretStore};
 
+/// Port of the default redirect URI, and of the listener a relay page forwards to.
+pub const DEFAULT_PORT: u16 = 8899;
+
+/// Every login's `state` starts with this so a callback page shared with another integration can
+/// tell the CLI's redirects apart and forward them to the loopback listener instead of handling
+/// them itself.
+pub const STATE_PREFIX: &str = "cli-";
+
 /// What the interactive login needs from the account being added.
 pub struct LoginRequest<'request> {
     pub authorize_url: &'request str,
@@ -19,13 +27,50 @@ pub struct LoginRequest<'request> {
     pub client_secret: &'request str,
     pub redirect_uri: &'request str,
     pub scopes: &'request str,
-    /// Skip the loopback listener even when the redirect URI points at this machine.
+    /// Port to listen on when `redirect_uri` is a relay page rather than this machine.
+    pub relay_port: u16,
+    /// Read the redirected URL from stdin instead of listening for it.
     pub paste: bool,
 }
 
+/// The redirect URI used when the account names none.
+#[must_use]
+pub fn default_redirect_uri(port: u16) -> String {
+    format!("http://localhost:{port}/callback")
+}
+
+/// Checks a `--redirect-uri` value: https anywhere, plain http only on this machine.
+///
+/// # Errors
+///
+/// Returns [`CliError::Usage`] if the value is not an http(s) URL, or is plain http to another
+/// host, where the authorization code would travel in cleartext.
+pub fn validate_redirect_uri(raw: &str) -> Result<String, CliError> {
+    let candidate = raw.trim();
+    let parsed = url::Url::parse(candidate).map_err(|parse_error| {
+        CliError::Usage(format!(
+            "invalid --redirect-uri {candidate:?}: {parse_error}"
+        ))
+    })?;
+    match parsed.scheme() {
+        "https" => Ok(candidate.to_string()),
+        "http" if loopback::loopback_target(candidate).is_some() => Ok(candidate.to_string()),
+        "http" => Err(CliError::Usage(format!(
+            "--redirect-uri {candidate:?} must use https: the authorization code would travel in cleartext"
+        ))),
+        other => Err(CliError::Usage(format!(
+            "--redirect-uri {candidate:?} must be an http(s) URL, not {other}"
+        ))),
+    }
+}
+
 /// Interactive login: hands the authorize URL to `open_url` (the caller opens a browser), then
-/// catches the redirect with a one-shot loopback listener when the registered redirect URI
-/// points at this machine, or reads the pasted redirect URL otherwise.
+/// catches the redirect with a one-shot loopback listener, or reads the pasted redirect URL.
+///
+/// The listener serves the redirect URI itself when that points at this machine. Otherwise the
+/// redirect URI is a relay page, expected to forward the browser to
+/// `http://localhost:<relay_port>/callback` with the same query string, and the listener waits
+/// there.
 ///
 /// # Errors
 ///
@@ -38,7 +83,7 @@ pub async fn run_login_flow(
     request: &LoginRequest<'_>,
     open_url: impl Fn(&str),
 ) -> Result<TokenResponse, CliError> {
-    let state = random_hex(32);
+    let state = login_state();
     let url = build_authorize_url(
         request.authorize_url,
         request.client_id,
@@ -47,18 +92,29 @@ pub async fn run_login_flow(
         &state,
     )?;
 
+    // Bind before opening the browser: a busy port must fail up front, and a fast single-sign-on
+    // redirect must find the socket already listening.
+    let listener = if request.paste {
+        None
+    } else {
+        let target = loopback::loopback_target(request.redirect_uri)
+            .unwrap_or_else(|| loopback::relay_target(request.relay_port));
+        Some((
+            loopback::bind_redirect_listener(&target).await?,
+            target.port,
+        ))
+    };
+
     eprintln!("Open this URL to log in (or it will open automatically):\n{url}");
     open_url(&url);
 
-    let listen_target = if request.paste {
-        None
-    } else {
-        loopback::loopback_target(request.redirect_uri)
-    };
-    let code = match listen_target {
-        Some(target) => {
-            loopback::listen_for_redirect(&target, |query| parse_callback_query(query, &state))
-                .await?
+    let code = match listener {
+        Some((redirect_listener, port)) => {
+            eprintln!("Waiting for the OAuth redirect on local port {port} …");
+            loopback::wait_for_redirect(redirect_listener, |query| {
+                parse_callback_query(query, &state)
+            })
+            .await?
         }
         None => loopback::read_pasted_redirect(|query| parse_callback_query(query, &state))?,
     };
@@ -132,6 +188,10 @@ fn parse_callback_query(query: &str, expected_state: &str) -> Result<String, Cli
         return Err(CliError::Auth("state mismatch — retry the login".into()));
     }
     lookup("code").ok_or_else(|| CliError::Auth("no authorization code in callback".into()))
+}
+
+fn login_state() -> String {
+    format!("{STATE_PREFIX}{}", random_hex(32))
 }
 
 fn random_hex(length: usize) -> String {
@@ -341,6 +401,35 @@ mod tests {
         assert_eq!(params["redirect_uri"], "https://localhost:8765/callback");
         assert_eq!(params["scope"], "openid offline_access");
         assert_eq!(params["state"], "deadbeef");
+    }
+
+    #[test]
+    fn login_state_carries_the_cli_prefix_so_a_relay_can_recognise_it() {
+        let state = login_state();
+        assert!(state.starts_with(STATE_PREFIX), "{state}");
+        assert_eq!(state.len(), STATE_PREFIX.len() + 32);
+        assert_ne!(state, login_state());
+    }
+
+    #[test]
+    fn redirect_uri_must_be_https_unless_it_is_this_machine() {
+        assert_eq!(default_redirect_uri(8899), "http://localhost:8899/callback");
+        assert_eq!(
+            validate_redirect_uri(" https://relay.example.com/cb?script=1 ").unwrap(),
+            "https://relay.example.com/cb?script=1"
+        );
+        assert!(validate_redirect_uri("http://localhost:8899/callback").is_ok());
+        assert!(validate_redirect_uri("http://127.0.0.1/cb").is_ok());
+        for rejected in [
+            "http://relay.example.com/cb",
+            "myapp://callback",
+            "not a url",
+        ] {
+            assert!(
+                matches!(validate_redirect_uri(rejected), Err(CliError::Usage(_))),
+                "{rejected}"
+            );
+        }
     }
 
     #[test]

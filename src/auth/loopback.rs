@@ -28,9 +28,8 @@ pub(crate) struct LoopbackTarget {
     pub path: String,
 }
 
-/// A registered redirect URI the CLI can serve: `http` or `https` on a host that resolves to this
-/// machine. Any other URI (a real web page, another system's endpoint) returns `None`, and the login
-/// falls back to pasting the redirected URL.
+/// A registered redirect URI the CLI can serve itself: `http` or `https` on a host that resolves
+/// to this machine. Any other URI (a relay page on another system) returns `None`.
 pub(crate) fn loopback_target(redirect_uri: &str) -> Option<LoopbackTarget> {
     let parsed = url::Url::parse(redirect_uri).ok()?;
     let tls = match parsed.scheme() {
@@ -50,24 +49,51 @@ pub(crate) fn loopback_target(redirect_uri: &str) -> Option<LoopbackTarget> {
     })
 }
 
-pub(crate) async fn listen_for_redirect<CallbackValue>(
+/// Where the CLI listens when the registered redirect URI is a page elsewhere that relays the
+/// browser back to this machine.
+pub(crate) fn relay_target(port: u16) -> LoopbackTarget {
+    LoopbackTarget {
+        tls: false,
+        host: "localhost".into(),
+        port,
+        path: "/callback".into(),
+    }
+}
+
+/// A bound socket waiting for the OAuth redirect.
+pub(crate) struct RedirectListener {
+    listener: TcpListener,
+    acceptor: Option<TlsAcceptor>,
+    path: String,
+}
+
+pub(crate) async fn bind_redirect_listener(
     target: &LoopbackTarget,
-    parse_query: impl Fn(&str) -> Result<CallbackValue, CliError>,
-) -> Result<CallbackValue, CliError> {
+) -> Result<RedirectListener, CliError> {
     let acceptor = if target.tls {
         Some(build_loopback_tls_acceptor(&target.host)?)
     } else {
         None
     };
-    let listener = bind_callback_listener(target.port).await?;
-    eprintln!(
-        "Waiting for the OAuth redirect on local port {} …",
-        target.port
-    );
+    Ok(RedirectListener {
+        listener: bind_callback_listener(target.port).await?,
+        acceptor,
+        path: target.path.clone(),
+    })
+}
 
+pub(crate) async fn wait_for_redirect<CallbackValue>(
+    redirect_listener: RedirectListener,
+    parse_query: impl Fn(&str) -> Result<CallbackValue, CliError>,
+) -> Result<CallbackValue, CliError> {
     match tokio::time::timeout(
         LOGIN_FLOW_TIMEOUT,
-        accept_callback(&listener, acceptor.as_ref(), &target.path, &parse_query),
+        accept_callback(
+            &redirect_listener.listener,
+            redirect_listener.acceptor.as_ref(),
+            &redirect_listener.path,
+            &parse_query,
+        ),
     )
     .await
     {

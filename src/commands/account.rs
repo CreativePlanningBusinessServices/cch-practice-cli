@@ -19,6 +19,8 @@ pub struct AddArgs {
     pub integrator_key: String,
     pub redirect_uri: String,
     pub scopes: String,
+    /// Port the login listens on when `redirect_uri` is a relay page.
+    pub relay_port: u16,
     pub paste: bool,
 }
 
@@ -44,6 +46,7 @@ pub async fn add(
             client_secret: &args.client_secret,
             redirect_uri: &args.redirect_uri,
             scopes: &args.scopes,
+            relay_port: args.relay_port,
             paste: args.paste,
         },
         |authorize_url| {
