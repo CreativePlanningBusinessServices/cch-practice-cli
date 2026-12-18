@@ -104,15 +104,22 @@ with that user's CCH Axcess permissions.
 - **Most operations key on a GUID, not the client id.** Get `ClientGuid` from a client
   search or from the recent-clients list (below), then pass it on.
 - **Open invoices:** `cch-practice-cli billing get-open-invoices --data '{"ClientGuid":"<guid>","PageIndex":1,"PageSize":50}'`.
-- **Time entries:** `cch-practice-cli time-capture retrieves-the-transaction --data '{"Dates":["/Date(<ms>-0600)/"]}'`
-  returns one day's entries firm-wide (`<ms>` is that day's midnight UTC plus the offset
-  hours, in milliseconds). The sample body lists the other filters (staff, client,
-  status, paging); every filter is optional.
+- **Time entries:** `cch-practice-cli time-capture retrieves-the-transaction --data '{"Dates":["/Date(<ms>)/"],"StaffGuids":["<guid>"]}'`.
+  `Dates` takes one stamp per day wanted, where `<ms>` is that day's midnight UTC in
+  milliseconds with no offset suffix. A whole year of stamps for a few staff works in one
+  call. Without `StaffGuids` (or another filter from the sample body) a day is every entry
+  in the firm, which can be thousands. See "Time entries" under Gotchas before trusting
+  the dates or departments in the answer.
 - **Start a session with `account test`.** It proves the token and the integrator key in
   one call and returns the signed-in user's staff record, whose `Guid` is the
   `StaffGuid` other operations want.
 - **Lookup lists** (offices, departments, client types, service codes): `firm`, `service-code`
   and the `time-capture get-*-lookup` operations.
+- **Staff in a department:** `firm get-all-firm-departments-within-the-firm` lists the
+  departments; `staff search-for-staff --data '{"Filters":[],"PageIndex":1,"PageSize":1000,"RecordCountRequired":true}'`
+  returns each person's `Guid`, `FirmDepartmentName` and `FirmDepartmentGuid`. A page holds
+  at most 1,000 people, so keep going while `TotalRecordCount` is higher than what you
+  have. `staff get-all-staff-for-lookup` returns only `Guid` and `Name`.
 - **Paging:** the caller pages with `PageIndex` and `PageSize` in the body (or `--page-index`
   style flags on a few GETs). There is no `--all`; loop until a page comes back short.
 - **OData-style GETs** (`tax get-returns` and friends): `--filter "TaxYear eq '2025'"`
@@ -123,7 +130,9 @@ with that user's CCH Axcess permissions.
   gets-modle-view-data-for-passed-parameter` lists recent clients with `ClientGuid`,
   `ClientId` and `SubId`.
 - **Dates in older services** use the .NET form `"/Date(1735689600000-0600)/"`
-  (milliseconds since 1970 plus an offset); newer ones use ISO 8601.
+  (milliseconds since 1970 plus an offset); newer ones use ISO 8601. To read one, add its
+  own offset to the milliseconds. The offset changes with daylight time, so a fixed
+  offset puts half the year's midnight stamps on the previous day.
 - **Body sources:** `--data '<json>'`, `--data @file.json`, `--data -` (stdin). For
   non-JSON uploads use `--body-file <file> --content-type <type>` or repeatable
   `--form name=value` / `--form name=@file`.
@@ -172,6 +181,33 @@ check whether it took effect before sending it again.
   hang, and do not start the same write twice.
 - A health-check operation answering on an unlisted API shows the key reaches that API,
   not that its other operations are allowed.
+- Time entries (`time-capture retrieves-the-transaction`):
+  - A `Dates` stamp with an offset must carry the firm's own offset on that date
+    (`-0600` in winter and `-0500` in summer for a Central-time firm). Any other offset
+    returns no entries and no error. The plain `/Date(<ms>)/` form at midnight UTC avoids
+    the question.
+  - Sending several offsets for each day to cover every time zone fails on the day US
+    clocks go back (the first Sunday of November): a request holding both the `-0600` and
+    the `-0700` stamp for that day answers 500 "An error occurred while retrieving the
+    transaction details". Each stamp alone works, and so does the plain form.
+  - `StaffDepartmentName`, `StaffOfficeName` and `StaffBusinessUnitName` are the person's
+    current assignment, not the one they had on the entry's date. To follow a department
+    over time, select by `StaffGuid`.
+  - `AdjustedAmount` is the entry's WIP value and `IsBillable` separates client time
+    from firm time. `BilledAmount` is filled once the entry is invoiced, but the entry
+    carries no invoice id or invoice date. `AccountingPeriod` came back unset (year 1) on
+    every entry.
+  - Everything matching comes back in one response unless the body sends `PageIndex`
+    (from 1) and `PageSize`. `TotalRecordCount` is filled only on page 1 of a paged
+    call and is 0 otherwise.
+- `staff search-for-staff` returns whole HR records: salary, tax id, emergency contact.
+  Keep only the fields the task needs and do not save the full response.
+- No reachable operation lists a client's past invoices by date.
+  `billing get-current-balance-and-invoice-details` gives the balance and the latest
+  invoice only, `billing get-open-invoices` gives unpaid ones, and
+  `practice-invoicing invoice-lookup` (unlisted) wants invoice GUIDs you would already
+  need to have. Invoice history is in the `data-access` extract requests, which start an
+  extract job and were not tried.
 - `data-access` has one operation per data set and version (`wip-request-v1`,
   `wip-request-v2`). List a data set's versions with `api ops data-access --search <name>`.
 - `tax-v1`, `auth-login` and `auth-session` exist for completeness. Use `tax` and the
