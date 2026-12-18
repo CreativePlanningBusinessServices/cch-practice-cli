@@ -574,8 +574,7 @@ fn operation_command(api: &'static Api, operation: &'static Operation) -> clap::
         .template_params
         .iter()
         .fold(command, |command, param| {
-            let required = param.required || operation.is_path_param(param);
-            command.arg(param_arg(param, required, "path"))
+            command.arg(param_arg(param, param.required, "path"))
         });
     let command = operation
         .query_params

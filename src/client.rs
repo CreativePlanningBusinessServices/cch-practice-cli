@@ -284,9 +284,9 @@ fn resolve_url(base: &str, path: &str) -> String {
     }
 }
 
-/// CCH services disagree on the error shape (`message`, `Message`, `error.message`, an RFC 7807
-/// `title`), so the message is the first of those that exists and the whole JSON body rides
-/// along in `details`.
+/// CCH services disagree on the error shape (`message`, `Message`, `ErrorMessage`,
+/// `error.message`, an RFC 7807 `title`), so the message is the first of those that exists and
+/// the whole JSON body rides along in `details`.
 fn api_error(status: u16, raw: String) -> CliError {
     let Ok(body) = serde_json::from_str::<Value>(&raw) else {
         return CliError::Api {
@@ -304,6 +304,7 @@ fn api_error(status: u16, raw: String) -> CliError {
     let message = [
         "/message",
         "/Message",
+        "/ErrorMessage",
         "/error/message",
         "/error_description",
         "/title",
@@ -355,6 +356,10 @@ mod tests {
             (
                 r#"{"Message":"The request is invalid."}"#,
                 "The request is invalid.",
+            ),
+            (
+                r#"{"ErrorId":"27623","ErrorMessage":"No Client found","CorrelationId":"c-2"}"#,
+                "No Client found",
             ),
             (r#"{"error":{"code":"X","message":"nested"}}"#, "nested"),
             (

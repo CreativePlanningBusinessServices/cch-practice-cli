@@ -69,9 +69,9 @@ pub fn describe(
         "title": operation.title,
         "method": operation.method,
         "urlTemplate": format!("{}{}", api.base_url(api_base), operation.url_template),
-        "pathParameters": params_json(operation, &operation.template_params),
-        "queryParameters": params_json(operation, &operation.query_params),
-        "headerParameters": params_json(operation, &operation.header_params),
+        "pathParameters": params_json(&operation.template_params),
+        "queryParameters": params_json(&operation.query_params),
+        "headerParameters": params_json(&operation.header_params),
         "requestBody": operation.body,
         "sampleRequestBody": sample_body,
         "subscriptionKeyHeader": api.key_header,
@@ -140,14 +140,14 @@ fn operation_matches(operation: &Operation, text: &str) -> bool {
         })
 }
 
-fn params_json(operation: &Operation, params: &[Param]) -> Vec<Value> {
+fn params_json(params: &[Param]) -> Vec<Value> {
     params
         .iter()
         .map(|param| {
             json!({
                 "name": param.name,
                 "flag": format!("--{}", param.flag),
-                "required": param.required || operation.is_path_param(param),
+                "required": param.required,
                 "type": param.value_type,
             })
         })
@@ -157,7 +157,7 @@ fn params_json(operation: &Operation, params: &[Param]) -> Vec<Value> {
 fn example_command(api: &Api, operation: &Operation) -> String {
     let mut parts = vec![format!("cch-practice-cli {} {}", api.slug, operation.slug)];
     for param in operation.params() {
-        if param.required || operation.is_path_param(param) {
+        if param.required {
             parts.push(format!("--{} <{}>", param.flag, param.name));
         } else {
             parts.push(format!("[--{} <{}>]", param.flag, param.name));

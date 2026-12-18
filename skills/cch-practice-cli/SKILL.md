@@ -110,8 +110,13 @@ with that user's CCH Axcess permissions.
   and the `time-capture get-*-lookup` operations.
 - **Paging:** the caller pages with `PageIndex` and `PageSize` in the body (or `--page-index`
   style flags on a few GETs). There is no `--all`; loop until a page comes back short.
-- **OData-style GETs** (`tax get-returns` and friends): `--filter "TaxYear eq 2025"`,
-  plus `--orderby`, `--top`, `--skip` where the operation lists them.
+- **OData-style GETs** (`tax get-returns` and friends): `--filter "TaxYear eq '2025'"`
+  (the year is a string, and most of these reject a call with no filter), plus
+  `--orderby`, `--top`, `--skip` where the operation lists them.
+- **Client lookups by id need the sub id too.** A client is identified by `ClientId` plus
+  `SubId`; the `…-based-on-the-client-id-and-sub-id` operations take both. `client
+  gets-modle-view-data-for-passed-parameter` lists recent clients with `ClientGuid`,
+  `ClientId` and `SubId`.
 - **Dates in older services** use the .NET form `"/Date(1735689600000-0600)/"`
   (milliseconds since 1970 plus an offset); newer ones use ISO 8601.
 - **Body sources:** `--data '<json>'`, `--data @file.json`, `--data -` (stdin). For
@@ -146,8 +151,12 @@ check whether it took effect before sending it again.
   in to. Confirm creates, updates and deletes with the user first.
 - Several "get" operations are POSTs and several deletes are POSTs with a body. Trust
   the `method` in `api describe`, not the name.
-- A path parameter such as `--clientguid` is required even when the portal does not
-  mark it so.
+- Every parameter in an operation's URL template is required, in the path or in the
+  template's query string, even where the portal does not mark it so: the gateway answers
+  404 "Resource not found" without it.
+- A 401 "invalid subscription key" or a 403 naming a missing licence or scope is about
+  the firm's entitlements, not the request: the integrator key is subscribed per product
+  and CCH licences features per firm. Do not retry; tell the user which API it was.
 - A parameter named like a shared flag is prefixed with its kind: `--path-account`,
   `--query-version`. Take flag names from `api describe`, not from the parameter name.
 - Unlisted APIs whose operations the portal auto-named use method-and-path names

@@ -301,17 +301,6 @@ impl Operation {
         format!("{}&operation={}", api.portal_url(), self.portal_id)
     }
 
-    /// Whether `param` sits in the path part of the URL template (and so can never be omitted),
-    /// as opposed to the template's fixed query string.
-    #[must_use]
-    pub fn is_path_param(&self, param: &Param) -> bool {
-        let path_part = self
-            .url_template
-            .split_once('?')
-            .map_or(self.url_template.as_str(), |(path, _)| path);
-        path_part.contains(&format!("{{{}}}", param.name))
-    }
-
     /// Every parameter of the operation, in the order its flags are shown.
     pub fn params(&self) -> impl Iterator<Item = &Param> {
         self.template_params
@@ -385,13 +374,10 @@ impl Operation {
                         .template_params
                         .iter()
                         .find(|param| param.name == param_name);
-                    match param.and_then(|param| values.get(&param.flag)) {
-                        Some(value) => query.push((key.to_string(), value.clone())),
-                        None => {
-                            if let Some(required_param) = param.filter(|param| param.required) {
-                                return Err(missing_param(required_param));
-                            }
-                        }
+                    match (param, param.and_then(|param| values.get(&param.flag))) {
+                        (_, Some(value)) => query.push((key.to_string(), value.clone())),
+                        (Some(template_param), None) => return Err(missing_param(template_param)),
+                        (None, None) => {}
                     }
                 }
             }
@@ -516,7 +502,13 @@ fn parse_operation(line: &str) -> Option<Operation> {
     } else {
         field(7).to_string()
     };
+    // The portal marks few template parameters as required, but the gateway routes a request
+    // only when every one of them is present, in the path or in the template's query string:
+    // without it the call fails with 404 "Resource not found".
     let mut template_params = parse_params(field(3));
+    for param in &mut template_params {
+        param.required = true;
+    }
     let mut query_params = parse_params(field(4));
     let mut header_params = parse_params(field(5));
     make_flags_distinct([
@@ -920,6 +912,29 @@ mod tests {
             panic!("expected a usage error");
         };
         assert!(message.contains("--client-contact-guid"));
+    }
+
+    #[test]
+    fn template_parameters_in_the_query_string_are_required_too() {
+        // The portal leaves INCLUDENOSELECTION unmarked, but the gateway answers 404 without it.
+        let api = catalog().find_api("time-capture").unwrap();
+        let operation = api.find_operation("get-work-location-lookup").unwrap();
+        assert!(operation.template_params[0].required);
+        let Err(CliError::Usage(message)) =
+            operation.build_url(api, "https://api.cchaxcess.com", &BTreeMap::new(), &[])
+        else {
+            panic!("expected a usage error");
+        };
+        assert!(message.contains("--includenoselection"));
+        let url = operation
+            .build_url(
+                api,
+                "https://api.cchaxcess.com",
+                &values(&[("includenoselection", "true")]),
+                &[],
+            )
+            .unwrap();
+        assert!(url.ends_with("/TimeCapture/GetWorkLocationLookup?includeNoSel=true"));
     }
 
     #[test]
