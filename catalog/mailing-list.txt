@@ -1,0 +1,12 @@
+@|mailing-list|d5db3220a12d4a7da5a75822bcf74db4|Practice Client Mailing List||api/ClientMailing|http|IntegratorKey|sub|Practice mailing lists: the firm's lists, their recipients, and which lists a client or client contact is on.
+Add-Update-Delete-mailing-list-for-client|POST|/clientServices/managemailinglistforclient||||j|Add, Update, Delete mailing list for client
+Add-Update-Delete-mailing-list-for-client-contact|POST|/clientServices/managemailinglistforclientcontact||||j|Add, Update, Delete mailing list for client contact
+Add-Update-Delete-recipients-of-mailing-list|POST|/FAMSdkAPI/api/v1/mailinglistrecipients||||j|Add, Update, Delete recipients of mailing list
+Delete-mailing-list|POST|/firmServices/DeleteMailingList||||j
+Get-all-firm-mailing-lists|GET|/firmServices/getfirmmailinglist
+Get-firm-mailing-list-by-guid|GET|/firmServices/getfirmmailinglistbyguid||mailingListGuid
+Get-Firm-Mailing-List-Recipients|POST|/firmServices/getrecipientsformailinglist||||j
+Get-Firm-Mailing-Lists-for-client|GET|/clientServices/getmailinglistforclient||clientGuid
+Get-mailing-lists-for-client-contact|GET|/clientServices/Getmailinglistforclientcontact||CLIENTCONTACTGUID
+Insert-new-Mailing-List|POST|/firmServices/createfirmmailinglistn||||j
+Update-mailing-list|POST|/firmServices/UpdateMailingListN||||j

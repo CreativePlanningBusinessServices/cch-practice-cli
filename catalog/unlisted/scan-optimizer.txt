@@ -1,0 +1,64 @@
+@|scan-optimizer|AxcessScanOptimizerApi|WK Axcess Scan Optimizer API||scanoptimizer/api|http|Ocp-Apim-Subscription-Key|nosub|Axcess Scan Optimizer: jobs, files, forms, pages, workpapers, AutoFlow, export to tax, billing and settings.
+post-auth-access-token|POST|/auth/access-token|||ForceLogout|J
+get-auth-csrf-token|GET|/auth/csrf-token
+post-auth-refresh-token|POST|/auth/refresh-token|||ForceLogout,X-XSRF-TOKEN
+post-auth-revoke-token|POST|/auth/revoke-token
+post-Entitlements-sync-retry=post-entitlements-sync-retry|POST|/Entitlements/sync-retry
+get-HealthCheck=get-healthcheck|GET|/HealthCheck
+get-HealthCheck-readiness=get-healthcheck-readiness|GET|/HealthCheck/readiness|||health-check-auth-key
+get-Job-jobId-is-exportable=get-job-jobid-is-exportable|GET|/Job/{jobId}/is-exportable|jobId*:integer
+post-Job-create=post-job-create|POST|/Job/create||||J
+get-permissions-my-rights|GET|/permissions/my-rights
+post-webhook-processVirusScanMessage=post-webhook-processvirusscanmessage|POST|/webhook/processVirusScanMessage|||aeg-sas-key
+get-AutoFlow-returnLockStatus=get-autoflow-returnlockstatus|GET|/AutoFlow/returnLockStatus||returnId|||Check if a tax return is locked/open in Tax Services
+get-FeatureFlag=get-featureflag|GET|/FeatureFlag||featureName|||Checks if a specific feature flag is enabled.
+get-WkDeleteJob-available=get-wkdeletejob-available|GET|/WkDeleteJob/available
+post-AutoFlow-taxTransaction=post-autoflow-taxtransaction|POST|/AutoFlow/taxTransaction||||J
+delete-file-delete-fileId=delete-file-delete-fileid|DELETE|/file/delete/{fileId}|fileId*:integer||||Delete a file for a job.
+delete-Job-jobId=delete-job-jobid|DELETE|/Job/{jobId}|jobId*:integer||||Delete job.
+get-workpaper-workpaperId-download=get-workpaper-workpaperid-download|GET|/workpaper/{workpaperId}/download|workpaperId*:integer
+get-file-download-jobId=get-file-download-jobid|GET|/file/download/{jobId}|jobId*:integer||||Downloads the final file associated with a specific job.
+post-Export-send-to-tax-jobId=post-export-send-to-tax-jobid|POST|/Export/send-to-tax/{jobId}|jobId*:integer|syncAfterExport:boolean||J|Exports the specified forms for a job to the tax system.
+post-Form-form-page-details=post-form-form-page-details|POST|/Form/form-page-details||||J|Get a specific page from a PDF form file along with total page count.
+get-AutoFlow-iterativeRows-formId=get-autoflow-iterativerows-formid|GET|/AutoFlow/iterativeRows/{formId}|formId*:integer||||Get AutoFlow iterative rows for an iterative form
+get-AutoFlow-availableForms-formId=get-autoflow-availableforms-formid|GET|/AutoFlow/availableForms/{formId}|formId*:integer||||Get available forms from AutoFlow for a specific form
+post-Client-search=post-client-search|POST|/Client/search||||J|Get axcess client manager client list
+get-ReferenceData-tax-years=get-referencedata-tax-years|GET|/ReferenceData/tax-years|||||Get current and prior 2 tax years
+post-Page-page-details=post-page-page-details|POST|/Page/page-details||||J|Get Extracted Page Data.
+get-Job-jobId-statistics=get-job-jobid-statistics|GET|/Job/{jobId}/statistics|jobId*:integer||||Get extraction statistics for a job.
+get-Job-jobId-details=get-job-jobid-details|GET|/Job/{jobId}/details|jobId*:integer||||Get job details.
+get-file-fileId-classification-details=get-file-fileid-classification-details|GET|/file/{fileId}/classification-details|fileId*:integer||||Get page-level classification details for a file.
+get-Job-jobId-activities=get-job-jobid-activities|GET|/Job/{jobId}/activities|jobId*:integer||||Get the job activity history.
+get-Job-jobId=get-job-jobid|GET|/Job/{jobId}|jobId*:integer||||Get the job metadata by jobId.
+get-Job-jobId-status=get-job-jobid-status|GET|/Job/{jobId}/status|jobId*:integer||||Get the lightweight status for a single job (used by real-time SignalR updates).
+get-Job-jobId-files=get-job-jobid-files|GET|/Job/{jobId}/files|jobId*:integer||||Get the list of files for a job.
+get-Job-jobId-forms=get-job-jobid-forms|GET|/Job/{jobId}/forms|jobId*:integer||||Get the list of forms for a job.
+get-Job=get-job|GET|/Job|||||Get the list of jobs for a user.
+get-Job-jobId-return-id-lock-status=get-job-jobid-return-id-lock-status|GET|/Job/{jobId}/return-id-lock-status|jobId*:integer
+get-AutoFlow-taxReturn-jobId=get-autoflow-taxreturn-jobid|GET|/AutoFlow/taxReturn/{jobId}|jobId*:integer||||Get the tax return version associated with a specific job ID from TaxTransaction table
+get-FormattingRules=get-formattingrules|GET|/FormattingRules|||||Gets formatting reference rules used for field formatting during PDF generation.
+get-ReferenceData-tax-types=get-referencedata-tax-types|GET|/ReferenceData/tax-types|||||Gets the supported tax types for New Job and Credit Usage.
+get-ValidationRules=get-validationrules|GET|/ValidationRules
+get-AutoFlow-decisions-jobId=get-autoflow-decisions-jobid|GET|/AutoFlow/decisions/{jobId}|jobId*:integer
+post-PdfGeneration-jobId=post-pdfgeneration-jobid|POST|/PdfGeneration/{jobId}|jobId*:integer||||Initiates PDF generation for a job (sets status to Job500 when valid).
+post-Job-jobId-lock-return-id=post-job-jobid-lock-return-id|POST|/Job/{jobId}/lock-return-id|jobId*:integer
+delete-Job-jobId-wk-delete=delete-job-jobid-wk-delete|DELETE|/Job/{jobId}/wk-delete|jobId*:integer
+get-workpaper-jobId=get-workpaper-jobid|GET|/workpaper/{jobId}|jobId*:integer||||Lists all workpapers for a job with status and metadata
+post-AutoFlow-taxReturn-jobId-freshness-check=post-autoflow-taxreturn-jobid-freshness-check|POST|/AutoFlow/taxReturn/{jobId}/freshness-check|jobId*:integer|||J|Records the observed Tax Services freshness metadata from a job-entry return-list check.
+get-billing-balance|GET|/billing/balance||jobId:integer
+get-account-settings|GET|/account-settings
+get-AutoFlow-taxReturns=get-autoflow-taxreturns-taxyear-taxyear|GET|/AutoFlow/taxReturns?TaxYear={TaxYear}|TaxYear*|ClientId,ClientSubId,JobId:integer|||Retrieves the tax return ids available for a specific client and year.
+get-admin-ledger-summary|GET|/admin/ledger/summary
+get-admin-ledger-feature-credit-costs|GET|/admin/ledger/feature-credit-costs|||||Returns all active per-feature credit cost entries for the "View Cost Details" popover.
+post-admin-ledger-client-credit-usage-report|POST|/admin/ledger/client-credit-usage-report||||J|Returns filtered credit usage transactions for the authenticated firm.
+post-billing-charge-estimates|POST|/billing/charge-estimates||||J
+put-Page-page-details-formId=put-page-page-details-formid|PUT|/Page/page-details/{formId}|formId*:integer|||J|Save Corrected Page Data.
+delete-Form-formId=delete-form-formid|DELETE|/Form/{formId}|formId*:integer||||Soft-delete a form.
+post-AutoFlow-taxReturn-jobId-refresh=post-autoflow-taxreturn-jobid-refresh|POST|/AutoFlow/taxReturn/{jobId}/refresh|jobId*:integer||||Starts a manual refresh of the linked tax return import data.
+post-workpaper-workpaperId-send-to-document=post-workpaper-workpaperid-send-to-document|POST|/workpaper/{workpaperId}/send-to-document|workpaperId*:integer|||J|Starts an asynchronous upload of a completed workpaper to Axcess Document.
+post-workpaper-jobId-generate=post-workpaper-jobid-generate|POST|/workpaper/{jobId}/generate|jobId*:integer|||J|Triggers a Full or Delta workpaper generation for a job.
+put-Form=put-form|PUT|/Form||||J|Update form
+post-AutoFlow-mode-formId=post-autoflow-mode-formid|POST|/AutoFlow/mode/{formId}|formId*:integer|||J
+put-account-settings|PUT|/account-settings||||J
+put-AutoFlow-taxTransaction-jobId=put-autoflow-taxtransaction-jobid|PUT|/AutoFlow/taxTransaction/{jobId}|jobId*:integer|||J|Updates the TaxReturnId of TaxTransaction records.
+post-file-upload|POST|/file/upload||||multipart/form-data|Upload a file for a job.

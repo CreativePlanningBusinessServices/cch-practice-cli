@@ -1,0 +1,20 @@
+@|workflow-firm|workflow-firm-service|Workflow Firm Services||vnext/Firm|http|IntegratorKey|sub|Firm configuration held in CCH Axcess Workflow: task types, categories, roles, statuses, branches, checklist templates and deliverables.
+get-branch|GET|/branch|||||API to get firm branch details
+get-category|GET|/category|||||API to get firm category
+GetV21Category|GET|/v2.1/Firm/category|||||API to get firm category
+get-checklisttemplates|GET|/checklisttemplates|||||API to get firm checklist templates
+get-clienttype|GET|/clienttype|||||API to get firm client type
+GetFirmDetails|GET|/|||||API to get firm details
+ExtensionDetails|GET|/extensionattributes|||||API to get firm extension attributes
+get-roles|GET|/roles|||||API to get firm roles
+GetV21Roles|GET|/v2.1/Firm/roles|||||API to get firm roles with default rolenames
+get-fsdeliverables-tasktypeid|GET|/fsdeliverables/{taskTypeId}|taskTypeId*:integer||||API to get Firm Specific Deliverables(FSD)
+get-statedeliverables|GET|/statedeliverables|||||API to get Firm StateDeliverables
+get-statuses-categoryid|GET|/statuses/{categoryId}|categoryId*:integer||||API to get firm Status by categoryId
+get-statuslist|GET|/statuslist|||||API to get firm Status lists
+get-suffix|GET|/suffix|||||API to get firm suffix
+get-tasktypes|GET|/tasktypes|||||API to get firm task types
+GetV21TaskTypes|GET|/v2.1/Firm/tasktypes|||||API to get firm task types including taskTypeId
+post-deliverables-search|POST|/deliverables/search||||P|API to search unified deliverables for the authenticated firm.
+CreateFsdDeliverable|POST|/deliverables||||P|Creates a new Firm Specific Deliverable (FSD).
+UpdateFsdDeliverable|PATCH|/deliverables/{jurisdictionId}|jurisdictionId*:integer|||P|Updates the existing Firm Specific Deliverable (FSD).

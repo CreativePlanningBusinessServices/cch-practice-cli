@@ -1,0 +1,21 @@
+@|realm|RealmService|Realm Service||RealmService|http|IntegratorKey|sub|Realm service: gateway users, subscriptions, rate limits and license details by realm.
+put-RateLimit=put-ratelimit|PUT|/RateLimit|||X-Correlation-ID|j|Creates or Updates Rate Limits
+put-User-id=put-user-id|PUT|/User/{id}|id*||X-Correlation-ID|j|Creates or Updates User in APIM
+put-UserSubscription=put-usersubscription|PUT|/UserSubscription|||X-Correlation-ID|j|Creates or Updates UserSubscription in APIM
+delete-User-id-account=delete-user-id-account|DELETE|/User/{id}/{account}|id*,account*||token,X-Correlation-ID||Deletes User in APIM
+get-UserAllLicenseDetailByRealm-realm=get-useralllicensedetailbyrealm-realm|GET|/UserAllLicenseDetailByRealm/{realm}|realm*||X-Correlation-ID||Gets All License Details of User by Realm
+get-RateLimit=get-ratelimit|GET|/RateLimit|||X-Correlation-ID||Gets all Rate Limits
+get-accounts|GET|/accounts||AccountOrFirm,IsWithCustomRateLimit:boolean,PageIndex:integer|X-Correlation-ID||Gets paginated list of accounts based on search criteria
+get-RateLimitHistoryByRealm-realm-pageIndex=get-ratelimithistorybyrealm-realm-pageindex|GET|/RateLimitHistoryByRealm/{realm}/{pageIndex}|realm*,pageIndex*:integer||X-Correlation-ID||Gets paginated list of rate limit history records by realm and page index
+get-RateLimitHistoryByRealmAndSubscription-realm-subscriptionId-pageIndex=get-ratelimithistorybyrealmandsubscription-realm-subscriptionid-pageindex|GET|/RateLimitHistoryByRealmAndSubscription/{realm}/{subscriptionId}/{pageIndex}|realm*,subscriptionId*,pageIndex*:integer||X-Correlation-ID||Gets paginated list of rate limit history records by realm, subscription id and page index
+get-RateLimitBySubscription-subscriptionId=get-ratelimitbysubscription-subscriptionid|GET|/RateLimitBySubscription/{subscriptionId}|subscriptionId*||X-Correlation-ID||Gets rate limit by subscription id
+get-RateLimitsByRealm-realm=get-ratelimitsbyrealm-realm|GET|/RateLimitsByRealm/{realm}|realm*||X-Correlation-ID||Gets rate limits by realm
+get-UserSubscription-IsValidRealm-realm-subscriptionId=get-usersubscription-isvalidrealm-realm-subscriptionid|GET|/UserSubscription/IsValidRealm/{realm}/{subscriptionId}|realm*,subscriptionId*||X-Correlation-ID||Gets realm validation status for an existing user subscription by realm and subscriptio...
+get-User-ApimSsoToken-userId=get-user-apimssotoken-userid|GET|/User/ApimSsoToken/{userId}|userId*||X-Correlation-ID||Gets SSO token from APIM for the user to login to APIM developer portal
+get-UserSubscription-IsValidSubscription-subscriptionId=get-usersubscription-isvalidsubscription-subscriptionid|GET|/UserSubscription/IsValidSubscription/{subscriptionId}|subscriptionId*||X-Correlation-ID||Gets subscription validation status for an existing user subscription by subscription id
+get-UserSubscription-IsValidSubscription-subscriptionId-realm=get-usersubscription-isvalidsubscription-subscriptionid-realm|GET|/UserSubscription/IsValidSubscription/{subscriptionId}/{realm}|subscriptionId*,realm*||X-Correlation-ID||Gets subscription validation status for an existing user subscription by subscription i...
+get-UserLicenseDetailBySubscriptionId-subscriptionId=get-userlicensedetailbysubscriptionid-subscriptionid|GET|/UserLicenseDetailBySubscriptionId/{subscriptionId}|subscriptionId*||X-Correlation-ID||Gets UserLicenseDetail by subscriptionId
+get-UserSubscriptions-pageIndex=get-usersubscriptions-pageindex|GET|/UserSubscriptions/{pageIndex}|pageIndex*:integer||X-Correlation-ID||Gets UserSubscription by page index
+get-UserSubscriptionByRealm-realm=get-usersubscriptionbyrealm-realm|GET|/UserSubscriptionByRealm/{realm}|realm*||X-Correlation-ID||Gets UserSubscription by realm
+get-UserSubscriptionByRealm-realm-includeAll=get-usersubscriptionbyrealm-realm-includeall|GET|/UserSubscriptionByRealm/{realm}/{includeAll}|realm*,includeAll*:boolean||X-Correlation-ID||Gets UserSubscription by realm
+put-TransferUserSubscription=put-transferusersubscription|PUT|/TransferUserSubscription|||X-Correlation-ID|j|Transfers user subscription from one user to another

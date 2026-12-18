@@ -1,0 +1,6 @@
+@|virus-scan|virus-scan-api|Virus Scan API||taxvirusscan/v1|http|Ocp-Apim-Subscription-Key|nosub|Virus scan service: scan one or several files and cancel scan requests.
+get-health|GET|/health
+get-api-filescan-cancel|GET|/api/filescan/cancel||requestID|||Cancel a single request by RequestID.
+post-api-filescan-cancel|POST|/api/filescan/cancel||||J|Cancel multiple request IDs.
+post-api-filescan-file|POST|/api/filescan/file||||multipart/form-data|Scan file for virus.
+post-api-filescan-multiplefile|POST|/api/filescan/multiplefile||||multipart/form-data|Scans multiple files for viruses.

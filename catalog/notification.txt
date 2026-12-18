@@ -1,0 +1,4 @@
+@|notification|0b17be2d6c7f414aac4448ce8d1cbbd3|Notification||api/NotificationService|http|IntegratorKey|sub|The signed-in user's notification inbox: search, mark and delete. Not a webhook.
+Delete-Notifications|DELETE|/v1.0/RecipientNotification/DeleteNotifications||||j
+Gets-the-notification-list-based-on-search-criteria|POST|/v1.0/RecipientNotification/Search||||j
+Update-Notifications|PUT|/v1.0/RecipientNotification/UpdateNotifications||||j

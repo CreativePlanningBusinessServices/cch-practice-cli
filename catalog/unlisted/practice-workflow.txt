@@ -1,0 +1,31 @@
+@|practice-workflow|practice-workflow-integrationapi-service|Practice Workflow Integration API Service||practice/workflow|http|IntegratorKey|nosub|Practice and Workflow integration: billable activities, sub-activities, types and statuses, account sync status and feature flags.
+BulkProcessDeletedBillableActivity|POST|/v1/BulkDeletedBillableActivity||||j
+BulkUpsertBillableActivity|POST|/v1/BulkBillableActivity||||j
+BulkUpsertBillableActivityStatus|POST|/v1/BulkBillableActivityStatus||||j
+BulkUpsertBillableActivityType|POST|/v1/BulkBillableActivityType||||j
+BulkUpsertBillableFirmCategory|POST|/v1/BulkBillableFirmCategory||||j
+BulkUpsertBillableSubActivity|POST|/v1/BulkBillableSubActivity||||j
+CreateBillableActivityItem|POST|/v1/BillableActivity||||j
+CreateBillableActivityStatus|POST|/v1/BillableActivityStatus||||j
+CreateBillableActivityType|POST|/v1/BillableActivityType||||j
+CreateBillSubActivityItem|POST|/v1/BillableSubActivity||||j
+DeleteBillableActivity|DELETE|/v1/BillableActivity/{externalActivityId}/{activityTenantID}|externalActivityId*:integer,activityTenantID*
+DeleteBillableActivityStatus|DELETE|/v1/BillableActivityStatus/{externalActivityParentID}/{externalActivityStatusID}/{categoryID}/{activityTenantId}|externalActivityParentID*:integer,externalActivityStatusID*:integer,categoryID*:integer,activityTenantId*
+DeleteBillableActivityType|DELETE|/v1/BillableActivityType/{externalActivityParentID}/{externalActivityTypeID}/{activityTenantId}|externalActivityParentID*:integer,externalActivityTypeID*:integer,activityTenantId*
+DeleteBillableSubActivity|DELETE|/v1/BillableSubActivity/{externalSubActivityId}/{externalActivityId}|externalSubActivityId*:integer,externalActivityId*:integer
+GetExistingActivityIds|POST|/v1/BulkBillableActivity/existingActivityIds||||j
+GetStatusesByParentIds|POST|/v1/BulkBillableActivityStatus/byParentIds||||j
+GetSubActivitiesByActivityIds|POST|/v1/BulkBillableSubActivity/byActivityIds||||j
+GetTypesByParentIds|POST|/v1/BulkBillableActivityType/byParentIds||||j
+GetV1AccountSyncStatusId|GET|/v1/AccountSyncStatus/{account_id}|account_id*:integer
+GetV1FeatureFlagEnabledAccounts|GET|/v1/FeatureFlag/EnabledAccounts
+GetV1FeatureFlagPodEnabledAccounts|GET|/v1/FeatureFlag/PodEnabledAccounts
+GetV1FeatureFlagRealTimeSyncEnabled|GET|/v1/FeatureFlag/RealTimeSyncEnabled/{accountId}|accountId*:integer
+PostV1AccountSyncStatus|POST|/v1/AccountSyncStatus||||j
+PostV1ReceiverReceive|POST|/v1/Receiver/receive
+PutV1AccountSyncStatus|PUT|/v1/AccountSyncStatus||||j
+GetMessage|GET|/v1/Receiver/message|||||Returns a secure message.
+UpdateBillableActivity|PUT|/v1/BillableActivity/{externalActivityId}|externalActivityId*:integer|||j
+UpdateBillableActivityStatus|PUT|/v1/BillableActivityStatus/{externalActivityParentID}/{externalActivityStatusID}|externalActivityParentID*:integer,externalActivityStatusID*:integer|||j
+UpdateBillableActivityType|PUT|/v1/BillableActivityType/{externalActivityParentID}/{externalActivityTypeID}|externalActivityParentID*:integer,externalActivityTypeID*:integer|||j
+UpdateBillableSubActivity|PUT|/v1/BillableSubActivity/{externalActivityId}/{externalSubActivityId}|externalActivityId*:integer,externalSubActivityId*:integer|||j

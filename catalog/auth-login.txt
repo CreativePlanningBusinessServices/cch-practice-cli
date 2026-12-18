@@ -1,0 +1,4 @@
+@|auth-login|172e8059a9964ddd8614d530b1dafa7e|Authentication Login||api/AuthService|http|IntegratorKey|sub|Legacy username/password login that returns a session token. Works only for firms on the CCH Axcess login method; this CLI uses OAuth 2.0 instead.
+Authenticates-the-user|POST|/v1.0/Authenticate||||j
+Authenticates-the-user---Azure|POST|/v1.0/AzureAuthenticate||||j|Azure - Authenticates the user.
+Authenticates-the-user---Mobile|POST|/v1.0/MobileAuthenticate||||j|Mobile - Authenticates the user.

@@ -1,0 +1,85 @@
+@|tax-prep|TaxPrepAPItpw-prod|TaxPrepAPItpw-prod||tax/return/v1|http|IntegratorKey|nosub|Tax Prep calc-session API: open a return in a calc session, read and write fields, grids, notes, tick marks and diagnostics, calculate and print.
+createSessionNote|POST|/calc-sessions/{sessionId}/notes|sessionId*|||j|Add a note to the active session
+addReturnDiagnosticSignOff|PUT|/calc-sessions/{sessionId}/diagnostics/{occurrence}/{code}/{sequence}/sign-off|sessionId*,occurrence*,code*,sequence*|||j|Add a sign-off for a single Return Diagnostic
+addTickMark2|PUT|/calc-sessions/{sessionId}/occurrences/{occurrence}/fields/{fieldName}/ticks/{tickType}|sessionId*,occurrence*,fieldName*,tickType*|sheet:integer|||Add a tickmark to a field
+addOrClearMultipleReturnDiagnosticSignOffs|POST|/calc-sessions/{sessionId}/diagnostics/sign-offs?matchCode={matchCode}|sessionId*,matchCode*:integer|||j|Add or clear a sign-off for multiple `DiagnosticItem`s that match the "diagnostic code"...
+addGridRows2|POST|/calc-sessions/{sessionId}/occurrences/{occurrence}/grids/{contentId}/rows|sessionId*,occurrence*,contentId*|||j|Add rows to a grid (section or summary)
+calculateReturn|POST|/calc-sessions/{sessionId}/calculateReturn|sessionId*|asyncOptIn:boolean||j|Calculates a return
+clearFieldValue2|DELETE|/calc-sessions/{sessionId}/occurrences/{occurrence}/fields/{fieldName}/value|sessionId*,occurrence*,fieldName*|sheet:integer|||Clear a field's value
+clearReturnDiagnosticSignOff|DELETE|/calc-sessions/{sessionId}/diagnostics/{occurrence}/{code}/{sequence}/sign-off|sessionId*,occurrence*,code*,sequence*||||Clear a sign-off from a single Return Diagnostic
+removeFieldEstimate2|DELETE|/calc-sessions/{sessionId}/occurrences/{occurrence}/fields/{fieldName}/estimate|sessionId*,occurrence*,fieldName*|sheet:integer|||Clear the estimate from a field
+deleteCalcSession|DELETE|/calc-sessions/{sessionId}|sessionId*|force:boolean,discard:boolean|||Close an active session
+createCalcSession|POST|/calc-sessions||asyncOptIn:boolean,recover:boolean||j|Create a new calc session
+createCalcSessionFromFile|POST|/calc-sessions/import||||multipart/form-data|Create a new calc session from a return file
+createNewFormOccurrence|POST|/calc-sessions/{sessionId}/occurrences/{occurrence}/{contentId}|sessionId*,occurrence*,contentId*|expand-add-occ-response:boolean|||Create a new occurrence of a form or worksheet
+deleteNote|DELETE|/calc-sessions/{sessionId}/notes/{noteId}|sessionId*,noteId*||||Delete a note
+deleteGridRows2|DELETE|/calc-sessions/{sessionId}/occurrences/{occurrence}/grids/{contentId}/rows/{rowInstance}|sessionId*,occurrence*,contentId*,rowInstance*:integer||||Delete a row from a grid (section or summary)
+deleteBulkOccurrence|DELETE|/calc-sessions/{sessionId}/occurrences/{occurrence}/{contentId}|sessionId*,occurrence*,contentId*||||Delete all occurrences with matching `contentId` in context of the `occurrence`
+deleteAllTicks|DELETE|/calc-sessions/{sessionId}/ticks|sessionId*||||Delete all tick marks in a return
+deleteTicksByType|DELETE|/calc-sessions/{sessionId}/ticks/{tickType}|sessionId*,tickType*||||Delete all tick marks of the specific type in a return
+deleteOccurrence|DELETE|/calc-sessions/{sessionId}/occurrences/{occurrence}|sessionId*,occurrence*||||Delete an occurrence of a form, worksheet or section
+deleteOccurrenceField|DELETE|/calc-sessions/{sessionId}/occurrences/{occurrence}/fields/{fieldName}|sessionId*,occurrence*,fieldName*|sheet:integer|||Delete field value, annotations, tickmarks, etc.
+deleteFieldList2|DELETE|/calc-sessions/{sessionId}/occurrences/{occurrence}/fields/{fieldName}/list|sessionId*,occurrence*,fieldName*|sheet:integer|||Delete the list for a field
+deleteFieldNote2|DELETE|/calc-sessions/{sessionId}/occurrences/{occurrence}/fields/{fieldName}/note|sessionId*,occurrence*,fieldName*|sheet:integer|||Delete the note on a field
+downloadDocument|GET|/calc-sessions/{sessionId}/occurrences/{occurrence}/fields/{fieldName}/document|sessionId*,occurrence*,fieldName*||||Download a document attachment from a return field
+fupScanResult|POST|/fup/scan-result||env|||FUP scan result callback
+fupScanResultProbe|HEAD|/fup/scan-result||env|||FUP scan result callback reachability probe
+getFormDefinition|GET|/taxsystems/{taxYear}/{systemName}/forms/{formName}/definition|taxYear*:integer,systemName*,formName*|content-version|||Get a form definition
+listCalcSessions|GET|/calc-sessions||returnId|||Get a list of active calc sessions for the authenticated user
+getAllEstimates|GET|/calc-sessions/{sessionId}/estimates|sessionId*|cursor,limit:integer|||Get a list of all estimates in a return
+getAllFormsInUse|GET|/calc-sessions/{sessionId}/usage/forms|sessionId*||||Get a list of all forms that are "in use" for a return
+getJurisdictions|GET|/calc-sessions/{sessionId}/jurisdictions|sessionId*||||Get a list of all jurisdictions in an open return
+getAllOverrides|GET|/calc-sessions/{sessionId}/overrides|sessionId*|cursor,limit:integer|||Get a list of all overrides in a return
+getAllSysVars|GET|/calc-sessions/{sessionId}/attributes|sessionId*||||Get a list of all sysvars
+getAllTicks|GET|/calc-sessions/{sessionId}/ticks|sessionId*|cursor,limit:integer|||Get a list of all tick-marks in a return
+getAllWorksheetsInUse|GET|/calc-sessions/{sessionId}/usage/worksheets|sessionId*||||Get a list of all worksheets that are "in use" for a return
+getSessionNotes|GET|/calc-sessions/{sessionId}/notes|sessionId*|cursor,limit:integer,sort:array|||Get a list of notes for the active session
+GetSectionsInUse|GET|/calc-sessions/{sessionId}/usage/worksheets/{occurrence}|sessionId*,occurrence*||||Get a list of sections "in use" for a worksheet occurrence
+getWorksheetDefinition|GET|/taxsystems/{taxYear}/{systemName}/worksheets/{worksheetName}|taxYear*:integer,systemName*,worksheetName*|content-version|||Get a worksheet definition
+getUserActiveTimings|GET|/calc-sessions/{sessionId}/user-active|sessionId*||||Get aggregated user timing totals for a session
+getTicksByType|GET|/calc-sessions/{sessionId}/ticks/{tickType}|sessionId*,tickType*||||Get all tick marks of the specific type in a return
+getEnum|GET|/taxsystems/{taxYear}/{systemName}/enums/{enumName}|taxYear*:integer,systemName*,enumName*|content-version|||Get an enum definition
+getOccurrenceFieldData|GET|/calc-sessions/{sessionId}/occurrences/{occurrence}/fields/{fieldName}|sessionId*,occurrence*,fieldName*|sheet:integer|||Get data and properties of a specific field
+getReturnData|GET|/calc-sessions/{sessionId}/data|sessionId*||||Get data for a calc session
+getGridRows2|GET|/calc-sessions/{sessionId}/occurrences/{occurrence}/grids/{contentId}/rows|sessionId*,occurrence*,contentId*|offset:integer,limit:integer,sort:array,includeHiddenColumns:boolean,expand-get-data-response:boolean|||Get data for a grid (section or summary)
+getFormHeader|GET|/taxsystems/{taxYear}/{systemName}/forms/{formName}|taxYear*:integer,systemName*,formName*|content-version|||Get details about a form
+getCalcSessionDetails|GET|/calc-sessions/{sessionId}|sessionId*||||Get details of a calc session
+getNoteDetails|GET|/calc-sessions/{sessionId}/notes/{noteId}|sessionId*,noteId*||||Get details of a specific note
+getTaxSystem|GET|/taxsystems/{taxYear}/{systemName}|taxYear*:integer,systemName*||||Get details of a tax system
+getDynamicTableData|GET|/calc-sessions/{sessionId}/occurrences/{occurrence}/fields/{fieldName}/dynamicTable|sessionId*,occurrence*,fieldName*|offset:integer,limit:integer,sheet:integer|||Get dynamic table data for a field
+getReturnDiagnostics|GET|/calc-sessions/{sessionId}/diagnostics|sessionId*|offset:integer,limit:integer|||Get Return Diagnostics for an open return
+getCollaborationStatus|GET|/calc-sessions/{sessionId}/collaborate/status|sessionId*||||Get the collaboration status mode of the return session
+getCollaborationUsers|GET|/calc-sessions/{sessionId}/collaborate/users|sessionId*||||Get the collaboration users in return session
+getItemsCount|POST|/calc-sessions/{sessionId}/item-count|sessionId*|||j|Get the count of items in an open return
+getFieldEstimate2|GET|/calc-sessions/{sessionId}/occurrences/{occurrence}/fields/{fieldName}/estimate|sessionId*,occurrence*,fieldName*|sheet:integer|||Get the estimate value of a field
+getFieldList2|GET|/calc-sessions/{sessionId}/occurrences/{occurrence}/fields/{fieldName}/list|sessionId*,occurrence*,fieldName*|sheet:integer|||Get the list for a field
+getFirmSigners|GET|/firm-settings/signers|||||Get the list of signers configured for the firm
+getFieldNote2|GET|/calc-sessions/{sessionId}/occurrences/{occurrence}/fields/{fieldName}/note|sessionId*,occurrence*,fieldName*|sheet:integer|||Get the note associated with a field
+getFieldOverride2|GET|/calc-sessions/{sessionId}/occurrences/{occurrence}/fields/{fieldName}/override|sessionId*,occurrence*,fieldName*|sheet:integer|||Get the override value of a field
+getDocumentUploadStatus|GET|/calc-sessions/{sessionId}/occurrences/{occurrence}/fields/{fieldName}/document/status|sessionId*,occurrence*,fieldName*||||Get upload status and result for a document attachment
+getCalcStatus|GET|/calc-sessions/{sessionId}/calculateReturn/{calcId}|sessionId*,calcId*||||Gets the current status of the requested calc
+importGridData|POST|/calc-sessions/{sessionId}/occurrences/{occurrence}/grids/{contentId}/import|sessionId*,occurrence*,contentId*|||j|Import data into the grid in an open return
+healthget|GET|/health||pod|||Internal operation for supporting health endpoint passthrough
+signalrpost|POST|/returnhub/negotiate|||||Internal operation for supporting Signal R
+getDocuments|GET|/calc-sessions/{sessionId}/documents|sessionId*|documentType,offset:integer,limit:integer|||List all document attachments for an open tax return
+getMenuList|GET|/taxsystems/{taxYear}/{systemName}/menus|taxYear*:integer,systemName*|content-version|||List available top-level menus
+listOccurrenceFields|GET|/calc-sessions/{sessionId}/occurrences/{occurrence}/fields|sessionId*,occurrence*|sheet:integer,expand-get-data-response:boolean|||List field data for a form occurrence.
+getMenuItems|GET|/taxsystems/{taxYear}/{systemName}/menus/{unit}/{menuName}|taxYear*:integer,systemName*,unit*,menuName*|content-version,includes|||List MenuItems of the specified unit and menu name
+listFormOccurrences|GET|/calc-sessions/{sessionId}/occurrences/{occurrence}/{contentId}|sessionId*,occurrence*,contentId*|offset:integer,limit:integer,expand-get-data-response:boolean|||List occurrences of a form or worksheet in an open return
+listTaxSystems|GET|/taxsystems|||||List the available tax systems
+addFieldEstimate2|PUT|/calc-sessions/{sessionId}/occurrences/{occurrence}/fields/{fieldName}/estimate|sessionId*,occurrence*,fieldName*|sheet:integer||j|Mark a field as an estimate
+addFieldOverride2|PUT|/calc-sessions/{sessionId}/occurrences/{occurrence}/fields/{fieldName}/override|sessionId*,occurrence*,fieldName*|sheet:integer||j|Override the calculated value of a field
+removeTickMark2|DELETE|/calc-sessions/{sessionId}/occurrences/{occurrence}/fields/{fieldName}/ticks/{tickType}|sessionId*,occurrence*,fieldName*,tickType*|sheet:integer|||Remove a tickmark from a field
+removeFieldOverride2|DELETE|/calc-sessions/{sessionId}/occurrences/{occurrence}/fields/{fieldName}/override|sessionId*,occurrence*,fieldName*|sheet:integer|||Remove the override and restore the calculated value of a field
+printReturn|POST|/calc-sessions/{sessionId}/print/return|sessionId*|||j|Request a new "print return" job
+getPrintReturnArtifact|GET|/calc-sessions/{sessionId}/print/return/{jobId}/artifact|sessionId*,jobId*||||Retrieve the artifact produced by the print return job
+getPrintReturnJobStatus|GET|/calc-sessions/{sessionId}/print/return/{jobId}/status|sessionId*,jobId*||||Retrieve the status of a print return job
+saveReturnData|GET|/calc-sessions/{sessionId}/save|sessionId*||||Saves the active calc session
+setCollaborationStatus|PUT|/calc-sessions/{sessionId}/collaborate/status|sessionId*|||j|Set the collaboration status mode of the return session
+setUserActiveRanges|POST|/calc-sessions/{sessionId}/user-active|sessionId*|||j|Set user active ranges
+updateNote|PUT|/calc-sessions/{sessionId}/notes/{noteId}|sessionId*,noteId*|||j|Update an existing note
+updateFieldList2|PUT|/calc-sessions/{sessionId}/occurrences/{occurrence}/fields/{fieldName}/list|sessionId*,occurrence*,fieldName*|sheet:integer||j|Update the list for a field
+updateFieldNote2|PUT|/calc-sessions/{sessionId}/occurrences/{occurrence}/fields/{fieldName}/note|sessionId*,occurrence*,fieldName*|sheet:integer||j|Update the note on a field
+updateFieldValue2|PUT|/calc-sessions/{sessionId}/occurrences/{occurrence}/fields/{fieldName}/value|sessionId*,occurrence*,fieldName*|sheet:integer||j|Update the value of a specific field
+keepAlive|POST|/calc-sessions/{sessionId}/keep-alive|sessionId*||||Updates a users last activity timestamp in a return session lease
+uploadDocument|POST|/calc-sessions/{sessionId}/occurrences/{occurrence}/fields/{fieldName}/document|sessionId*,occurrence*,fieldName*|||multipart/form-data|Upload an document attachment to a return field

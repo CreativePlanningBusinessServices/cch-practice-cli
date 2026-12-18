@@ -1,0 +1,3 @@
+@|tax-search|taxsearch-API-prod|TaxSearch||taxsearch/v1|http|Ocp-Apim-Subscription-Key|nosub|TaxSearch: one search operation and a health check.
+post-api-search|POST|/api/Search||||J|/api/Search - POST
+get-health|GET|/Health|||||/Health - GET

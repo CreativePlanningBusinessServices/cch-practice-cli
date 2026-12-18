@@ -1,0 +1,6 @@
+@|time-capture-v2|Practice-Time-Capture-V2|Practice Time Capture V2||api/TimeCaptureService/v2.0|http|IntegratorKey|sub|Practice time entry v2: transactions plus firm roles and Workflow task and checklist lookups.
+GetFirmRoles|GET|/TimeCapture/GetFirmRoles
+GetWorkflowCheckListLookUp|POST|/TimeCapture/GetWorkflowCheckListLookUp||||j
+GetWorkFlowTaskLookUp|POST|/TimeCapture/GetWorkFlowTaskLookUp||||j
+RetrieveTransaction|POST|/TimeCapture/RetrieveTransaction||||j
+SaveTransaction|POST|/TimeCapture/SaveTransaction||||j

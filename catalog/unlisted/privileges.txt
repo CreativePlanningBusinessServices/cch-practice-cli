@@ -1,0 +1,5 @@
+@|privileges|Privileges|Privileges||Privileges|http|IntegratorKey|sub|Client access privileges: grant or revoke a staff member's access to a client, and list who can access what.
+post-ClientAccess|POST|/v1/Client/GrantAccess||||j|Grant Access
+put-ClientAccess|PUT|/v1/Client/RevokeAccess||||j|Revoke Access
+post-ViewClientsByStaff|POST|/v1/Client/ViewClientsByStaff||||j|View clients that a staff is allowed to access
+post-ViewStaffByClient|POST|/v1/Client/ViewStaffsByClient||||j|View staff allowed to access a client

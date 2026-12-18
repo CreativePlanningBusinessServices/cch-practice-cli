@@ -1,0 +1,4 @@
+allow-unwrap-in-tests = true
+allow-expect-in-tests = true
+allow-panic-in-tests = true
+doc-valid-idents = ["CCH", "IntegratorKey", "GraphQL", "OAuth", "CLAUDE_CONFIG_DIR", "CCH_PRACTICE_ACCOUNT", "CCH_PRACTICE_API_BASE", "CCH_PRACTICE_LOGIN_BASE", "CRED_MAX_CREDENTIAL_BLOB_SIZE", ".."]

@@ -1,0 +1,6 @@
+@|workflow-integration|workflow-integration-api-service|Workflow Integration API Service||workflow|http|IntegratorKey|nosub|Workflow integration feed: categories, task statuses, task types, tasks and checklists for a tenant.
+get-v1-firm-categories|GET|/v1/firm/categories|||X-Tenant-Id*||Fetches all categories for the current tenant.
+get-v1-firm-taskstatus|GET|/v1/firm/taskstatus|||X-Tenant-Id*||Fetches all task statuses for the current tenant.
+get-v1-firm-tasktype|GET|/v1/firm/tasktype|||X-Tenant-Id*||Fetches all task types for the current tenant.
+get-v1-checklist=get-v1-checklist-fromdate-fromdate-todateexclusive-todateexclusive|GET|/v1/checklist?fromDate={fromDate}&toDateExclusive={toDateExclusive}|fromDate*,toDateExclusive*|offSet:integer,isDeltaSyncMode:boolean|X-Tenant-Id*||Fetches checklists for the current tenant.
+get-v1-task=get-v1-task-offset-offset-fromdate-fromdate-todateexclusive-todateexclusive|GET|/v1/task?offSet={offSet}&fromDate={fromDate}&toDateExclusive={toDateExclusive}|offSet*:integer,fromDate*,toDateExclusive*|isDeltaSyncMode:boolean,deleted:boolean|X-Tenant-Id*||Fetches task details by Axcess account number with pagination.

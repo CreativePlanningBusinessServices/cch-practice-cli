@@ -1,0 +1,39 @@
+@|tax|oip-tax-service|Tax Services v2||taxservices/oiptax|http|IntegratorKey|sub|Tax returns (current API): list, calculate, print, import, export, roll forward, e-file, unlock and audit. Some operations need extra licensing.
+get-batch-status|GET|/api/v1/BatchStatus||$filter|||Check status of the submitted batch job
+post-return-save-as|POST|/api/v1/ReturnSaveAs||||j|Create a new version of the provided return.
+delete-returns|DELETE|/api/v1/Returns||||j|Delete the provided list of returns.
+post-return-complexity-factors|POST|/api/v1/ReturnComplexityFactors||||J|Produce a list of return complexity factors for the provided returns
+get-return-tax-jurisdiction|GET|/api/v1/ReturnTaxJurisdiction?returnIds={returnIds}|returnIds*:array||||Produce a list of tax jurisdiction authorities of the provided returns
+get-elf-release-candidate|GET|/api/v1/ELFReleaseCandidates||$filter|||Retrieve a list of e-file units and their corresponding status
+post-return-latest-history|POST|/api/v1/ReturnLatestHistory||||j|Retrieve the latest occurrence of the activity on the provided list of returns
+get-batch-output-files|GET|/api/v1/BatchOutputFiles||$filter|||Retrieve the list of batch item and the generated files for download for a given batch guid
+get-returns|GET|/api/v1/Returns||$filter,$orderby|||Retrieve the list of returns.
+get-elf-return-units|GET|/api/v1/ELFReturnUnits||$filter|||Retrieve the list of tax authorities for a given return.
+get-return-status-lookup|GET|/api/v1/ReturnStatus|||||Retrieve the list of tax return status lookup
+get-print-sets|GET|/api/v1/PrintSets||$filter|||Retrieve the list of the print sets on a given tax year.
+get-return-configuration|GET|/api/v1/ReturnConfiguration||$filter|||Retrieve the list of the return configuration sets that are setup for the firm.
+get-batch-item-log|GET|/api/v1/BatchItemLog||$filter|||Retrieve the processing logs for a given batch item identifier.
+post-return-prohibit-changes|POST|/api/v1/ReturnProhibitChanges||||j|Retrieve the prohibit changes status of the provided list of returns
+get-return-sections|GET|/api/v1/ReturnSections||$filter|||Retrieve the return sections.
+get-split-joint-return|GET|/api/v1/SplitJointReturn||$filter|||Retrieve the status of split joint return request.
+get-elf-status|GET|/api/v1/ElfStatus||$filter,$skip,$top|||Retrieve the status of the e-filed returns
+get-elf-upload-status|GET|/api/v1/ELFUploadStatus||$filter|||Retrieve the status of upload and hold e-file request.
+get-unlock-return|GET|/api/v1/UnlockReturn?returnIds={returnIds}|returnIds*:array||||Retrieve unlock status of the provided returns.
+get-return-templates|GET|/api/v1/ReturnTemplates||$filter|||Return the list of tax return templates on a given tax year and return type.
+get-batch-output-download-files|GET|/api/v1/BatchOutputDownloadFile||$filter|||Stream the requested file.
+post-returns-import-batch|POST|/api/v1/ReturnsImportBatch||||j|Submit a list of files for importing data to returns
+put-returns-import-batch|PUT|/api/v1/ReturnsImportBatch||||j|Submit a list of files for importing data to returns and updating their return configuration set.
+post-calculate-return|POST|/api/v1/CalculateReturn||||j|Submit a list of returns for calculation
+post-returns-export-batch|POST|/api/v1/ReturnsExportBatch||||j|Submit a list of returns for export
+post-print-batch|POST|/api/v1/PrintBatch||||j|Submit a list of returns for print.
+post-batch-efile-extension|POST|/api/v1/BatchEFileExtension||||j|Submit a list of returns that have zero balance due for e-file extensions
+post-roll-forward-batch|POST|/api/v1/RollForwardBatch||||j|Submit a list of returns to roll forward
+post-split-joint-return|POST|/api/v1/SplitJointReturn||||j|Submit a split joint return request
+post-elf-release-returns|POST|/api/v1/ELFReleaseReturns||||j|Submit the e-file release candidates to E-File system for releasing to IRS
+post-return-sections|POST|/api/v1/ReturnSections||||j|Submit the return to prepare the return sections
+put-unlock-return|PUT|/api/v1/UnlockReturn||||j|Unlock Return
+put-return-prohibit-changes|PUT|/api/v1/ReturnProhibitChanges||||J|Update the prohibit changes status of a return.
+update-return-description|PUT|/api/v1/Returns||||j|Update the return description.
+post-returns-status|POST|/api/v1/ReturnStatus||||j|Update the return status of the provided list of returns
+post-elf-upload-and-hold|POST|/api/v1/ELFUploadAndHold||||j|Upload the return units to E-File System and hold it there for releasing later to taxing authority.
+post-user-audit|POST|/api/v1/UserAudit||||j|Verify user actions based on the provided period and return activities.

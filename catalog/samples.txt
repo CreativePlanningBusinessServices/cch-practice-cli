@@ -1,0 +1,271 @@
+client|Creates-Client-Email|{"ClientEmail":[{"IsNew":true,"HasChanged":true,"EmailAddress":"abcde@wolterskluwer.com","EmailType":"Business 2","Status":true,"EmployeePlanSubEntityTypeCd":"ADMIN","IsPrimary":true}],"ClientId":"exm124","ClientSubordinateId":"subid"}
+client|Creates-Client-Instant-Messenger|{"ClientId":"exm124","ClientInstantMessenger":[{"IsNew":true,"Status":true,"ScreenName":"Tester","InstantMessengerType":"Business","EmployeePlanSubEntityTypeCd":"ADMIN","InstantMessengerProvider":"AIM"}],"ClientSubordinateId":"subid"}
+client|Creates-Client-Phone|{"ClientId":"exm124","ClientPhone":[{"IsNew":true,"Number":"1747412097421","Extension":"91","PhoneType":"Assistant","CountryCode":"USA","IsSIPNumber":true,"EmployeePlanSubEntityTypeCd":"ADMIN","IsPrimary":true}],"ClientSubordinateId":"subid"}
+client|Gets-a-List-of-Favorite-Clients|{"PageIndex":1,"PageSize":100}
+client|Manage-a-List-of-Favorite-Clients|[{"Guid":"1c4bbe19-6c24-4e5c-bc3f-32558b112cca","Id":"OTH199","SubId":"","SortName":"Test","TypeName":"Other","IsFavorite":true}]
+client|Manage-responsible-staff-assignments-for-Clients|{"ClientResponsibleStaffAssignmentRequestObject":[{"ClientGuid":"298D85CC-35C0-427D-B799-1C1A09CF86B9","ClientResponsibleStaffAssignments":[{"ResponsibleStaffGuid":"95C02F22-94D1-4D67-821A-1877381ED50D","ResponsibleStaffLabelGuid":"7073C2C0-67EE-401C-A236-838EA70E9E44","IsNew":true,"HasChanged":false,"IsDeleted":false}]}]}
+client|Mobile-Client-Search-Clients-based-on-search-parameters|{"searchStr":"IND","PageIndex":1,"PageSize":100}
+client|Search-Clients-based-on-search-parameters|{"Filters":[{"Field":1534,"Operator":1,"Value":"2010-04-15","AndOr":0},{"Field":1705,"Operator":0,"Value":"AC","AndOr":0}],"SortParamAndOrder":{"Order":0,"SortParamArray":[0]},"PageIndex":1,"PageSize":100,"RecordCountRequired":true}
+client|Updates-Client-Email|{"ClientEmail":[{"IsNew":true,"EmailAddress":"abcde@wolterskluwer.com","EmailType":"Business 2","Status":true,"EmployeePlanSubEntityTypeCd":"ADMIN","IsPrimary":true,"Guid":"1627aea5-8e0a-4371-9022-9b504344e724"}],"ClientId":"exm124","ClientSubordinateId":"subid"}
+client|Updates-Client-Instant-Messenger|{"ClientId":"exm124","ClientInstantMessenger":[{"IsNew":true,"Status":true,"ScreenName":"Tester","InstantMessengerType":"Business","EmployeePlanSubEntityTypeCd":"ADMIN","InstantMessengerProvider":"AIM","Guid":"1627aea5-8e0a-4371-9022-9b504344e724"}],"ClientSubordinateId":"subid"}
+client|Updates-Client-Phone|{"ClientId":"exm124","ClientPhone":[{"IsNew":true,"Number":"1747412097421","Extension":"91","PhoneType":"Assistant","CountryCode":"USA","EmployeePlanSubEntityTypeCd":"ADMIN","IsSIPNumber":true,"IsPrimary":true,"Guid":"1627aea5-8e0a-4371-9022-9b504344e724"}],"ClientSubordinateId":"subid"}
+client-contact|Assign-client-contact|{"ClientGuid":"1627aea5-8e0a-4371-9022-9b504344e724","ClientContactGuid":"1627aea5-8e0a-4371-9022-9b504344e724"}
+client-contact|Gets-the-client-contact-details-based-on-the-Client-Guid|{"PageIndex":1,"PageSize":50,"SortColumn":32767,"SortOrder":true,"DateTimeField":"1999-05-31T16:20:00+00:00","OriginatingClientSortName":"String content","ClientContactName":"String content","ClientGuid":"1627aea5-8e0a-4371-9022-9b504344e724"}
+data-scan|post-submit-scan-request|{"ScanName":"22 returns not e-filed","Filter":{"ReturnType":"Individual","Region":"Region 1","Office":"Main Office","BusinessUnit":"Unit 1","ReturnGroup":"Group 1","Signer":"John Smith"},"Options":{"ShowLastFour":true,"IncludePasswordProtectedReturns":false,"ReportName":"22 Returns not e-filed"}}
+document|Delete-task-assignments-based-on-file-Guid|{"FileGuidList":["1627aea5-8e0a-4371-9022-9b504344e724"]}
+document|Email-file-as-attachment|{"CC":"String content","FileGuid":"String content","Message":"String content","Subject":"String content","To":"String content"}
+document|Get-all-documents-based-on-Client-Guid-and-Paging|{"ClientGuid":"1627aea5-8e0a-4371-9022-9b504344e724","FilterCriteria":"String content","PageIndex":1,"PageSize":50,"SortColumn":"String content","SortOrder":"String content"}
+document|Mark-documents-as-in-review|{"FileGuidList":["1627aea5-8e0a-4371-9022-9b504344e724"]}
+document|Publish-Documents|{"ExpiryDate":"/Date(928174800000-0700)/","FolderGuid":"String content","InputFileGuid":"String content","PortalReadOnlyModeFlg":true,"UserComments":"String content"}
+document|Reject-documents|{"Comments":"String content","FileGuidList":["1627aea5-8e0a-4371-9022-9b504344e724"],"PortalIntId":2147483647}
+document|Request-clarification-for-documents|{"EmailInfo":{"Mode":0,"AttachFile":true,"AttachPromptFile":true,"Bcc":"String content","Cc":"String content","From":"String content","Message":"String content","Subject":"String content","To":"String content"},"FileGuidList":["1627aea5-8e0a-4371-9022-9b504344e724"]}
+document|Search-document-based-on-advanced-criteria-and-get-the-list-of-Search-results|[{"Mode":0,"CloseParanthesis":"String content","CombineOperator":0,"FieldName":0,"OpenParanthesis":"String content","Operator":0,"Value":"String content"}]
+event-subscription|post-v1-subscription|{"webhookUri":"string","eventTypes":["string"]}
+event-subscription|UpdateSubscription|{"webhookUri":"string","eventTypes":["string"],"updateHmac":false}
+event-notification|post-internalsubscriptions-createsubscriptions|{"WebhookUri":"string","SharedSecret":"string","Accounts":["string"],"EventTypes":["string"],"MaxDeliveryAttempts":0,"EventTimeToLiveInMinutes":0,"MaxEventsPerBatch":0}
+event-notification|post-subscriptions|{"WebhookUri":"string","SharedSecret":"string","Accounts":["string"],"EventTypes":["string"],"MaxDeliveryAttempts":0,"EventTimeToLiveInMinutes":0,"MaxEventsPerBatch":0}
+event-notification|delete-internalsubscriptions-deletesubscription|{"SubscriptionName":"string","Source":"string"}
+event-notification|delete-subscriptions|{"SubscriptionName":"string","Source":"string"}
+event-notification|put-internalsubscriptions-updatesubscription-subscriptionid|{"WebhookUri":"string","SharedSecret":"string","Accounts":["string"],"EventTypes":["string"],"MaxDeliveryAttempts":0,"EventTimeToLiveInMinutes":0,"MaxEventsPerBatch":0}
+event-notification|put-subscriptions-subscriptionid|{"WebhookUri":"string","SharedSecret":"string","Accounts":["string"],"EventTypes":["string"],"MaxDeliveryAttempts":0,"EventTimeToLiveInMinutes":0,"MaxEventsPerBatch":0}
+iq|Get-a-list-of-affected-clients-for-an-Event|{"CurrentPage":1,"Filters":{"AccountNumber":"String content","EventId":"String content","UserId":"String content"},"PageSize":50,"PermissionFilters":{"CrsQuery":{"Position":{"Id":"String content"},"Staff":{"Id":"String content"}},"Office":["String content"],"Signer":{"PreparerName":"String content","SignerCode":"String content"}}}
+iq|Get-a-list-of-ELPs|{"Filters":{"ReturnTypes":["String content"],"Status":[2147483647]}}
+iq|Get-elp-sevents-for-certain-client|{"currentPage":1,"pageSize":1}
+iq|Get-number-of-affected-clients-for-an-Event|{"EventId":"String content","PermissionFilters":{"CrsQuery":{"Position":{"Id":"String content"},"Staff":{"Id":"String content"}},"Office":["String content"],"Signer":{"PreparerName":"String content","SignerCode":"String content"}}}
+notification|Delete-Notifications|["1627aea5-8e0a-4371-9022-9b504344e724"]
+notification|Gets-the-notification-list-based-on-search-criteria|{"PageIndex":1,"PageSize":50,"SortColumn":32767,"SortOrder":true,"DateTimeField":"/Date(928167600000-0500)/","SearchValue":"String content","ReceivedDtTm":"/Date(928167600000-0500)/","Priority":"String content","Source":"String content"}
+notification|Update-Notifications|["1627aea5-8e0a-4371-9022-9b504344e724"]
+billing|Get-open-invoices|{"PageIndex":1,"PageSize":50,"ClientGuid":"String content"}
+mailing-list|Delete-mailing-list|{"firmMailingListGuid":"1b534d05-b106-47c1-a320-99a63a33db08"}
+email-invoice|BatchProcessEmailInvoicePreference|{"emailInvoicePreference":[{"clientGuid":"string","recipientcode":{},"clientContactGuid":"string","emailGuid":"string","invoice":true,"statement":true}]}
+service-code|AddCategory|{"categoryID":"string","categoryName":"string"}
+service-code|AddSubCategory|{"categoryGUID":"string","subCategoryID":"string","subCategoryName":"string"}
+service-code|UpdateCategory|{"categoryID":"string","categoryName":"string","categoryGUID":"string"}
+service-code|UpdateSubCategory|{"categoryGUID":"string","subCategoryGUID":"string","subCategoryID":"string","subCategoryName":"string"}
+time-capture|Deletes-the-transaction|{"TimeCaptureGuids":["1627aea5-8e0a-4371-9022-9b504344e724"]}
+time-capture|Get-Client-Lookup|{"IncludeNoSelection":true,"IncludeNonBillable":true,"Keywords":[2147483647],"LookupParam":{"Filter":"String content","SearchColumn":"String content"}}
+time-capture|Get-Project-Lookup|{"ClientGuid":"1627aea5-8e0a-4371-9022-9b504344e724","IncludeCompletedProjects":true}
+time-capture|Get-Reason-Code-Lookup|{"Type":0}
+time-capture|Get-Service-Code-Lookup|{"BillableType":2147483647,"IncludeNoSelection":true}
+time-capture|Get-Workstep-LookUp|{"IncludeCompletedWorksteps":true,"ProjectGuid":"1627aea5-8e0a-4371-9022-9b504344e724"}
+time-capture|Retrieves-CPECourseCredit|{"WipGuid":"1627aea5-8e0a-4371-9022-9b504344e724"}
+time-capture|Retrieves-the-transaction|{"ClientGuidOperator":0,"ClientGuids":["1627aea5-8e0a-4371-9022-9b504344e724"],"CurrentStaffGuid":"1627aea5-8e0a-4371-9022-9b504344e724","ReviewerStaffGuidOperator":0,"ReviewerStaffGuids":["1627aea5-8e0a-4371-9022-9b504344e724"],"StaffGuids":["1627aea5-8e0a-4371-9022-9b504344e724"],"Dates":["/Date(928174800000-0700)/"],"DateOperator":0,"TCStatusCodes":[0],"FirmGuid":"1627aea5-8e0a-4371-9022-9b504344e724","ViewTypeId":2147483647,"ClientId":"String content","ClientSubId":"String content","ClientSelectionType":0,"ProjectIntIds":[1],"ReviewerIntIDs":[1],"ReviewerIntIdOperator":0,"StaffGuidOperator":0,"TCStatusOperator":0,"PageIndex":1,"PageSize":50,"TotalRecordCount":0}
+time-capture|Updates-the-TimeCapture-Status|{"timeCaptureGuidList":[{"timeCaptureGuid":"1627aea5-8e0a-4371-9022-9b504344e724","AcctPeriodDate":"/Date(928174800000-0700)/"}],"timeCaptureIntIdList":[{"timeCaptureIntId":1,"AcctPeriodDate":"/Date(928174800000-0700)/"}],"StatusCode":0,"OverrideWarning":true}
+time-capture-v2|GetWorkflowCheckListLookUp|{"TaskId":0}
+time-capture-v2|GetWorkFlowTaskLookUp|{"ClientGuid":"string","IncludeCompletedTask":true}
+staff|Search-for-Staff|{"Filters":[{"AndOr":0,"Field":0,"Operator":0,"Value":"String content"}],"PageIndex":1,"PageSize":50,"RecordCountRequired":true}
+efile-status|Gets-the-Elf-Status-based-on-list-of-Clients|{"ClientIDs":["TEST1","TEST2"],"ClientGUIDs":["string"],"LastDateTimeCalled":"/Date(122035 )/","SummaryStatus":0}
+efile-status|Gets-the-Elf-Status-based-on-list-of-Returns|{"ReturnIDs":["2021I:TEST1:V1","2021I:TEST2:V1"],"ReturnGUIDs":["string"],"LastDateTimeCalled":"/Date(122035 )/"}
+efile-status|Gets-the-Elf-Status-based-on-one-Account|{"LastCall":"/Date(122035 )/","PageIndex":1,"PageSize":100,"SummaryStatus":0}
+tax-v1|Export-tax-return-data-async|{"ReturnIds":["2021:I:TEST1:V1","2021:I:TEST2:V2","2021:I:TEST3:V1"],"TaxDataExportOptions":{"IncludeInputData":true,"IncludeGovernmentData":true,"ExportCode":"","TaxDataFileFormat":1}}
+tax-v1|Export-tax-return-data-sync|{"ReturnId":"2021:I:TEST1:V1","TaxDataExportOptions":{"IncludeInputData":true,"IncludeGovernmentData":true,"ExportCode":null,"TaxDataFileFormat":0}}
+tax-v1|Get-return-templates|{"TaxYear":2021,"ReturnTypeCode":"I"}
+tax-v1|Get-returns|{"TaxYear":2021,"TaxProduct":"string","SignerCode":"string","PageSize":10,"PageIndex":1,"ReturnGroupGuid":"3fa85f64-5717-4562-b3fc-2c963f66afa6","ReturnType":"string","OfficeGuid":"3fa85f64-5717-4562-b3fc-2c963f66afa6","BusinessUnitGuid":"3fa85f64-5717-4562-b3fc-2c963f66afa6","SortOrder":"string","SortColumn":"string","IsTaxBookCreated":true}
+tax|post-return-save-as|{"ReturnId":"2021I:TEST1:V1","Description":""}
+tax|delete-returns|{"ReturnId":["2021I:TEST1:V1","2021I:TEST2:V1"],"RecoveryCopies":false,"K1ImportFiles":false}
+tax|post-return-complexity-factors|{"ReturnId":["2021I:TEST1:V1","2021I:TEST2:V1"]}
+tax|post-return-latest-history|{"ReturnId":["2021I:TEST1:V1","2021I:TEST2:V1"],"Activities":["DC","OP"]}
+tax|post-return-prohibit-changes|{"ReturnId":["2021I:TEST1:V1","2021I:TEST2:V1"]}
+tax|post-calculate-return|{"ReturnId":["2021I:TEST1:V1","2021I:TEST2:V1"],"ConfigurationXml":"<TaxCalculateReturnOptions><TaxReturnClientDataOptions>KeepCurrentClientInformationInTaxReturn</TaxReturnClientDataOptions><TaxReturnCalcAuthorizationOptions>ApplyAuthorizationsIfNeeded</TaxReturnCalcAuthorizationOptions></TaxCalculateReturnOptions>"}
+tax|post-split-joint-return|{"ReturnId":"2021I:JointIndvidual:V1","SpouseClientId":"SpouseClientId","SpouseFirstName":"SpouseFirstName","ReturnCreationOption":"CreateNewVersion"}
+tax|post-elf-release-returns|{"ReturnUnitKeyGuid":"8393651c-59e1-40c0-8d45-dded6e935581","UploadHistoryGuid":"c3c2f7c8-2692-484c-a43e-a05b61def459","UploadHistoryKey":123456}
+tax|post-return-sections|{"ReturnId":"2021I:TEST1:V1"}
+tax|put-unlock-return|{"ReturnId":"2020I:TEST1:V1"}
+tax|put-return-prohibit-changes|{"ReturnId":"2021I:TEST1:V1","Lock":true}
+tax|update-return-description|{"ReturnId":"2021I:TEST1:V1","Description":"For extension only"}
+tax|post-returns-status|{"ReturnId":["2021I:TEST1:V1","2021I:TEST2:V1"],"Status":"Complete"}
+tax|post-user-audit|{"UserId":"John.Doe","StartDate":"2022-02-02","EndDate":"2022-02-02","Activities":["CAL","CRT"]}
+tax-search|post-api-search|{"correlationId":"string","searchText":"string","taxYear":0,"system":"string","version":"string"}
+workflow-firm|post-deliverables-search|{"stateName":"string","stateForm":"string","formFilingCode":"string","taxTypeCategory":"string","taskTypeId":0,"jurisdictionId":0,"dueDateRuleId":0,"pageNumber":0,"pageSize":0}
+workflow-firm|CreateFsdDeliverable|{"taskTypeId":5,"StateName":"CA Composite","StateForm":"UCT 101","isDefaultDeliverable":false,"dueDateOption":"RelativeToPed","relativeToPed":{"originalDueDate":"2026-04-15","isDueDateAfterPED":false,"isSameMonthAsPED":false,"extensions":["2026-06-15","2026-10-15"]}}
+workflow-firm|UpdateFsdDeliverable|{"isDefaultDeliverable":false,"relativeToPed":{"originalDueDate":"2026-04-15","isDueDateAfterPED":false,"isSameMonthAsPED":false,"extensions":["2026-06-15","2026-10-15"]}}
+workflow-task|checklistactualtime|{"time":0,"replaceTime":true}
+workflow-task|checklistbudgettime|{"time":0,"plusMinusOriginalBudget":0,"replaceTime":true}
+workflow-task|eFile|{"eFiledOn":"2026-08-21","dcn":"string","eFiledBy":"string","eFileAcceptedOn":"2026-08-21","eFileRejectedOn":"2026-08-21","consentReceivedOn":"2026-08-21"}
+workflow-task|put-taskid-signoff-signoffid|{"statusName":"string","signOffBy":"string","signOffDate":"2026-08-21","signOffComments":"string","requiredName":"string","requiredDate":"2026-08-21","requiredComments":"string"}
+workflow-task|post-searchtaskbystatus|{"taskId":0,"clientName":"string","accountNumber":"string","taskType":"string","taskCode":"string","categoryCode":"string","categoryName":"string","taskDescription":"string","periodEndDate":"2026-08-21","status":"string","fromDate":"2026-08-21","toDate":"2026-08-21","pageCount":0,"pageIndex":0}
+workflow-task|post-taskid-searchtaskbymovingstatus|{"clientName":"string","accountNumber":"string","periodEndDate":"2026-08-21","taskDescription":"string"}
+workflow-task|MoveTask|{"toStatus":"string","toWhom":"string","addTime":"string","routingSheetRole":false,"signOff":"string","comments":"string"}
+workflow-task|post-search|{"pageIndex":1,"pageCount":5,"clientName":"Holmes","BranchName":"Green Bay","TaskType":"MyTax","TaskDescription":"testing for mytask","fromPeriodEndDate":"2021-11-30","toPeriodEndDate":"2022-01-31","priority":"Low","assignedTo":"Scott Lee","UpdatedOnFrom":"2021-11-30","UpdatedOnTo":"2022-11-30","IncludeStatus":"To Be Scanned"}
+workflow-task|post-v2-1-task-search|{"clientName":"string","accountNumber":"string","taskType":"string","taskDescription":"string","fromPeriodEndDate":"2026-08-21","toPeriodEndDate":"2026-08-21","priority":"string","includeStatus":"string","excludeStatus":"string","assignedTo":"string","updatedOnFrom":"2026-08-21","updatedOnTo":"2026-08-21","pageCount":0,"pageIndex":0}
+workflow-task|TaskSearchV2-2|{"clientName":"string","accountNumber":"string","taskType":"string","taskDescription":"string","fromPeriodEndDate":"2026-08-21","toPeriodEndDate":"2026-08-21","priority":"string","includeStatus":"string","excludeStatus":"string","assignedTo":"string","updatedOnFrom":"2026-08-21","updatedOnTo":"2026-08-21","pageCount":0,"pageIndex":0}
+workflow-task|AddChecklist|{"checklistDescription":"string","assignedPerson":"string","checklistName":"string","associatedStatusName":"string","checklistDueDate":"2026-08-21","assignedDate":"2026-08-21","checklistDone":"string","checklistCompletedBy":"string","checklistCompletionDate":"2026-08-21","checklistStatus":"string","checklistAction":"string","checklistBucket":"string","comments":"string","checklistOrder":0}
+workflow-task|AddIssuepoint|{"points":"string","response":"string","referencePage":"string","priorYearAmount":"string","submitBy":0,"submitTo":0,"dateSubmit":"2026-08-21","closed":"string","pointsType":"string","updatedBy":0,"updatedOn":"2026-08-21","actions":"string","respondedBy":0,"appliedTo":"string","toClientId":0,"extensionType":"string","mailedBy":0,"createdDate":"2026-08-21"}
+workflow-task|Addv21Issuepoint|{"points":"string","response":"string","referencePage":"string","assignedTo":"string","priorYearAmount":"string","submitBy":0,"submitTo":0,"dateSubmit":"2026-08-21","closed":"string","pointsType":"string","updatedBy":0,"updatedOn":"2026-08-21","actions":"string","respondedBy":0,"appliedTo":"string","toClientId":0,"extensionType":"string","mailedBy":0,"createdDate":"2026-08-21"}
+workflow-task|AddTaskDocument|{"urlName":"string","urlAddress":"string"}
+workflow-task|CreateTaskDeliverable|{"stateForm":"string","stateName":"string","comments":"string"}
+workflow-task|put-movetask-taskid|{"toStatus":"string","toWhom":"string","addTime":"string","routingSheetRole":false,"signOff":"string","comments":"string"}
+workflow-task|put-taskid-actualtime|{"role":"string","replaceTime":true,"comments":"string","userEmail":"string","time":0}
+workflow-task|put-taskid-budgettime|{"role":"string","replaceTime":true,"comments":"string","time":0,"plusMinusOriginalBudget":0}
+workflow-task|CreateAllDeliverable|{"stateName":"string","stateForm":"string","dueDateRuleId":0,"comments":"string"}
+workflow-task|post-taskid-actualtime|{"role":"string","replaceTime":true,"comments":"string","userEmail":"string","time":0}
+workflow-task|put-taskid-actualtime-role|{"userEmail":"string","time":0}
+workflow-task|post-taskid-budgettime|{"role":"string","replaceTime":true,"comments":"string","time":0,"plusMinusOriginalBudget":0}
+workflow-task|put-taskid-budgettime-role|{"time":0,"plusMinusOriginalBudget":0}
+workflow-task|Patchchecklist|{"checklistDescription":"string","assignedPerson":"string","checklistName":"string","associatedStatusName":"string","checklistDueDate":"2026-08-21","assignedDate":"2026-08-21","checklistDone":"string","checklistCompletedBy":"string","checklistCompletionDate":"2026-08-21","checklistStatus":"string","checklistAction":"string","checklistBucket":"string","comments":"string","checklistOrder":0}
+workflow-task|PatchTaskExtension|{"ExtensionPrepMethodId":0,"PayMethodId":0,"PayAmount":0,"IsNotFiled":true,"FilingMethodId":0,"ExtensionFiledOn":"string","WhofiledextensionEmailId":"string","ExtensionDCN":"string","Comments":"string"}
+workflow-task|UpdateIssuepoint|{"points":"string","response":"string","referencePage":"string","priorYearAmount":"string","submitBy":0,"submitTo":0,"dateSubmit":"2026-08-21","closed":"string","pointsType":"string","updatedBy":0,"updatedOn":"2026-08-21","actions":"string","respondedBy":0,"appliedTo":"string","toClientId":0,"extensionType":"string","mailedBy":0,"createdDate":"2026-08-21"}
+workflow-task|Updatev21Issuepoint|{"points":"string","response":"string","referencePage":"string","priorYearAmount":"string","submitBy":0,"submitTo":0,"dateSubmit":"2026-08-21","closed":"string","pointsType":"string","updatedBy":0,"updatedOn":"2026-08-21","actions":"string","respondedBy":0,"appliedTo":"string","toClientId":0,"extensionType":"string","mailedBy":0,"createdDate":"2026-08-21"}
+workstream|Get-Open-Projects-For-Client|{"PageIndex":1,"PageSize":50,"ClientGuid":"String content"}
+workstream|Get-Open-Projects-For-Logged-In-Staff|{"PageIndex":1,"PageSize":50}
+workstream|Get-workflow-Projects-For-Client|{"PageIndex":1,"PageSize":50,"ClientGuid":"String content"}
+workstream|Retrieves-Project-Workstream-Detail|{"ClientGuid":"1627aea5-8e0a-4371-9022-9b504344e724","ProjectGuid":"1627aea5-8e0a-4371-9022-9b504344e724","WorkStepGuid":"1627aea5-8e0a-4371-9022-9b504344e724"}
+data-access|AddressRequest-v1|{"IsFullLoad":true,"DateType":1001,"FromDate":"string","ToDate":"string","FileType":1,"IncludeDeleted":true}
+data-access|AddressRequest-v2|{"IsFullLoad":true,"DateType":1001,"FromDate":"string","ToDate":"string","FileType":1,"IncludeDeleted":true}
+data-access|AddressRequest-v3|{"IsFullLoad":true,"DateType":1001,"FromDate":"string","ToDate":"string","FileType":1,"IncludeDeleted":true}
+data-access|ARChargesRequest-v1|{"IsFullLoad":true,"DateType":2601,"FromDate":"string","ToDate":"string","FileType":1,"IncludeDeleted":true}
+data-access|ARChargesRequest-v2|{"IsFullLoad":true,"DateType":2601,"FromDate":"string","ToDate":"string","FileType":1,"IncludeDeleted":true}
+data-access|ARDistributionRequest-v1|{"IsFullLoad":true,"DateType":7001,"FromDate":"string","ToDate":"string","FileType":1,"IncludeDeleted":true}
+data-access|ARDistributionRequest-v2|{"IsFullLoad":true,"DateType":7001,"FromDate":"string","ToDate":"string","FileType":1,"IncludeDeleted":true}
+data-access|ARTransactionRequest-v1|{"IsFullLoad":true,"DateType":2701,"FromDate":"string","ToDate":"string","FileType":1,"IncludeDeleted":true}
+data-access|ARTransactionRequest-v2|{"IsFullLoad":true,"DateType":2701,"FromDate":"string","ToDate":"string","FileType":1,"IncludeDeleted":true}
+data-access|ARTransactionRequest-v3|{"IsFullLoad":true,"DateType":2701,"FromDate":"string","ToDate":"string","FileType":1,"IncludeDeleted":true}
+data-access|BankedHoursRequest-v1|{"IsFullLoad":true,"DateType":6401,"FromDate":"string","ToDate":"string","FileType":1,"IncludeDeleted":true}
+data-access|BankedHoursRequest-v2|{"IsFullLoad":true,"DateType":6401,"FromDate":"string","ToDate":"string","FileType":1,"IncludeDeleted":true}
+data-access|BusinessHoursRequest-v1|{"IsFullLoad":true,"DateType":6501,"FromDate":"string","ToDate":"string","FileType":1,"IncludeDeleted":true}
+data-access|ClientAssociateContactRequest-v1|{"IsFullLoad":true,"DateType":1101,"FromDate":"string","ToDate":"string","FileType":1,"IncludeDeleted":true}
+data-access|ClientAssociateContactRequest-v2|{"IsFullLoad":true,"DateType":1101,"FromDate":"string","ToDate":"string","FileType":1,"IncludeDeleted":true}
+data-access|ClientAssociateRequest-v1|{"IsFullLoad":true,"DateType":1201,"FromDate":"string","ToDate":"string","FileType":1,"IncludeDeleted":true}
+data-access|ClientAssociateRequest-v2|{"IsFullLoad":true,"DateType":1201,"FromDate":"string","ToDate":"string","FileType":1,"IncludeDeleted":true}
+data-access|ClientBillingEmailRequest-v1|{"IsFullLoad":true,"DateType":8002,"FromDate":"string","ToDate":"string","FileType":1,"IncludeDeleted":true}
+data-access|ClientBillingFeeAgreementRequest-v1|{"IsFullLoad":true,"DateType":2801,"FromDate":"string","ToDate":"string","FileType":1,"IncludeDeleted":true}
+data-access|ClientBillingFeeAgreementRequest-v2|{"IsFullLoad":true,"DateType":2801,"FromDate":"string","ToDate":"string","FileType":1,"IncludeDeleted":true}
+data-access|ClientBillingFeeAgreementRequest-v3|{"IsFullLoad":true,"DateType":2801,"FromDate":"string","ToDate":"string","FileType":1,"IncludeDeleted":true}
+data-access|ClientBillingFeeAgreementRequest-v4|{"IsFullLoad":true,"DateType":2801,"FromDate":"string","ToDate":"string","FileType":1,"IncludeDeleted":true}
+data-access|ClientClientRefBridgeRequest-v1|{"IsFullLoad":true,"DateType":1301,"FromDate":"string","ToDate":"string","FileType":1,"IncludeDeleted":true}
+data-access|ClientClientRefBridgeRequest-v2|{"IsFullLoad":true,"DateType":1301,"FromDate":"string","ToDate":"string","FileType":1,"IncludeDeleted":true}
+data-access|ClientContactBillingEmail-v1|{"IsFullLoad":true,"DateType":9801,"FromDate":"string","ToDate":"string","FileType":1,"IncludeDeleted":true}
+data-access|ClientContactRequest-v1|{"IsFullLoad":true,"DateType":1401,"FromDate":"string","ToDate":"string","FileType":1,"IncludeDeleted":true}
+data-access|ClientContactRequest-v2|{"IsFullLoad":true,"DateType":1401,"FromDate":"string","ToDate":"string","FileType":1,"IncludeDeleted":true}
+data-access|ClientCorpRequest-v1|{"IsFullLoad":true,"DateType":8401,"FromDate":"string","ToDate":"string","FileType":1,"IncludeDeleted":true}
+data-access|ClientCRSRequest-v1|{"IsFullLoad":true,"DateType":5001,"FromDate":"string","ToDate":"string","FileType":1,"IncludeDeleted":true}
+data-access|ClientCRSRequest-v2|{"IsFullLoad":true,"DateType":5001,"FromDate":"string","ToDate":"string","FileType":1,"IncludeDeleted":true}
+data-access|ClientCRSRequest-v3|{"IsFullLoad":true,"DateType":5001,"FromDate":"string","ToDate":"string","FileType":1,"IncludeDeleted":true}
+data-access|ClientCustomClientTypeRequest-v1|{"IsFullLoad":true,"DateType":8201,"FromDate":"string","ToDate":"string","FileType":1,"IncludeDeleted":true}
+data-access|ClientCustomFieldRequest-v1|{"IsFullLoad":true,"DateType":5101,"FromDate":"string","ToDate":"string","FileType":1,"IncludeDeleted":true}
+data-access|ClientCustomFieldRequest-v2|{"IsFullLoad":true,"DateType":5101,"FromDate":"string","ToDate":"string","FileType":1,"IncludeDeleted":true}
+data-access|ClientCustomFieldRequest-v3|{"IsFullLoad":true,"DateType":5101,"FromDate":"string","ToDate":"string","FileType":1,"IncludeDeleted":true}
+data-access|ClientCustomIdNumberRequest-v1|{"IsFullLoad":true,"DateType":6901,"FromDate":"string","ToDate":"string","FileType":1,"IncludeDeleted":true}
+data-access|ClientEmployeePlanFlatRequest-v1|{"IsFullLoad":true,"DateType":9701,"FromDate":"string","ToDate":"string","FileType":1,"IncludeDeleted":true}
+data-access|ClientEmployeeplanRequest-v1|{"IsFullLoad":true,"DateType":1701,"FromDate":"string","ToDate":"string","FileType":1,"IncludeDeleted":true}
+data-access|ClientEmployeeplanRequest-v2|{"IsFullLoad":true,"DateType":1701,"FromDate":"string","ToDate":"string","FileType":1,"IncludeDeleted":true}
+data-access|ClientEmployeeplanRequest-v3|{"IsFullLoad":true,"DateType":1701,"FromDate":"string","ToDate":"string","FileType":1,"IncludeDeleted":true}
+data-access|ClientFiduciaryRequest-v1|{"IsFullLoad":true,"DateType":8301,"FromDate":"string","ToDate":"string","FileType":1,"IncludeDeleted":true}
+data-access|ClientGroupRequest-v1|{"IsFullLoad":true,"DateType":1801,"FromDate":"string","ToDate":"string","FileType":1,"IncludeDeleted":true}
+data-access|ClientGroupRequest-v2|{"IsFullLoad":true,"DateType":1801,"FromDate":"string","ToDate":"string","FileType":1,"IncludeDeleted":true}
+data-access|ClientIndividualRequest-v1|{"IsFullLoad":true,"DateType":5201,"FromDate":"string","ToDate":"string","FileType":1,"IncludeDeleted":true}
+data-access|ClientIndividualRequest-v2|{"IsFullLoad":true,"DateType":5201,"FromDate":"string","ToDate":"string","FileType":1,"IncludeDeleted":true}
+data-access|ClientNonProfitRequest-v1|{"IsFullLoad":true,"DateType":8501,"FromDate":"string","ToDate":"string","FileType":1,"IncludeDeleted":true}
+data-access|ClientNoteRequest-v1|{"IsFullLoad":true,"DateType":2001,"FromDate":"string","ToDate":"string","FileType":1,"IncludeDeleted":true}
+data-access|ClientPartnershiprequest-v1|{"IsFullLoad":true,"DateType":8601,"FromDate":"string","ToDate":"string","FileType":1,"IncludeDeleted":true}
+data-access|ClientPracticeRequest-v1|{"IsFullLoad":true,"DateType":2901,"FromDate":"string","ToDate":"string","FileType":1,"IncludeDeleted":true}
+data-access|ClientPracticeRequest-v2|{"IsFullLoad":true,"DateType":2901,"FromDate":"string","ToDate":"string","FileType":1,"IncludeDeleted":true}
+data-access|ClientPracticeRequest-v3|{"IsFullLoad":true,"DateType":2903,"FromDate":"string","ToDate":"string","FileType":1,"IncludeDeleted":true}
+data-access|ClientRequest-v1|{"IsFullLoad":true,"DateType":1501,"FromDate":"string","ToDate":"string","FileType":1,"IncludeDeleted":true}
+data-access|ClientRequest-v2|{"IsFullLoad":true,"DateType":1501,"FromDate":"string","ToDate":"string","FileType":1,"IncludeDeleted":true}
+data-access|ClientRequest-v3|{"IsFullLoad":true,"DateType":1501,"FromDate":"string","ToDate":"string","FileType":1,"IncludeDeleted":true}
+data-access|ClientSoleProprietorshipRequest-v1|{"IsFullLoad":true,"DateType":8101,"FromDate":"string","ToDate":"string","FileType":1,"IncludeDeleted":true}
+data-access|ClientTaxRate-v1|{"IsFullLoad":true,"DateType":3001,"FromDate":"string","ToDate":"string","FileType":1,"IncludeDeleted":true}
+data-access|ClientTaxRate-v2|{"IsFullLoad":true,"DateType":3001,"FromDate":"string","ToDate":"string","FileType":1,"IncludeDeleted":true}
+data-access|CPECourseCreditRequest-v1|{"IsFullLoad":true,"DateType":6301,"FromDate":"string","ToDate":"string","FileType":1,"IncludeDeleted":true}
+data-access|CPERequest-v1|{"IsFullLoad":true,"DateType":6201,"FromDate":"string","ToDate":"string","FileType":1,"IncludeDeleted":true}
+data-access|EmailRequest-v1|{"IsFullLoad":true,"DateType":1601,"FromDate":"string","ToDate":"string","FileType":1,"IncludeDeleted":true}
+data-access|EmailRequest-v2|{"IsFullLoad":true,"DateType":1601,"FromDate":"string","ToDate":"string","FileType":1,"IncludeDeleted":true}
+data-access|FirmFormRequest-v1|{"IsFullLoad":true,"DateType":3701,"FromDate":"string","ToDate":"string","FileType":1,"IncludeDeleted":true}
+data-access|FirmFormRequest-v2|{"IsFullLoad":true,"DateType":3701,"FromDate":"string","ToDate":"string","FileType":1,"IncludeDeleted":true}
+data-access|FirmFormRequest-v3|{"IsFullLoad":true,"DateType":3701,"FromDate":"string","ToDate":"string","FileType":1,"IncludeDeleted":true}
+data-access|FirmReasonRequest-v1|{"IsFullLoad":true,"DateType":2301,"FromDate":"string","ToDate":"string","FileType":1,"IncludeDeleted":true}
+data-access|FirmRequest-v1|{"IsFullLoad":true,"DateType":2201,"FromDate":"string","ToDate":"string","FileType":1,"IncludeDeleted":true}
+data-access|FirmStatusRequest-v1|{"IsFullLoad":true,"DateType":3801,"FromDate":"string","ToDate":"string","FileType":1,"IncludeDeleted":true}
+data-access|FirmStatusRequest-v2|{"IsFullLoad":true,"DateType":3801,"FromDate":"string","ToDate":"string","FileType":1,"IncludeDeleted":true}
+data-access|ImAddressRequest-v1|{"IsFullLoad":true,"DateType":1901,"FromDate":"string","ToDate":"string","FileType":1,"IncludeDeleted":true}
+data-access|ImAddressRequest-v2|{"IsFullLoad":true,"DateType":1901,"FromDate":"string","ToDate":"string","FileType":1,"IncludeDeleted":true}
+data-access|InterimProjectRequest-v1|{"IsFullLoad":true,"DateType":3901,"FromDate":"string","ToDate":"string","FileType":1,"IncludeDeleted":true}
+data-access|InterimProjectRequest-v2|{"IsFullLoad":true,"DateType":3901,"FromDate":"string","ToDate":"string","FileType":1,"IncludeDeleted":true}
+data-access|InterimProjectRequest-v3|{"IsFullLoad":true,"DateType":3901,"FromDate":"string","ToDate":"string","FileType":1,"IncludeDeleted":true}
+data-access|InterimProjectWorkstepRequest-v1|{"IsFullLoad":true,"DateType":4001,"FromDate":"string","ToDate":"string","FileType":1,"IncludeDeleted":true}
+data-access|InterimProjectWorkstepRequest-v2|{"IsFullLoad":true,"DateType":4001,"FromDate":"string","ToDate":"string","FileType":1,"IncludeDeleted":true}
+data-access|InterimWorkingProjectFileFolderAudit-v1|{"IsFullLoad":true,"DateType":4101,"FromDate":"string","ToDate":"string","FileType":1,"IncludeDeleted":true}
+data-access|InterimWorkingProjectFormDueDate-v1|{"IsFullLoad":true,"DateType":4201,"FromDate":"string","ToDate":"string","FileType":1,"IncludeDeleted":true}
+data-access|InterimWorkingProjectFormDueDate-v2|{"IsFullLoad":true,"DateType":4201,"FromDate":"string","ToDate":"string","FileType":1,"IncludeDeleted":true}
+data-access|InterimWorkingProjectFormDueDate-v3|{"IsFullLoad":true,"DateType":4201,"FromDate":"string","ToDate":"string","FileType":1,"IncludeDeleted":true}
+data-access|InterimWorkingProjectMilestoneDate-v1|{"IsFullLoad":true,"DateType":4301,"FromDate":"string","ToDate":"string","FileType":1,"IncludeDeleted":true}
+data-access|InterimWorkingProjectMilestoneDate-v2|{"IsFullLoad":true,"DateType":4301,"FromDate":"string","ToDate":"string","FileType":1,"IncludeDeleted":true}
+data-access|InterimWorkingProjectRoleAssignee-v1|{"IsFullLoad":true,"DateType":4401,"FromDate":"string","ToDate":"string","FileType":1,"IncludeDeleted":true}
+data-access|InterimWorkingProjectRoleAssignee-v2|{"IsFullLoad":true,"DateType":4401,"FromDate":"string","ToDate":"string","FileType":1,"IncludeDeleted":true}
+data-access|InterimWorkingProjectStatusAudit-v1|{"IsFullLoad":true,"DateType":4801,"FromDate":"string","ToDate":"string","FileType":1,"IncludeDeleted":true}
+data-access|InterimWorkingProjectStatusAudit-v2|{"IsFullLoad":true,"DateType":4801,"FromDate":"string","ToDate":"string","FileType":1,"IncludeDeleted":true}
+data-access|InterimWorkingProjectWorkStepAssignmentDetail-v1|{"IsFullLoad":true,"DateType":4501,"FromDate":"string","ToDate":"string","FileType":1,"IncludeDeleted":true}
+data-access|InterimWorkingProjectWorkStepAssignmentDetail-v2|{"IsFullLoad":true,"DateType":4501,"FromDate":"string","ToDate":"string","FileType":1,"IncludeDeleted":true}
+data-access|InvoiceNoteRequest-v1|{"IsFullLoad":true,"DateType":7301,"FromDate":"string","ToDate":"string","FileType":1,"IncludeDeleted":true}
+data-access|InvoiceRequest-v1|{"IsFullLoad":true,"DateType":3101,"FromDate":"string","ToDate":"string","FileType":1,"IncludeDeleted":true}
+data-access|InvoiceRequest-v2|{"IsFullLoad":true,"DateType":3101,"FromDate":"string","ToDate":"string","FileType":1,"IncludeDeleted":true}
+data-access|InvoiceSalesTaxRequest-v1|{"IsFullLoad":true,"DateType":7101,"FromDate":"string","ToDate":"string","FileType":1,"IncludeDeleted":true}
+data-access|MailingListAssignmentRequest-v1|{"IsFullLoad":true,"DateType":9001,"FromDate":"string","ToDate":"string","FileType":1,"IncludeDeleted":true}
+data-access|MailingListRequest-v1|{"IsFullLoad":true,"DateType":8901,"FromDate":"string","ToDate":"string","FileType":1,"IncludeDeleted":true}
+data-access|PhoneRequest-v1|{"IsFullLoad":true,"DateType":2101,"FromDate":"string","ToDate":"string","FileType":1,"IncludeDeleted":true}
+data-access|PhoneRequest-v2|{"IsFullLoad":true,"DateType":2101,"FromDate":"string","ToDate":"string","FileType":1,"IncludeDeleted":true}
+data-access|ProductivityGoalsRequest-v1|{"IsFullLoad":true,"DateType":6601,"FromDate":"string","ToDate":"string","FileType":1,"IncludeDeleted":true}
+data-access|ProjectBillRateDetailRequest-v1|{"IsFullLoad":true,"DateType":9601,"FromDate":"string","ToDate":"string","FileType":1,"IncludeDeleted":true}
+data-access|ProjectBillRateRequest-v1|{"IsFullLoad":true,"DateType":9501,"FromDate":"string","ToDate":"string","FileType":1,"IncludeDeleted":true}
+data-access|ProjectBudgetRequest-v1|{"IsFullLoad":true,"DateType":9301,"FromDate":"string","ToDate":"string","FileType":1,"IncludeDeleted":true}
+data-access|ProjectBusinessUnitHistoryRequest-v1|{"IsFullLoad":true,"DateType":9401,"FromDate":"string","ToDate":"string","FileType":1,"IncludeDeleted":true}
+data-access|ProjectCustomFieldRequest-v1|{"IsFullLoad":true,"DateType":8701,"FromDate":"string","ToDate":"string","FileType":1,"IncludeDeleted":true}
+data-access|ProjectDeliveryMethodRequest-v1|{"IsFullLoad":true,"DateType":8801,"FromDate":"string","ToDate":"string","FileType":1,"IncludeDeleted":true}
+data-access|ProjectLinkedWorkObjectsRequest-v1|{"IsFullLoad":true,"DateType":9101,"FromDate":"string","ToDate":"string","FileType":1,"IncludeDeleted":true}
+data-access|ProjectMasterRequest-v1|{"IsFullLoad":true,"DateType":4601,"FromDate":"string","ToDate":"string","FileType":1,"IncludeDeleted":true}
+data-access|ProjectMasterRequest-v2|{"IsFullLoad":true,"DateType":4601,"FromDate":"string","ToDate":"string","FileType":1,"IncludeDeleted":true}
+data-access|ProjectRelatedProjectMapRequest-v1|{"IsFullLoad":true,"DateType":9201,"FromDate":"string","ToDate":"string","FileType":1,"IncludeDeleted":true}
+data-access|ServiceCodeCategoryRequest-v1|{"IsFullLoad":true,"DateType":7701,"FromDate":"string","ToDate":"string","FileType":1,"IncludeDeleted":true}
+data-access|ServiceCodeRateRequest-v1|{"IsFullLoad":true,"DateType":7501,"FromDate":"string","ToDate":"string","FileType":1,"IncludeDeleted":true}
+data-access|ServiceCodeRequest-v1|{"IsFullLoad":true,"DateType":3201,"FromDate":"string","ToDate":"string","FileType":1,"IncludeDeleted":true}
+data-access|ServiceCodeRequest-v2|{"IsFullLoad":true,"DateType":3201,"FromDate":"string","ToDate":"string","FileType":1,"IncludeDeleted":true}
+data-access|ServiceCodeSubCategoryRequest-v1|{"IsFullLoad":true,"DateType":7801,"FromDate":"string","ToDate":"string","FileType":1,"IncludeDeleted":true}
+data-access|ServiceCodeTaxRateRequest-v1|{"IsFullLoad":true,"DateType":7601,"FromDate":"string","ToDate":"string","FileType":1,"IncludeDeleted":true}
+data-access|StaffAddressRequest-v1|{"IsFullLoad":true,"DateType":5501,"FromDate":"string","ToDate":"string","FileType":1,"IncludeDeleted":true}
+data-access|StaffAllowanceRequest-v1|{"IsFullLoad":true,"DateType":6001,"FromDate":"string","ToDate":"string","FileType":1,"IncludeDeleted":true}
+data-access|StaffBillRateRequest-v1|{"IsFullLoad":true,"DateType":5901,"FromDate":"string","ToDate":"string","FileType":1,"IncludeDeleted":true}
+data-access|StaffBusinessHoursRequest-v1|{"IsFullLoad":true,"DateType":7401,"FromDate":"string","ToDate":"string","FileType":1,"IncludeDeleted":true}
+data-access|StaffCustomFieldRequest-v1|{"IsFullLoad":true,"DateType":5401,"FromDate":"string","ToDate":"string","FileType":1,"IncludeDeleted":true}
+data-access|StaffEmailRequest-v1|{"IsFullLoad":true,"DateType":5701,"FromDate":"string","ToDate":"string","FileType":1,"IncludeDeleted":true}
+data-access|StaffIMAddressRequest-v1|{"IsFullLoad":true,"DateType":5801,"FromDate":"string","ToDate":"string","FileType":1,"IncludeDeleted":true}
+data-access|StaffNoteRequest-v1|{"IsFullLoad":true,"DateType":6101,"FromDate":"string","ToDate":"string","FileType":1,"IncludeDeleted":true}
+data-access|StaffPhoneRequest-v1|{"IsFullLoad":true,"DateType":5601,"FromDate":"string","ToDate":"string","FileType":1,"IncludeDeleted":true}
+data-access|StaffRequest-v1|{"IsFullLoad":true,"DateType":2401,"FromDate":"string","ToDate":"string","FileType":1,"IncludeDeleted":true}
+data-access|StaffRequest-v2|{"IsFullLoad":true,"DateType":2401,"FromDate":"string","ToDate":"string","FileType":1,"IncludeDeleted":true}
+data-access|StaffskillRequest-v1|{"IsFullLoad":true,"DateType":2501,"FromDate":"string","ToDate":"string","FileType":1,"IncludeDeleted":true}
+data-access|StaffTeamRequest-v1|{"IsFullLoad":true,"DateType":6801,"FromDate":"string","ToDate":"string","FileType":1,"IncludeDeleted":true}
+data-access|TaxRateEffectiveRequest-v1|{"IsFullLoad":true,"DateType":5301,"FromDate":"string","ToDate":"string","FileType":1,"IncludeDeleted":true}
+data-access|TaxRateRequest-v1|{"IsFullLoad":true,"DateType":7901,"FromDate":"string","ToDate":"string","FileType":1,"IncludeDeleted":true}
+data-access|TaxSignerRequest-v1|{"IsFullLoad":true,"DateType":6701,"FromDate":"string","ToDate":"string","FileType":1,"IncludeDeleted":true}
+data-access|TaxSignerRequest-v2|{"IsFullLoad":true,"DateType":6701,"FromDate":"string","ToDate":"string","FileType":1,"IncludeDeleted":true}
+data-access|WIPCustomFieldRequest-v1|{"IsFullLoad":true,"DateType":3301,"FromDate":"string","ToDate":"string","FileType":1,"IncludeDeleted":true}
+data-access|WIPLogRequest-v1|{"IsFullLoad":true,"DateType":3401,"FromDate":"string","ToDate":"string","FileType":1,"IncludeDeleted":true}
+data-access|WIPLogRequest-v2|{"IsFullLoad":true,"DateType":3401,"FromDate":"string","ToDate":"string","FileType":1,"IncludeDeleted":true}
+data-access|WIPNoteRequest-v1|{"IsFullLoad":true,"DateType":3501,"FromDate":"string","ToDate":"string","FileType":1,"IncludeDeleted":true}
+data-access|WIPRequest-v1|{"IsFullLoad":true,"DateType":4901,"FromDate":"string","ToDate":"string","FileType":1,"IncludeDeleted":true}
+data-access|WIPRequest-v2|{"IsFullLoad":true,"DateType":4901,"FromDate":"string","ToDate":"string","FileType":1,"IncludeDeleted":true}
+data-access|WipWriteUpDownRequest-v1|{"IsFullLoad":true,"DateType":7201,"FromDate":"string","ToDate":"string","FileType":1,"IncludeDeleted":true}
+data-access|WipWriteUpDownRequest-v2|{"IsFullLoad":true,"DateType":7201,"FromDate":"string","ToDate":"string","FileType":1,"IncludeDeleted":true}
+data-access|WipWriteUpDownRequest-v3|{"IsFullLoad":true,"DateType":7201,"FromDate":"string","ToDate":"string","FileType":1,"IncludeDeleted":true}
+data-access|WorkLocationRequest-v1|{"IsFullLoad":true,"DateType":3601,"FromDate":"string","ToDate":"string","FileType":1,"IncludeDeleted":true}
+data-access|WorkstreamProductNote-v1|{"IsFullLoad":true,"DateType":4701,"FromDate":"string","ToDate":"string","FileType":1,"IncludeDeleted":true}
+data-access|WorkstreamProductNote-v2|{"IsFullLoad":true,"DateType":4701,"FromDate":"string","ToDate":"string","FileType":1,"IncludeDeleted":true}
+data-access|WorkstreamProductNote-v3|{"IsFullLoad":true,"DateType":4701,"FromDate":"string","ToDate":"string","FileType":1,"IncludeDeleted":true}
+practice-invoicing|InvoiceLookup|{"InvoiceGuids":["string"]}
+time-capture-transactions|CalculateRateAndAmount|{"ClientGuid":"string","ServiceCodeGuid":"string","StaffGuid":"string","ProjectGuid":"string","WorkstepGuid":"string","TransactionDate":"string","ModStatus":{},"Hours":0,"Rate":0,"Amount":0,"IfSkipRateCalc":true,"IsRateOverridden":true}
+time-capture-transactions|GetClientsForSeedData|{"Filter":"acme","SearchColumn":"Id","SortColumn":"Name","SortOrder":"asc","PageIndex":0,"PageSize":25,"LookupType":0,"IncludeNonBillable":false,"Permissions":["string"]}
+time-capture-transactions|CreateTransaction|{"ModStatus":{},"TransactionDate":"string","Hours":0,"AdjustedRate":0,"AdjustedAmount":0,"ClientGuid":"string","TEStatus":{},"WIPType":{},"StaffGuid":"string","ServiceCodeGuid":"string","ProjectGuid":"string","WorkstepGuid":"string","IsRateOverridden":true,"IfSkipRateCalc":true,"FirmReasonGuid":"string","WorkLocationGuid":"string","InvoiceDescription":"string","InternalNote":"string","TaskId":0,"SubActivityId":0,"OverrideTCWarnings":true}
+time-capture-transactions|CreateTimerTransaction|{"TimerGuid":"string","TimerName":"string","TimerTransactionStatus":{},"TransactionDate":"string","ElapsedTime":0,"Hours":0,"InvoiceDescription":"string","InternalNote":"string","IsTimerTransaction":true,"TimerNumber":0,"TimerRestartDate":"string","LastModifiedDate":"string","StaffGuid":"string","ClientGuid":"string","ProjectGuid":"string","WorkStepGuid":"string","ServiceCodeGuid":"string","WorkLocationGuid":"string","CustomFieldGuid":"string","CustomFieldValue":"string","CustomFieldListValueGuid":"string","AwfBillableActivityIntId":0,"AwfBillableSubActivityIntId":0,"BudgetMethod":0,"AwfTaskRoleName":"string","ExternalSubActivityId":0,"WipGuid":"string"}
+time-capture-transactions|DeleteTimeCaptureTransaction|{"TimeCaptureGuid":["string"],"OverrideWarnings":true}
+time-capture-transactions|TransactionSearch|{"StaffIntIds":[0],"FromDate":"string","ToDate":"string","TEStatuses":["string"],"PageIndex":0,"PageSize":0,"ClientInIds":[0],"ClientId":"string","ClientSubId":"string","TcWipTypes":["string"],"TCTypeOperator":"string","ProjectIntIds":[0],"TaskIntIds":[0],"ReviewerStaffIntID":0}
+time-capture-transactions|UpdateTransaction|{"ModStatus":{},"TransactionDate":"string","Hours":0,"AdjustedRate":0,"AdjustedAmount":0,"ClientGuid":"string","TEStatus":{},"WIPType":{},"StaffGuid":"string","ServiceCodeGuid":"string","ProjectGuid":"string","WorkstepGuid":"string","IsRateOverridden":true,"IfSkipRateCalc":true,"FirmReasonGuid":"string","WorkLocationGuid":"string","InvoiceDescription":"string","InternalNote":"string","TaskId":0,"SubActivityId":0,"OverrideTCWarnings":true}
+time-capture-transactions|UpdateTransactionStaff|{"WipGuids":["string"],"StaffGuid":"string"}
+time-capture-transactions|UpdateProjectActuals|{"ProjectSuiteInfo":{"ProjectData":{"ProjectGuid":"string","ClientGuid":"string","ActualBudgetCost":0,"ActualHours":0,"TimeAmount":0,"ExpenseAmount":0,"ActualStartDate":"string","TimeEntryAction":{},"StatusGuid":"string","ActualFinishDate":"string"},"WorkstepData":{"WorkstepGuid":"string","TransactionStaffGuid":"string","ActualBudgetCost":0,"ActualHours":0,"TimeAmount":0,"ExpenseAmount":0,"ActualStartDate":"string","TimeEntryAction":{},"IsComplete":true,"WorkstepMemo":"string","ActualFinishDate":"string"}}}
+time-capture-transactions|UpdateTimeCaptureStatus|{"WipGuids":["string"],"StatusCode":{},"AcctPeriodDate":"string","OverrideWarning":true}
+time-capture-transactions|UpdateTransactionDate|{"WipGuids":["string"],"TransactionDate":"string"}
+privileges|post-ClientAccess|{"value":[{"staffId":"jane.doe","clientId":"ABCD","clientSubId":""},{"staffId":"jane.doe","clientId":"ABCD","clientSubId":"1"}]}
+privileges|put-ClientAccess|{"value":[{"staffId":"jane.doe","clientId":"ABCD","clientSubId":""},{"staffId":"jane.doe","clientId":"ABCD","clientSubId":"1"}]}
+privileges|post-ViewClientsByStaff|{"value":{"staffId":"jane.doe","pageSize":50,"pageIndex":4}}
+privileges|post-ViewStaffByClient|{"value":{"clientId":"ABCD","clientSubId":"1","pageSize":50,"pageIndex":4}}
+licensing|AssignLicenseSeat|{"productCode":2,"staffGuid":"3f2b9c14-8e5a-4d77-9b21-6c0e5a1d4f88"}

@@ -1,0 +1,3 @@
+@|practice-invoicing|Practice-Invoicing|Practice Invoicing||api/practice/invoices|http|Ocp-Apim-Subscription-Key|nosub|Practice invoicing v2: invoice lookup and an invoice's payment transactions.
+InvoiceLookup|POST|/v2.0/LookUp||||j
+PaymentTransactions|GET|/v2.0/{invoiceguid}/PaymentTransactions|invoiceguid*

@@ -1,0 +1,3 @@
+@|scan-optimizer-signalr-negotiate|AxcessScanOptimizerSignalRNegotiateApi|WK Axcess Scan Optimizer SignalR Negotiate||scanoptimizer/signalr-ws/negotiate|http|Ocp-Apim-Subscription-Key|nosub|Axcess Scan Optimizer SignalR negotiate endpoint.
+SignalR_NegotiatePreflight|OPTIONS|/|||||Negotiate preflight
+SignalR_Negotiate|POST|/|||||SignalR Negotiate with SignalR Service

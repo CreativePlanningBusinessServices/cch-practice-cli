@@ -1,0 +1,2 @@
+@|tax-forms-usage|Tax Forms Usage|Tax Forms Usage||forms|http|IntegratorKey|sub|Upload of tax forms usage data files.
+uploadFile|POST|/usagedata/v1/data|||firm*,product*,fileName*|j|Upload forms usage data file

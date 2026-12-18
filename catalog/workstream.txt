@@ -1,0 +1,7 @@
+@|workstream|787737bf71ba4a6388f753745559df67|Workstream Projects||api/WorkStreamService|http|IntegratorKey|sub|Workstream projects: a client's or the signed-in staff member's open projects, project detail, and project status updates.
+Get-Open-Projects-For-Client|POST|/v1.0/WorkStream/GetOpenProjectsForClient||||j
+Get-Open-Projects-For-Logged-In-Staff|POST|/v1.0/WorkStream/GetOpenProjectsForLoggedInStaff||||j
+Get-project-status-details|GET|/v1.0/WorkStream/GetProjectStatusLookUp/{PROJECTGUID}|PROJECTGUID
+Get-workflow-Projects-For-Client|POST|/v1.0/WorkStream/GetWorkflowProjectsForClient||||j
+Retrieves-Project-Workstream-Detail|POST|/v1.0/WorkStream/RetrieveProjectWorkstreamDetail||||j
+Update-project-status|POST|/v1.0/WorkStream/UpdateProjectStatus/{PROJECTGUID}/{PROJECTSTATUSGUID}|PROJECTGUID,PROJECTSTATUSGUID

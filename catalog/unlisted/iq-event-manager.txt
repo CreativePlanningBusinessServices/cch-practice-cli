@@ -1,0 +1,88 @@
+@|iq-event-manager|cchiq-web-api-v1-0|CCHIQ Web API v1.0||axcess/iq/eventmanager/v1.0|http|Ocp-Apim-Subscription-Key|nosub|iQ event manager web API: events, affected clients, letters, advisor dashboard, saved views and settings.
+ActionTaken_Get|GET|/Clients/ActionTaken/{clientGuid}/{elpId}/{messageType}|clientGuid*,elpId*,messageType*|request.accountNo,request.messageType,request.elpId,request.clientGuid
+ActionTaken_Post|POST|/Clients/DeleteActionTaken||||text/json,application/x-www-form-urlencoded
+AdvisorDashboard_AdvisoryCompletionByMonth_Post|POST|/AdvisorDashboard/advisorycompletionbymonth
+AdvisorDashboard_AdvisorySuggestions_Get|GET|/AdvisorDashboard/advisorysuggestions?clientGuid={clientGuid}|clientGuid*
+AdvisorDashboard_HighImpactScore_Get|GET|/AdvisorDashboard/highimpactscore
+AdvisorDashboard_InProgressEvents_Post|POST|/AdvisorDashboard/inprogressevents||||X
+AdvisorDashboard_RecommendationSummary_Get|GET|/AdvisorDashboard/recommendationsummary?clientGuid={clientGuid}|clientGuid*
+AdvisorDashboard_StatusCounts_Get|GET|/AdvisorDashboard/statuscounts
+ChangeLog_CheckChangelogStatus|GET|/ChangeLog/hasNewItems
+ChangeLog_GetChangeLogs|GET|/ChangeLog
+ChangeLog_GetChangeLogsUnlicensed|GET|/ChangeLog/getChangeLogsUnlicensed
+ClientDashboard_Post|POST|/ClientEvents/{clientGuid}|clientGuid*|||X
+ClientImpactScoreAttribute_Get|GET|/ClientImpactScoreAttribute/{clientGUID}|clientGUID*
+ClientImpactScoreAttribute_Post|POST|/ClientImpactScoreAttribute||||X
+ClientImpactScoreAttribute_Put|PUT|/ClientImpactScoreAttribute/{id}|id*:integer|||X
+ClientLetter_Get|GET|/Clients/ClientLetter/{elpId}|elpId*
+Clients_Export|POST|/Clients/export||||X
+Clients_Post|POST|/Clients||||X
+Settings_CreateDefaultView|PUT|/settings/CreateDefaultView||||X|Creates a view with default settings.
+CriteriaColumn_GetCriteriaColumn|GET|/CriteriaColumn/{id}|id*
+Settings_DeleteSavedView|PUT|/settings/DeleteSavedView||||X|Delete a view.
+TrustedAdvisor_Delete|DELETE|/TrustedAdvisor/{taxReturnId}|taxReturnId*|elpId,taxYear|||Endpoint to delete Trusted Advisor for a return.
+TrustedAdvisor_get|GET|/TrustedAdvisor/taskflowworkstream/{taxReturnId}|taxReturnId*|elpId,taxYear,clientGuid|||Endpoint to get TaskflowWorkstream by taxreturnId.
+auth-gettoken|POST|/Auth/GetToken|||||Endpoint to get token.
+TrustedAdvisor_MarkAdvisoryServiceToNA|PATCH|/TrustedAdvisor/markadvisoryservicetona/{taxReturnId}|taxReturnId*|||j|Endpoint to mark Trusted Advisory Service to NA.
+Auth_RefreshToken|POST|/Auth/RefreshToken||||j|Endpoint to refresh token.
+Messaging_SendEmail|POST|/Messaging/SendEmail||||j|Endpoint to send emails to the CCHIQ clients.
+Messaging_SendEmail_Pdf|POST|/Messaging/SendEmail/Pdf||||j|Endpoint to send emails with pdf to the CCHIQ clients.
+TrustedAdvisor_Create|POST|/TrustedAdvisor||||j|Endpoint to Start Trusted Advisor for a return.
+TrustedAdvisor_UnMarkAdvisoryService|PATCH|/TrustedAdvisor/unmarkadvisoryservice/{taxReturnId}|taxReturnId*|||j|Endpoint to unmark trusted avisory service from NA to Not Started.
+Events_GetAllEvents|GET|/Events
+Events_GetClientsCount|POST|/Events/{id}/count|id*|||X
+Events_GetEvent|GET|/Events/{id}|id*
+Events_Post|POST|/Events||||X
+Events_Query|POST|/Events/query||||X
+Events_querybyreturnid|POST|/Events/Querybyreturnid||||j|Events_QueryByReturnID
+Events_querybyreturnorclient|POST|/Events/QueryByReturnOrClient||||j|Events_QueryByReturnOrClient
+Features_Get|GET|/Features/{flagName}|flagName*
+Filters_Get|GET|/Filters
+get-healths|GET|/HealthCheck/{id}|id*||||HealthCheck_CheckHealthServices
+get-health|GET|/HealthCheck|||||HealthCheck_GetHealth
+ImpactScore_GetImpactScoreForm|POST|/ImpactScore/GetImpactScoreForm||||j
+ImpactScore_ResetImpactScoreForm|POST|/ImpactScore/ResetImpactScoreForm||||j
+ImpactScore_SaveImpactScoreForm|POST|/ImpactScore/SaveImpactScoreForm||||j
+Letters_CustomizedClientLetter|POST|/Letters/CustomizedClientLetter||||X
+Letters_GetCheckDoc|GET|/Letters/checkdoc/{id}|id*
+Letters_GetLetterUrl|GET|/Letters/getletterurl/{letterId}|letterId*
+Letters_Post|POST|/Letters||||X
+MyClientEvents_Exists|POST|/MyClients/CheckIfClientExists||||X
+MyClientEvents_Get|POST|/MyClientEvents/getevents||||X
+MyClientEvents_GetReturnFilterLookup|GET|/MyClientEvents/getreturnfilter/{clientGuid}|clientGuid*
+MyClients_Clientdetails|GET|/MyClients/clientdetails/{clientGuid}|clientGuid*
+MyClients_Delete|DELETE|/MyClients/{clientGuid}|clientGuid*
+MyClients_GetClientLookupData|POST|/MyClients/GetClientLookupData||||X
+MyClients_GetMyClientByUserGuid|POST|/MyClients/GetMyClientByUserGuid||||X
+MyClients_SaveMyClientData|POST|/MyClients/SaveMyClientData||||X
+Office_GetOffice|GET|/Office
+Pdfs_GetCheckDoc|GET|/Pdfs/checkdoc/{id}|id*
+Pdfs_Post|POST|/Pdfs||||X
+Positions_DeletePosition|POST|/Positions/deleteposition||||X
+Positions_GetPositions|GET|/Positions
+Positions_GetPositionsByFirm|GET|/Positions/{firmGuid}|firmGuid*
+Positions_Post|POST|/Positions||||X
+settings_savedViews|GET|/settings/savedViews|||||Return all the saved views by the user.
+settings_getViewStatusByName|GET|/settings/getViewStatusByName/{viewName}|viewName*||||Return information from a savedView item from CosmosDB collection.
+settings_activeView|GET|/settings/activeView|||||Return the active view by the user.
+Settings_SetAsAnActiveView|PUT|/settings/SetAsAnActiveView||||X|Set a view as the active view.
+Settings_Get|GET|/settings
+Settings_GetEmailToogle|GET|/settings/emailToogle
+Settings_Put|PUT|/settings||||X
+Settings_SaveView|PUT|/settings/saveView||||application/json,application/x-www-form-urlencoded
+Signers_GetSigners|GET|/Signers
+StaffAssignments_DeleteStaff|POST|/StaffAssignments/deletestaff||||X
+StaffAssignments_GetStaffAssignments|GET|/StaffAssignments
+StaffAssignments_GetStaffByFirm|GET|/StaffAssignments/getstaffbyfirm/{firmGuid}|firmGuid*
+StaffAssignments_Post|POST|/StaffAssignments||||X
+StaffAssignments_Search|POST|/StaffAssignments/search/{searchTerm}|searchTerm*
+TaxYears_Get|GET|/taxyears
+Teaser_Event_Get_ELP|GET|/TeaserEvent
+Teaser_GetEvent|GET|/TeaserEvent/{id}|id*
+TotalEstimatedTaxSavings_Get|GET|/TaxSavings/totalestimatedtaxsavings
+Settings_UpdateToogleSettings|PUT|/settings/UpdateToogleSettings||||X|Update the property isEmailFilter equals to true for a given view.
+Users_getLicenses|GET|/Users/canView
+Users_GetUserInfo|GET|/Users
+UserSavedGridView_Delete|DELETE|/UserSavedGridView/{userSavedGridViewIntId}|userSavedGridViewIntId*
+UserSavedGridView_Get|GET|/UserSavedGridView/views/{pageKey}|pageKey*
+UserSavedGridView_upsert|POST|/UserSavedGridView||||j

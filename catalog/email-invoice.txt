@@ -1,0 +1,3 @@
+@|email-invoice|Practice-Email-Invoice-Recipient|Practice Email Invoice Recipient||practice/invoicepreference|http|IntegratorKey|sub|Practice email invoice and statement preferences: read one client's, or update many in a batch.
+BatchProcessEmailInvoicePreference|POST|/api/v1.0/EmailInvoicePreference||||j
+GetEmailInvoicePreference|GET|/api/v1.0/EmailInvoicePreference/{clientGuid}|clientGuid*
