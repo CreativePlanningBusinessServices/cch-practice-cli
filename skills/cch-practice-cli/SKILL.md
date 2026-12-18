@@ -194,20 +194,32 @@ check whether it took effect before sending it again.
     current assignment, not the one they had on the entry's date. To follow a department
     over time, select by `StaffGuid`.
   - `AdjustedAmount` is the entry's WIP value and `IsBillable` separates client time
-    from firm time. `BilledAmount` is filled once the entry is invoiced, but the entry
-    carries no invoice id or invoice date. `AccountingPeriod` came back unset (year 1) on
-    every entry.
+    from firm time. `BilledAmount` is filled once the entry is invoiced, so
+    `BilledAmount - AdjustedAmount` is the entry's write-up or write-down.
+    `AccountingPeriod` came back unset (year 1) on every entry.
+  - The entry carries no invoice id or invoice date. On a billed entry `LastUpdatedDtTm`
+    is when it was marked billed, unless it was edited afterwards. That is the posting
+    time, not the invoice date: month-end invoices dated the last day of a month were
+    posted up to five days into the next one. To total a month's invoicing, count the
+    entries updated in the first days of the next month with it, and check the boundary
+    against `billing get-current-balance-and-invoice-details` for a few clients.
+  - No field separates a written-off entry from open WIP. Both are billable entries
+    with no `BilledAmount`.
   - Everything matching comes back in one response unless the body sends `PageIndex`
     (from 1) and `PageSize`. `TotalRecordCount` is filled only on page 1 of a paged
     call and is 0 otherwise.
 - `staff search-for-staff` returns whole HR records: salary, tax id, emergency contact.
   Keep only the fields the task needs and do not save the full response.
-- No reachable operation lists a client's past invoices by date.
-  `billing get-current-balance-and-invoice-details` gives the balance and the latest
-  invoice only, `billing get-open-invoices` gives unpaid ones, and
+- No operation tried lists a client's past invoices by date.
+  `billing get-current-balance-and-invoice-details` gives the balance and the date and
+  amount of the latest invoice only, `billing get-open-invoices` gives unpaid ones, and
   `practice-invoicing invoice-lookup` (unlisted) wants invoice GUIDs you would already
-  need to have. Invoice history is in the `data-access` extract requests, which start an
-  extract job and were not tried.
+  need to have. Billed amounts by month can be rebuilt from time entries (see above).
+- `data-access` may not be reachable. Its read-only status operations
+  (`refresh-status-v1`, `refresh-details-v1`, `request-status-v2`) answered with a
+  gateway "404 Not Found" page in testing. Try `data-access refresh-status-v1` before
+  planning around an extract. The extract requests themselves start a job and were not
+  tried.
 - `data-access` has one operation per data set and version (`wip-request-v1`,
   `wip-request-v2`). List a data set's versions with `api ops data-access --search <name>`.
 - `tax-v1`, `auth-login` and `auth-session` exist for completeness. Use `tax` and the
