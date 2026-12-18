@@ -167,7 +167,7 @@ async fn caller_headers_and_raw_bodies_are_sent_as_given() {
         .await
         .unwrap();
     assert_eq!(response.status, 204);
-    assert!(response.bytes.is_empty());
+    assert_eq!(response.bytes.len(), 0);
 }
 
 #[tokio::test]

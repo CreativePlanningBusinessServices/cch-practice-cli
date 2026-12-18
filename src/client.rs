@@ -200,10 +200,10 @@ fn multipart_form(parts: &[FormPart]) -> reqwest::multipart::Form {
             match &part.value {
                 FormValue::Text(text) => form.text(part.name.clone(), text.clone()),
                 FormValue::File { path, bytes } => {
-                    let file_name = path
-                        .file_name()
-                        .map(|name| name.to_string_lossy().into_owned())
-                        .unwrap_or_default();
+                    let file_name = match path.file_name() {
+                        Some(name) => name.to_string_lossy().into_owned(),
+                        None => String::new(),
+                    };
                     form.part(
                         part.name.clone(),
                         reqwest::multipart::Part::bytes(bytes.clone()).file_name(file_name),

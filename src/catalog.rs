@@ -736,7 +736,7 @@ mod tests {
                     api.slug,
                     operation.slug
                 );
-                assert!(!operation.slug.is_empty());
+                assert_ne!(operation.slug, "");
             }
         }
     }
@@ -788,7 +788,8 @@ mod tests {
     fn methods_and_templates_are_well_formed() {
         const METHODS: [&str; 7] = ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS", "HEAD"];
         for api in &catalog().apis {
-            assert!(!api.path.is_empty() && !api.name.is_empty());
+            assert_ne!(api.path, "");
+            assert_ne!(api.name, "");
             assert!(
                 ["IntegratorKey", "Ocp-Apim-Subscription-Key"].contains(&api.key_header.as_str())
             );

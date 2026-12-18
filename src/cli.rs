@@ -426,8 +426,10 @@ fn call_args(operation: &Operation, matches: &ArgMatches) -> Result<CallArgs, Cl
 fn repeated(matches: &ArgMatches, id: &str) -> Vec<String> {
     matches
         .get_many::<String>(id)
-        .map(|values| values.cloned().collect())
-        .unwrap_or_default()
+        .into_iter()
+        .flatten()
+        .cloned()
+        .collect()
 }
 
 fn required_text(matches: &ArgMatches, id: &str) -> Result<String, CliError> {

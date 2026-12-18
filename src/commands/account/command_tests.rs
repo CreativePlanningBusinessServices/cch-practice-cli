@@ -101,7 +101,7 @@ fn remove_deletes_config_entry_secrets_and_default() {
     assert!(store.get_token("prod").unwrap().is_none());
     let listing = list(&config_path).unwrap();
     assert!(listing["default"].is_null());
-    assert!(listing["accounts"].as_array().unwrap().is_empty());
+    assert_eq!(listing["accounts"], json!([]));
     assert!(matches!(
         remove(&config_path, &store, "prod"),
         Err(CliError::Usage(_))

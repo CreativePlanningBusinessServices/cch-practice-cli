@@ -110,7 +110,7 @@ async fn missing_refresh_token_is_an_auth_error_without_a_network_call() {
         provider.access_token().await,
         Err(CliError::Auth(_))
     ));
-    assert!(server.received_requests().await.unwrap().is_empty());
+    assert_eq!(server.received_requests().await.unwrap().len(), 0);
 }
 
 #[tokio::test]

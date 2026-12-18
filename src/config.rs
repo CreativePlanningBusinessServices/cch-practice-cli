@@ -141,7 +141,7 @@ mod tests {
     fn missing_config_file_loads_as_default() {
         let dir = tempfile::tempdir().unwrap();
         let loaded = Config::load(&dir.path().join("nope.toml")).unwrap();
-        assert!(loaded.accounts.is_empty());
+        assert_eq!(loaded.accounts.len(), 0);
     }
 
     #[test]

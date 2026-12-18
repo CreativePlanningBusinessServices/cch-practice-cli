@@ -180,7 +180,7 @@ async fn missing_required_header_fails_before_any_request() {
     let operation = api.find_operation("get-v1-firm-tasktype").unwrap();
     let result = call(&client_for(&server), api, operation, CallArgs::default()).await;
     assert!(matches!(result, Err(CliError::Usage(_))));
-    assert!(server.received_requests().await.unwrap().is_empty());
+    assert_eq!(server.received_requests().await.unwrap().len(), 0);
 }
 
 #[tokio::test]
@@ -192,7 +192,7 @@ async fn missing_path_parameter_fails_before_any_request() {
         .unwrap();
     let result = call(&client_for(&server), api, operation, CallArgs::default()).await;
     assert!(matches!(result, Err(CliError::Usage(_))));
-    assert!(server.received_requests().await.unwrap().is_empty());
+    assert_eq!(server.received_requests().await.unwrap().len(), 0);
 }
 
 #[tokio::test]
