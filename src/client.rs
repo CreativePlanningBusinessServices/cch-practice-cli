@@ -167,8 +167,15 @@ impl PracticeClient {
             .http
             .request(spec.method.clone(), url)
             .bearer_auth(token);
+        let key_value = reqwest::header::HeaderValue::from_str(&self.integrator_key)
+            .map_err(|_| {
+                CliError::Auth(
+                    "the stored integrator key contains characters that cannot be sent in a header; run `cch-practice-cli account add` again"
+                        .into(),
+                )
+            })?;
         for key_header in spec.key_headers {
-            request = request.header(*key_header, &self.integrator_key);
+            request = request.header(*key_header, key_value.clone());
         }
         request = match spec.body {
             None => request,
@@ -176,9 +183,15 @@ impl PracticeClient {
             Some(RequestBody::Raw {
                 bytes,
                 content_type,
-            }) => request
-                .header("content-type", content_type)
-                .body(bytes.clone()),
+            }) => {
+                let content_type_value = reqwest::header::HeaderValue::from_str(content_type)
+                    .map_err(|_| {
+                        CliError::Usage(format!("invalid --content-type '{content_type}'"))
+                    })?;
+                request
+                    .header("content-type", content_type_value)
+                    .body(bytes.clone())
+            }
             Some(RequestBody::Multipart(parts)) => request.multipart(multipart_form(parts)),
         };
         // Caller headers go last so they can override the defaults above.

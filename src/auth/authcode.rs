@@ -3,6 +3,7 @@ use std::future::Future;
 use std::path::PathBuf;
 use std::pin::Pin;
 use std::sync::Arc;
+use std::sync::atomic::{AtomicBool, Ordering};
 
 use rand::Rng;
 
@@ -222,6 +223,13 @@ async fn request_token(
     let body = response.text().await.map_err(|read_error| {
         CliError::Network(format!("reading token response failed: {read_error}"))
     })?;
+    // Throttling and server errors say nothing about the credentials: reporting them as an auth
+    // failure would send the user off to log in again for an outage.
+    if status.as_u16() == 429 || status.is_server_error() {
+        return Err(CliError::Network(format!(
+            "token endpoint is unavailable ({status}): {body}"
+        )));
+    }
     if !status.is_success() {
         return Err(CliError::Auth(format!(
             "token endpoint returned {status}: {body}"
@@ -240,6 +248,9 @@ pub struct AuthCodeProvider {
     client_id: String,
     store: Arc<dyn SecretStore>,
     refresh_lock_path: Option<PathBuf>,
+    /// Set when the gateway rejects the current access token, so the next call refreshes even
+    /// if the cached token could not be deleted and still looks valid.
+    refresh_required: AtomicBool,
 }
 
 impl AuthCodeProvider {
@@ -261,6 +272,7 @@ impl AuthCodeProvider {
             client_id,
             store,
             refresh_lock_path,
+            refresh_required: AtomicBool::new(false),
         }
     }
 
@@ -278,7 +290,9 @@ impl AuthCodeProvider {
     /// refreshed while this one waited.
     async fn refresh_access_token(&self) -> Result<String, CliError> {
         let _lock = self.acquire_refresh_lock();
-        if let Some(access_token) = self.cached_access_token()? {
+        if !self.refresh_required.load(Ordering::SeqCst)
+            && let Some(access_token) = self.cached_access_token()?
+        {
             return Ok(access_token);
         }
 
@@ -331,6 +345,7 @@ impl AuthCodeProvider {
                 expires_at_epoch: now_epoch() + token.expires_in,
             },
         )?;
+        self.refresh_required.store(false, Ordering::SeqCst);
         Ok(token.access_token)
     }
 
@@ -357,7 +372,9 @@ impl TokenProvider for AuthCodeProvider {
         &'life self,
     ) -> Pin<Box<dyn Future<Output = Result<String, CliError>> + Send + 'life>> {
         Box::pin(async move {
-            if let Some(access_token) = self.cached_access_token()? {
+            if !self.refresh_required.load(Ordering::SeqCst)
+                && let Some(access_token) = self.cached_access_token()?
+            {
                 return Ok(access_token);
             }
             self.refresh_access_token().await
@@ -365,6 +382,7 @@ impl TokenProvider for AuthCodeProvider {
     }
 
     fn invalidate(&self) {
+        self.refresh_required.store(true, Ordering::SeqCst);
         let _ = self.store.delete_token(&self.alias);
     }
 }

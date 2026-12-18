@@ -162,16 +162,19 @@ pub fn set_default(config_path: &Path, alias: &str) -> Result<Value, CliError> {
 /// Returns [`CliError::Auth`] if the secret store fails.
 pub fn remove(config_path: &Path, store: &dyn SecretStore, alias: &str) -> Result<Value, CliError> {
     let mut config = Config::load(config_path)?;
-    if config.accounts.remove(alias).is_none() {
+    if !config.accounts.contains_key(alias) {
         return Err(CliError::Usage(format!(
             "unknown account alias '{alias}'; run `cch-practice-cli account list`"
         )));
     }
+    // Secrets go first: if the keychain refuses, the alias is still listed and the removal can
+    // be retried. The other order would strand the secrets under an alias nothing knows about.
+    store.delete(alias)?;
+    config.accounts.remove(alias);
     if config.default_account.as_deref() == Some(alias) {
         config.default_account = None;
     }
     config.save(config_path)?;
-    store.delete(alias)?;
     Ok(json!({"alias": alias, "removed": true}))
 }
 

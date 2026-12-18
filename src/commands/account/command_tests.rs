@@ -125,3 +125,28 @@ fn re_adding_an_alias_replaces_its_secrets_and_keeps_it_default() {
         "new-secret"
     );
 }
+
+#[test]
+fn failed_secret_removal_keeps_the_alias_so_it_can_be_retried() {
+    let dir = tempfile::tempdir().unwrap();
+    let config_path = dir.path().join("config.toml");
+    let store = MemoryStore::default();
+    save_account(&config_path, &store, &add_args("prod"), &token()).unwrap();
+
+    store
+        .fail_deletes
+        .store(true, std::sync::atomic::Ordering::SeqCst);
+    assert!(matches!(
+        remove(&config_path, &store, "prod"),
+        Err(CliError::Auth(_))
+    ));
+    assert_eq!(list(&config_path).unwrap()["accounts"][0]["alias"], "prod");
+    assert_eq!(list(&config_path).unwrap()["default"], "prod");
+
+    store
+        .fail_deletes
+        .store(false, std::sync::atomic::Ordering::SeqCst);
+    remove(&config_path, &store, "prod").unwrap();
+    assert_eq!(store.get("prod").unwrap().map(|_| ()), None);
+    assert_eq!(list(&config_path).unwrap()["accounts"], json!([]));
+}

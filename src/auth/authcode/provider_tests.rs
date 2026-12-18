@@ -330,3 +330,59 @@ async fn login_through_a_relay_page_listens_on_localhost_but_exchanges_with_the_
     .unwrap();
     assert_eq!(token.refresh_token.as_deref(), Some("relay-refresh"));
 }
+
+#[tokio::test]
+async fn token_endpoint_outage_is_a_network_error_not_rejected_credentials() {
+    for outage_status in [429, 503] {
+        let server = MockServer::start().await;
+        Mock::given(method("POST"))
+            .and(path("/connect/token"))
+            .respond_with(ResponseTemplate::new(outage_status).set_body_string("try later"))
+            .mount(&server)
+            .await;
+
+        let provider = provider_for(&server, store_with_refresh_token(Some("still-good")));
+        let Err(CliError::Network(message)) = provider.access_token().await else {
+            panic!("expected a network error for {outage_status}");
+        };
+        assert!(message.contains("unavailable"));
+        assert!(!message.contains("account add"));
+    }
+}
+
+#[tokio::test]
+async fn rejected_token_is_refreshed_even_when_the_cached_copy_cannot_be_deleted() {
+    let server = MockServer::start().await;
+    Mock::given(method("POST"))
+        .and(path("/connect/token"))
+        .respond_with(ResponseTemplate::new(200).set_body_json(serde_json::json!({
+            "access_token": "replacement", "expires_in": 3600, "refresh_token": "next",
+        })))
+        .expect(1)
+        .mount(&server)
+        .await;
+
+    let store = store_with_refresh_token(Some("first"));
+    store
+        .set_token(
+            "prod",
+            &CachedToken {
+                access_token: "rejected-by-the-gateway".into(),
+                expires_at_epoch: now_epoch() + 3600,
+            },
+        )
+        .unwrap();
+    store
+        .fail_deletes
+        .store(true, std::sync::atomic::Ordering::SeqCst);
+    let provider = provider_for(&server, store.clone());
+
+    assert_eq!(
+        provider.access_token().await.unwrap(),
+        "rejected-by-the-gateway"
+    );
+    provider.invalidate();
+    assert_eq!(provider.access_token().await.unwrap(), "replacement");
+    // back to the cache afterwards: the mock's expect(1) fails the test on a second refresh
+    assert_eq!(provider.access_token().await.unwrap(), "replacement");
+}

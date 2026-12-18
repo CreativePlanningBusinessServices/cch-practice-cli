@@ -3,7 +3,7 @@ use std::path::Path;
 use serde_json::Value;
 
 use crate::client::{KEY_HEADERS, PracticeClient, RequestBody, RequestSpec};
-use crate::commands::render_response;
+use crate::commands::send_and_render;
 use crate::error::CliError;
 
 /// Sends an arbitrary request to the gateway: `path` is joined to the API base unless it is an
@@ -34,14 +34,16 @@ pub async fn call(
     if !query.is_empty() {
         url.query_pairs_mut().extend_pairs(query);
     }
-    let response = client
-        .send(&RequestSpec {
+    send_and_render(
+        client,
+        &RequestSpec {
             method,
             url: url.as_str(),
             key_headers: &KEY_HEADERS,
             headers,
             body: body.as_ref(),
-        })
-        .await?;
-    render_response(&response, output)
+        },
+        output,
+    )
+    .await
 }

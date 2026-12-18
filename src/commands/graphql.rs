@@ -2,7 +2,7 @@ use serde_json::{Value, json};
 
 use crate::catalog::Api;
 use crate::client::{PracticeClient, RequestBody, RequestSpec};
-use crate::commands::render_response;
+use crate::commands::send_and_render;
 use crate::error::CliError;
 
 /// Posts a GraphQL document to a GraphQL-type API and returns the response body.
@@ -28,14 +28,16 @@ pub async fn query(
         payload["operationName"] = json!(name);
     }
     let body = RequestBody::Json(payload);
-    let response = client
-        .send(&RequestSpec {
+    send_and_render(
+        client,
+        &RequestSpec {
             method: reqwest::Method::POST,
             url: &api.base_url(client.base()),
             key_headers: &[api.key_header.as_str()],
             headers: &[],
             body: Some(&body),
-        })
-        .await?;
-    render_response(&response, None)
+        },
+        None,
+    )
+    .await
 }

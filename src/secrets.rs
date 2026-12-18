@@ -293,6 +293,7 @@ impl SecretStore for KeyringStore {
 #[cfg(test)]
 mod memory {
     use std::collections::HashMap;
+    use std::sync::atomic::{AtomicBool, Ordering};
     use std::sync::{Mutex, MutexGuard};
 
     use serde::{Deserialize, Serialize};
@@ -304,6 +305,8 @@ mod memory {
     #[derive(Default)]
     pub struct MemoryStore {
         entries: Mutex<HashMap<String, String>>,
+        /// When set, `delete` and `delete_token` fail the way a locked keychain would.
+        pub fail_deletes: AtomicBool,
     }
 
     impl MemoryStore {
@@ -331,6 +334,13 @@ mod memory {
             self.entries().insert(key.into(), payload);
             Ok(())
         }
+
+        fn refuse_if_failing(&self) -> Result<(), CliError> {
+            if self.fail_deletes.load(Ordering::SeqCst) {
+                return Err(CliError::Auth("keychain delete failed: locked".into()));
+            }
+            Ok(())
+        }
     }
 
     impl SecretStore for MemoryStore {
@@ -341,6 +351,7 @@ mod memory {
             self.write(alias, secrets)
         }
         fn delete(&self, alias: &str) -> Result<(), CliError> {
+            self.refuse_if_failing()?;
             let mut entries = self.entries();
             entries.remove(alias);
             entries.remove(&format!("{alias}#token"));
@@ -353,6 +364,7 @@ mod memory {
             self.write(&format!("{alias}#token"), token)
         }
         fn delete_token(&self, alias: &str) -> Result<(), CliError> {
+            self.refuse_if_failing()?;
             self.entries().remove(&format!("{alias}#token"));
             Ok(())
         }

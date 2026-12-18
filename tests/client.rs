@@ -228,3 +228,41 @@ async fn graphql_query_posts_the_document_to_the_versioned_endpoint() {
     .unwrap();
     assert_eq!(result["data"]["engagement"]["name"], "FY25 Audit");
 }
+
+#[tokio::test]
+async fn unsendable_integrator_key_is_an_auth_error_before_any_request() {
+    let server = MockServer::start().await;
+    let client = cch_practice_cli::client::PracticeClient::new(
+        reqwest::Client::new(),
+        &server.uri(),
+        std::sync::Arc::new(common::CountingToken::default()),
+        "key-with-a\nline-break".to_string(),
+    );
+
+    let result = client.send(&get_spec("/thing")).await;
+
+    assert!(matches!(result, Err(CliError::Auth(message)) if message.contains("integrator key")));
+    assert_eq!(server.received_requests().await.unwrap().len(), 0);
+}
+
+#[tokio::test]
+async fn unsendable_content_type_is_a_usage_error_before_any_request() {
+    let server = MockServer::start().await;
+    let body = RequestBody::Raw {
+        bytes: b"<Return/>".to_vec(),
+        content_type: "text/xml\r\nX-Injected: 1".into(),
+    };
+
+    let result = client_for(&server)
+        .send(&RequestSpec {
+            method: reqwest::Method::POST,
+            url: "/upload",
+            key_headers: &["IntegratorKey"],
+            headers: &[],
+            body: Some(&body),
+        })
+        .await;
+
+    assert!(matches!(result, Err(CliError::Usage(message)) if message.contains("--content-type")));
+    assert_eq!(server.received_requests().await.unwrap().len(), 0);
+}

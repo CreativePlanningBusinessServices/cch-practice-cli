@@ -7,12 +7,13 @@ pub mod raw;
 pub mod skill;
 pub mod update;
 
-use std::io::Read;
+use std::fs::File;
+use std::io::{Read, Write};
 use std::path::{Path, PathBuf};
 
 use serde_json::{Value, json};
 
-use crate::client::{ApiResponse, FormPart, FormValue, RequestBody};
+use crate::client::{ApiResponse, FormPart, FormValue, PracticeClient, RequestBody, RequestSpec};
 use crate::error::CliError;
 
 /// The request-body flags shared by every command that sends a request. At most one of `data`,
@@ -73,32 +74,97 @@ impl BodyArgs {
     }
 }
 
-/// Shapes a success response for stdout, or writes its body to `output_path`.
+/// A `--output` destination, claimed before the request is sent so that a path that already
+/// exists or cannot be written fails while nothing has happened yet.
+pub struct OutputFile {
+    path: PathBuf,
+    file: File,
+}
+
+impl OutputFile {
+    /// Creates the file, refusing to replace one that exists.
+    ///
+    /// # Errors
+    ///
+    /// Returns [`CliError::Usage`] if the file already exists or cannot be created.
+    pub fn create(path: &Path) -> Result<OutputFile, CliError> {
+        let file = File::options()
+            .write(true)
+            .create_new(true)
+            .open(path)
+            .map_err(|open_error| {
+                if open_error.kind() == std::io::ErrorKind::AlreadyExists {
+                    CliError::Usage(format!("output file already exists: {}", path.display()))
+                } else {
+                    CliError::Usage(format!("cannot write {}: {open_error}", path.display()))
+                }
+            })?;
+        Ok(OutputFile {
+            path: path.to_path_buf(),
+            file,
+        })
+    }
+
+    /// Removes the still-empty file when the request it was waiting for failed.
+    fn discard(self) {
+        drop(self.file);
+        let _ = std::fs::remove_file(&self.path);
+    }
+}
+
+/// Sends a request and shapes its response (see [`render_response`]). With an output path, the
+/// file is created first, so a bad path is a usage error before anything is sent, and it is
+/// removed again if the request fails.
 ///
-/// Without an output path, a JSON body is returned as is, an empty body becomes `{"status"}`,
+/// # Errors
+///
+/// Returns [`CliError::Usage`] if the output file cannot be created or written, and any error
+/// from the request (see [`PracticeClient::send`]).
+pub async fn send_and_render(
+    client: &PracticeClient,
+    spec: &RequestSpec<'_>,
+    output_path: Option<&Path>,
+) -> Result<Value, CliError> {
+    let output = output_path.map(OutputFile::create).transpose()?;
+    match client.send(spec).await {
+        Ok(response) => render_response(&response, output),
+        Err(request_error) => {
+            if let Some(unused_output) = output {
+                unused_output.discard();
+            }
+            Err(request_error)
+        }
+    }
+}
+
+/// Shapes a success response for stdout, or writes its body to `output`.
+///
+/// Without an output file, a JSON body is returned as is, an empty body becomes `{"status"}`,
 /// other text is wrapped as `{"status", "contentType", "text"}`, and a binary body is described
 /// rather than printed.
 ///
 /// # Errors
 ///
-/// Returns [`CliError::Usage`] if `output_path` already exists or cannot be written.
+/// Returns [`CliError::Usage`] if the body cannot be written to the output file. The message
+/// says the request itself succeeded, since by then it has.
 pub fn render_response(
     response: &ApiResponse,
-    output_path: Option<&Path>,
+    output: Option<OutputFile>,
 ) -> Result<Value, CliError> {
-    if let Some(path) = output_path {
-        if path.exists() {
-            return Err(CliError::Usage(format!(
-                "output file already exists: {}",
-                path.display()
-            )));
-        }
-        std::fs::write(path, &response.bytes).map_err(|write_error| {
-            CliError::Usage(format!("cannot write {}: {write_error}", path.display()))
-        })?;
+    if let Some(mut output_file) = output {
+        output_file
+            .file
+            .write_all(&response.bytes)
+            .map_err(|write_error| {
+                CliError::Usage(format!(
+                    "the request succeeded (HTTP {}) but its response could not be written to {}: {write_error}",
+                    response.status,
+                    output_file.path.display()
+                ))
+            })?;
         return Ok(json!({
             "status": response.status,
-            "written": path.display().to_string(),
+            "written": output_file.path.display().to_string(),
             "bytes": response.bytes.len(),
             "contentType": response.content_type,
         }));
@@ -226,8 +292,6 @@ fn read_file_bytes(path: &Path) -> Result<Vec<u8>, CliError> {
 
 #[cfg(test)]
 mod tests {
-    use std::io::Write;
-
     use super::*;
 
     fn response(bytes: &[u8], content_type: &str) -> ApiResponse {
@@ -340,12 +404,13 @@ mod tests {
     fn render_response_writes_the_body_to_a_new_file_only() {
         let dir = tempfile::tempdir().unwrap();
         let path = dir.path().join("return.pdf");
-        let written = render_response(&response(b"%PDF", "application/pdf"), Some(&path)).unwrap();
+        let output = OutputFile::create(&path).unwrap();
+        let written = render_response(&response(b"%PDF", "application/pdf"), Some(output)).unwrap();
         assert_eq!(written["bytes"], 4);
         assert_eq!(std::fs::read(&path).unwrap(), b"%PDF");
         assert!(matches!(
-            render_response(&response(b"%PDF", "application/pdf"), Some(&path)),
-            Err(CliError::Usage(_))
+            OutputFile::create(&path),
+            Err(CliError::Usage(message)) if message.contains("already exists")
         ));
     }
 

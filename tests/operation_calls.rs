@@ -247,3 +247,52 @@ async fn api_failure_carries_status_message_and_body() {
     assert_eq!(envelope["message"], "Out of call volume quota.");
     assert_eq!(envelope["details"][0]["statusCode"], 403);
 }
+
+#[tokio::test]
+async fn existing_output_file_is_refused_before_anything_is_sent() {
+    let server = MockServer::start().await;
+    let dir = tempfile::tempdir().unwrap();
+    let output_path = dir.path().join("already-here.pdf");
+    std::fs::write(&output_path, b"keep me").unwrap();
+
+    let api = catalog().find_api("document").unwrap();
+    let operation = api
+        .find_operation("download-the-document-based-on-document-guid")
+        .unwrap();
+    let args = CallArgs {
+        values: values(&[("documentguid", "doc-guid")]),
+        output: Some(output_path.clone()),
+        ..CallArgs::default()
+    };
+    let result = call(&client_for(&server), api, operation, args).await;
+
+    assert!(matches!(result, Err(CliError::Usage(message)) if message.contains("already exists")));
+    assert_eq!(server.received_requests().await.unwrap().len(), 0);
+    assert_eq!(std::fs::read(&output_path).unwrap(), b"keep me");
+}
+
+#[tokio::test]
+async fn failed_request_leaves_no_empty_output_file_behind() {
+    let server = MockServer::start().await;
+    Mock::given(method("GET"))
+        .and(path("/api/DocumentService/v1.0/Document/doc-guid"))
+        .respond_with(ResponseTemplate::new(404).set_body_json(json!({"message": "not found"})))
+        .mount(&server)
+        .await;
+    let dir = tempfile::tempdir().unwrap();
+    let output_path = dir.path().join("document.pdf");
+
+    let api = catalog().find_api("document").unwrap();
+    let operation = api
+        .find_operation("download-the-document-based-on-document-guid")
+        .unwrap();
+    let args = CallArgs {
+        values: values(&[("documentguid", "doc-guid")]),
+        output: Some(output_path.clone()),
+        ..CallArgs::default()
+    };
+    let result = call(&client_for(&server), api, operation, args).await;
+
+    assert!(matches!(result, Err(CliError::Api { status: 404, .. })));
+    assert!(!output_path.exists());
+}

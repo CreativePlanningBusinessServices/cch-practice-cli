@@ -128,7 +128,8 @@ with that user's CCH Axcess permissions.
   non-JSON uploads use `--body-file <file> --content-type <type>` or repeatable
   `--form name=value` / `--form name=@file`.
 - **Downloads:** add `--output <file>`; the command prints `{written, bytes, contentType}`.
-  It refuses to overwrite an existing file.
+  The file is created before the request is sent, so an existing or unwritable path is a
+  usage error with nothing sent, and a failed request leaves no file behind.
 - **Anything extra:** `--query key=value` and `--header 'Name: value'` are accepted by every
   operation.
 - **GraphQL APIs:** `cch-practice-cli audit-engagement-v2 query --query '<document>' [--variables '<json>']`.

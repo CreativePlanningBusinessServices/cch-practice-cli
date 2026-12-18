@@ -5,7 +5,7 @@ use serde_json::Value;
 
 use crate::catalog::{Api, Operation};
 use crate::client::{PracticeClient, RequestBody, RequestSpec};
-use crate::commands::render_response;
+use crate::commands::send_and_render;
 use crate::error::CliError;
 
 #[derive(Default)]
@@ -38,14 +38,16 @@ pub async fn call(
     // Declared headers first, so an explicit --header can still override one.
     let mut headers = operation.header_values(&args.values)?;
     headers.extend(args.headers.iter().cloned());
-    let response = client
-        .send(&RequestSpec {
+    send_and_render(
+        client,
+        &RequestSpec {
             method,
             url: &url,
             key_headers: &[api.key_header.as_str()],
             headers: &headers,
             body: args.body.as_ref(),
-        })
-        .await?;
-    render_response(&response, args.output.as_deref())
+        },
+        args.output.as_deref(),
+    )
+    .await
 }
