@@ -2,8 +2,9 @@
 
 A single-binary Rust CLI for the CCH Axcess APIs published at
 <https://developers.cchaxcess.com/apis>, built for AI agents and scripting. It covers
-every API listed there (32 APIs, 585 operations), with multi-account OAuth, an offline
-catalog for discovery, and a `raw` escape hatch. stdout is always exactly one JSON value
+every API listed there (32 APIs, 585 operations) plus the 32 APIs the portal serves
+without listing them (778 more operations), with multi-account OAuth, an offline catalog
+for discovery, and a `raw` escape hatch. stdout is always exactly one JSON value
 (errors are JSON on stderr too), so every command is pipeable to `jq`. Modeled on
 [`netsuite-cli`](https://github.com/CreativePlanningBusinessServices/netsuite-cli).
 
@@ -112,13 +113,18 @@ Flags shared by every operation:
 | `--account <alias>` | Use this account instead of the default |
 | `--pretty` | Indent the JSON output |
 
-An operation's own path and query parameters become flags named after them in
-kebab-case (`clientContactGuid` is `--client-contact-guid`, `$filter` is `--filter`).
+An operation's own path, query and header parameters become flags named after them in
+kebab-case (`clientContactGuid` is `--client-contact-guid`, `$filter` is `--filter`,
+the `X-Tenant-Id` header is `--x-tenant-id`). A parameter whose name would collide with
+a shared flag gets its kind as a prefix: the path parameter `account` is
+`--path-account`, the query parameter `version` is `--query-version`.
 
 ### The APIs
 
-`cch-practice-cli api list` prints this table as JSON. The full operation list is in
-[docs/api-inventory.md](docs/api-inventory.md).
+`cch-practice-cli api list` prints these tables as JSON (`listed` tells the two groups
+apart). The full operation list is in [docs/api-inventory.md](docs/api-inventory.md).
+
+Listed on the portal's APIs page:
 
 | API | Operations | Portal name |
 | --- | ---: | --- |
@@ -155,6 +161,46 @@ kebab-case (`clientContactGuid` is `--client-contact-guid`, `$filter` is `--filt
 | `workflow-task` | 57 | Workflow Task Services |
 | `workstream` | 6 | Workstream Projects |
 
+Unlisted: the portal's backend returns these to a signed-in developer but its APIs page
+does not show them. They include internal, demo and newer services, so expect some to
+refuse a firm's integrator key or to need a separate entitlement. They are called
+exactly like the listed ones.
+
+| API | Operations | Portal name |
+| --- | ---: | --- |
+| `bbt-pcs-tool` | 44 | BBT PCSTool Prod |
+| `bbt-return-dashboard` | 11 | BBT Return Dashboard |
+| `bbt-return-manager` | 83 | BBT Return Manager |
+| `bbt-tax-prep` | 31 | BBT TaxPrep |
+| `iq-event-manager` | 87 | CCHIQ Web API v1.0 |
+| `iq-internal` | 17 | iQ Internal API |
+| `licensing` | 8 | Licensing Service Api |
+| `nextgen-data-access` | 3 | NextGen-data-access |
+| `permissions` | 66 | PermissionsAdministration |
+| `platform-demo` | 5 | Platform Demo |
+| `platform-demo-secondary` | 5 | Platform Demo - Secondary |
+| `practice-internal` | 2 | Practice Internal APIs |
+| `practice-invoicing` | 2 | Practice Invoicing |
+| `time-capture-transactions` | 27 | Practice TimeCapture Transactions |
+| `practice-workflow` | 30 | Practice Workflow Integration API Service |
+| `privileges` | 4 | Privileges |
+| `profile` | GraphQL | Profile Service v1 |
+| `publisher` | 14 | Publisher API |
+| `quickstart` | 67 | QuickstartAPI |
+| `realm` | 20 | Realm Service |
+| `staff-graphql` | 1 | Staff GraphQL |
+| `tax-forms-usage` | 1 | Tax Forms Usage |
+| `tax-k1` | 35 | Tax k1api |
+| `tax-prep` | 84 | TaxPrepAPItpw-prod |
+| `virus-scan` | 5 | Virus Scan API |
+| `scan-optimizer` | 63 | WK Axcess Scan Optimizer API |
+| `scan-optimizer-v2` | 3 | WK Axcess Scan Optimizer generic API |
+| `scan-optimizer-signalr-hub` | 3 | WK Axcess Scan Optimizer SignalR |
+| `scan-optimizer-signalr-negotiate` | 2 | WK Axcess Scan Optimizer SignalR Negotiate |
+| `wksupport` | 3 | wksupport |
+| `workflow-integration` | 5 | Workflow Integration API Service |
+| `workflow-migration` | 47 | Workflow Migration API Services |
+
 ## Exit codes
 
 | Code | `kind` | Meaning |
@@ -175,9 +221,10 @@ write is never silently sent twice.
 
 ## The catalog
 
-The operations are not hand-written commands. `catalog/` holds one text file per API,
-one operation per line (name, method, URL template, parameters, body types, title),
-exported from the developer portal on 2026-12-18 and compiled into the binary.
+The operations are not hand-written commands. `catalog/` holds one text file per listed
+API and `catalog/unlisted/` one per unlisted API, one operation per line (name, method,
+URL template, parameters, headers, body types, title), exported from the developer
+portal on 2026-12-18 and compiled into the binary.
 `catalog/samples.txt` holds the portal's compact sample request bodies; their values are
 placeholders. The file format is documented at the top of `src/catalog.rs`.
 

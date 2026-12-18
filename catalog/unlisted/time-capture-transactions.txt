@@ -1,0 +1,28 @@
+@|time-capture-transactions|Practice-TimeCapture-Transactions|Practice TimeCapture Transactions||api/practice/timecapture|http|IntegratorKey|sub|Practice time capture transactions (newer REST API): create, read, update, delete and search transactions, timers, weekly totals and lookups.
+CalculateRateAndAmount|POST|/v1.0/CalculateRateAndAmount||||j|Calculates adjusted rate and amount
+GetClientsForSeedData|POST|/v1.0/ClientSearch||||j|Client Search
+CreateTransaction|POST|/v1.0/Transaction||||j|Create Transaction
+CreateTimerTransaction|POST|/v1.0/timers||||j|Creates a timer transaction for the provided request payload.
+DeleteTimeCaptureTransaction|DELETE|/v1.0/Transaction||||j|Delete Transactions
+GetFirmErrorConditionLookup|GET|/v1.0/FirmErrorConditionLookup|||||Firm error condition lookup.
+ClientDetailsByClientGuid|GET|/v1.0/ClientDetailsByClientGuid/{clientGuid}|clientGuid*||||Get Client Details
+GetFirmPractice|GET|/v1.0/GetFirmPractice|||||Get Practice Firm Information
+GetTransactionByWipGuid|GET|/v1.0/Transaction/{wipGuid}|wipGuid*||||Get Transaction by WipGuid
+GetStaffDetailsByUserGuid|GET|/v1.0/StaffDetailsByUserGuid
+GetProjectActuals|GET|/v1.0/ProjectActuals/{projectGuid}|projectGuid*|workstepGuid|||Project actuals by project guid.
+GetProjectDetailsByGuid|GET|/v1.0/ProjectDetails/{projectGuid}|projectGuid*||||Project details by project guid.
+ProjectLookupByClientGuid|GET|/v1.0/ProjectLookup/{clientGuid}|clientGuid*|excludeCompleted:boolean|||Project Lookup by Client Guid
+GetReasonCodeLookup|GET|/v1.0/ReasonCodeLookup/{type}|type*:integer||||Reason code lookup.
+GetTimerRecords|GET|/v1.0/timers/{staffGuid}|staffGuid*||||Retrieves timer records for a specific staff member.
+GetWeeklyTotals|GET|/v1.0/WeeklyTotals||selectedDate,staffIntId|||Retrieves weekly and monthly totals for DailyEntry week totals panel.
+ServiceCodeLookup|GET|/v1.0/ServiceCodeLookup||BillableType:integer|||Service code lookup.
+StaffDetailsByStaffGuid|GET|/v1.0/StaffDetailsByStaffGuid||staffGuid|||Staff details by staff guid
+SubActivityLookup|GET|/v1.0/SubActivityLookup/{taskId}|taskId*:integer||||Sub-activity lookup
+GetTaskLookUpByClientGuid|GET|/v1.0/TaskLookUp/{clientGuid}|clientGuid*|excludeCompleted:boolean|||Task Lookup by Client Guid
+TransactionSearch|POST|/v1.0/transactionsearch||||j|Transaction search
+UpdateTransaction|PUT|/v1.0/Transaction/{wipGuid}|wipGuid*|||j|Update Transaction
+UpdateTransactionStaff|PATCH|/v1.0/Transactions/Staff||||j|Updates staff assignment for one or more WIP records.
+UpdateProjectActuals|PUT|/v1.0/ProjectActuals||||j|Updates supplied project and optional selected-workstep actuals.
+UpdateTimeCaptureStatus|PATCH|/v1.0/Transactions/Status||||j|Updates the status of one or more time capture (WIP) transactions.
+UpdateTransactionDate|PATCH|/v1.0/Transactions/Date||||j|Updates transaction date for one or more WIP records.
+GetWorkLocationLookup|GET|/v1.0/WorkLocationLookUp|||||Work location lookup

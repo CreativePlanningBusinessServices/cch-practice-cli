@@ -1,0 +1,1 @@
+@|profile|profileservice-gateway-api_v1|Profile Service|v1|api/profileservice|graphql|IntegratorKey|sub|Profile Service GraphQL endpoint.

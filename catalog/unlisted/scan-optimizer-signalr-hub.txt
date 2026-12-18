@@ -1,0 +1,4 @@
+@|scan-optimizer-signalr-hub|AxcessScanOptimizerSignalRApi|WK Axcess Scan Optimizer SignalR||scanoptimizer/api/signalrhub|http|Ocp-Apim-Subscription-Key|nosub|Axcess Scan Optimizer SignalR hub: negotiate and server-sent-event transport.
+SignalR_EventsConnect|GET|/|||||Processing events SSE connection
+SignalR_EventsSend|POST|/|||||Send messages over SSE transport
+SignalR_Negotiate|POST|/negotiate|||||SignalR Negotiate

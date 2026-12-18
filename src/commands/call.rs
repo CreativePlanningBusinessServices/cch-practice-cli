@@ -10,7 +10,7 @@ use crate::error::CliError;
 
 #[derive(Default)]
 pub struct CallArgs {
-    /// Values for the operation's template and query parameters, keyed by parameter name.
+    /// Values for the operation's path, query and header parameters, keyed by parameter flag.
     pub values: BTreeMap<String, String>,
     pub extra_query: Vec<(String, String)>,
     pub headers: Vec<(String, String)>,
@@ -35,12 +35,15 @@ pub async fn call(
     let url = operation.build_url(api, client.base(), &args.values, &args.extra_query)?;
     let method = reqwest::Method::from_bytes(operation.method.as_bytes())
         .map_err(|_| CliError::Usage(format!("unsupported HTTP method '{}'", operation.method)))?;
+    // Declared headers first, so an explicit --header can still override one.
+    let mut headers = operation.header_values(&args.values)?;
+    headers.extend(args.headers.iter().cloned());
     let response = client
         .send(&RequestSpec {
             method,
             url: &url,
             key_headers: &[api.key_header.as_str()],
-            headers: &args.headers,
+            headers: &headers,
             body: args.body.as_ref(),
         })
         .await?;

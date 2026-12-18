@@ -1,0 +1,9 @@
+@|licensing|WK.LicenseService.Api|Licensing Service Api||api/licensing/v1|http|Ocp-Apim-Subscription-Key|sub|License service: products, firm entitlements and staff license seat assignments.
+AssignLicenseSeat|POST|/license-seat-assignments||||j|Assign License Seat
+CheckLicenseById|GET|/licenses/{id}|id*||||Check License for Work Product
+GetCurrentFirmProductEntitlements|GET|/current-firm/product-entitlements|||||Get Current Firm Product Entitlements
+HealthCheck|GET|/health|||||Get Health
+GetLicenseSeatAssignmentsByProduct|GET|/license-seat-assignments/{productCode}|productCode*:integer||||Get License Seat Assignments By Product
+GetStaffLicenseSeatAssignments|GET|/staff/{staffGuid}/license-seat-assignments|staffGuid*||||Get Staff License Seat Assignments
+GetProducts|GET|/licenses|||||List of Active Work Products
+UnassignLicenseSeat|DELETE|/license-seat-assignments/{productCode}/{staffGuid}|productCode*:integer,staffGuid*||||Unassign License Seat

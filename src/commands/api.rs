@@ -3,12 +3,16 @@ use serde_json::{Value, json};
 use crate::catalog::{Api, ApiKind, Catalog, Operation, Param, normalize};
 use crate::error::CliError;
 
-/// Lists every API in the catalog with its operation count.
+/// Lists every API in the catalog with its operation count. `listed` is false for the APIs the
+/// developer portal serves without showing them on its APIs page.
 #[must_use]
 pub fn list(catalog: &Catalog) -> Value {
     let apis: Vec<Value> = catalog.apis.iter().map(api_summary).collect();
+    let listed_count = catalog.apis.iter().filter(|api| api.listed).count();
     json!({
         "apiCount": catalog.apis.len(),
+        "listedApiCount": listed_count,
+        "unlistedApiCount": catalog.apis.len() - listed_count,
         "operationCount": catalog.operation_count(),
         "apis": apis,
     })
@@ -59,6 +63,7 @@ pub fn describe(
     Ok(json!({
         "api": api.slug,
         "apiName": api.name,
+        "listed": api.listed,
         "operation": operation.slug,
         "portalName": operation.name,
         "title": operation.title,
@@ -66,6 +71,7 @@ pub fn describe(
         "urlTemplate": format!("{}{}", api.base_url(api_base), operation.url_template),
         "pathParameters": params_json(operation, &operation.template_params),
         "queryParameters": params_json(operation, &operation.query_params),
+        "headerParameters": params_json(operation, &operation.header_params),
         "requestBody": operation.body,
         "sampleRequestBody": sample_body,
         "subscriptionKeyHeader": api.key_header,
@@ -105,6 +111,7 @@ fn api_summary(api: &Api) -> Value {
             ApiKind::GraphQl => "graphql",
         },
         "basePath": format!("/{}", api.path),
+        "listed": api.listed,
         "operationCount": api.operations.len(),
         "description": api.description,
         "documentation": api.portal_url(),
@@ -149,11 +156,7 @@ fn params_json(operation: &Operation, params: &[Param]) -> Vec<Value> {
 
 fn example_command(api: &Api, operation: &Operation) -> String {
     let mut parts = vec![format!("cch-practice-cli {} {}", api.slug, operation.slug)];
-    for param in operation
-        .template_params
-        .iter()
-        .chain(&operation.query_params)
-    {
+    for param in operation.params() {
         if param.required || operation.is_path_param(param) {
             parts.push(format!("--{} <{}>", param.flag, param.name));
         } else {
@@ -162,8 +165,14 @@ fn example_command(api: &Api, operation: &Operation) -> String {
     }
     if operation.body.iter().any(|kind| kind.contains("json")) {
         parts.push("--data '<json>'".to_string());
-    } else if operation.has_body() {
+    } else if operation
+        .body
+        .iter()
+        .any(|kind| kind.starts_with("multipart/"))
+    {
         parts.push("--form name=@file".to_string());
+    } else if let Some(content_type) = operation.body.first() {
+        parts.push(format!("--body-file <file> --content-type {content_type}"));
     }
     parts.join(" ")
 }
@@ -176,8 +185,13 @@ mod tests {
     #[test]
     fn list_reports_every_api_and_the_total_operation_count() {
         let listing = list(catalog());
-        assert_eq!(listing["apiCount"], 32);
-        assert_eq!(listing["operationCount"], 585);
+        assert_eq!(listing["apiCount"], 64);
+        assert_eq!(listing["listedApiCount"], 32);
+        assert_eq!(listing["unlistedApiCount"], 32);
+        assert_eq!(listing["operationCount"], 1363);
+        assert_eq!(listing["apis"][4]["listed"], true);
+        assert_eq!(listing["apis"][63]["api"], "workflow-migration");
+        assert_eq!(listing["apis"][63]["listed"], false);
         assert_eq!(listing["apis"][4]["api"], "client");
         assert_eq!(listing["apis"][4]["operationCount"], 42);
         assert_eq!(listing["apis"][0]["type"], "graphql");
@@ -278,6 +292,51 @@ mod tests {
         )
         .unwrap();
         assert!(no_body["sampleRequestBody"].is_null());
+    }
+
+    #[test]
+    fn describe_covers_header_parameters_and_non_json_bodies() {
+        let tasks = describe(
+            catalog(),
+            "https://x",
+            "workflow-integration",
+            "get-v1-task",
+        )
+        .unwrap();
+        assert_eq!(tasks["listed"], false);
+        assert_eq!(tasks["headerParameters"][0]["name"], "X-Tenant-Id");
+        assert_eq!(tasks["headerParameters"][0]["flag"], "--x-tenant-id");
+        assert_eq!(tasks["headerParameters"][0]["required"], true);
+        assert!(
+            tasks["command"]
+                .as_str()
+                .unwrap()
+                .contains("--x-tenant-id <X-Tenant-Id>")
+        );
+
+        let scan = describe(
+            catalog(),
+            "https://x",
+            "virus-scan",
+            "post-api-filescan-file",
+        )
+        .unwrap();
+        assert!(
+            scan["command"]
+                .as_str()
+                .unwrap()
+                .ends_with("--form name=@file")
+        );
+
+        let transaction = describe(
+            catalog(),
+            "https://x",
+            "time-capture-transactions",
+            "CreateTransaction",
+        )
+        .unwrap();
+        assert_eq!(transaction["method"], "POST");
+        assert_eq!(transaction["sampleRequestBody"]["Hours"], 0);
     }
 
     #[test]

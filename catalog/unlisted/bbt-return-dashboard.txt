@@ -1,0 +1,12 @@
+@|bbt-return-dashboard|bbt-return-dashboard|BBT Return Dashboard||api/taxbbt/prod/returndashboard/v1|http|Ocp-Apim-Subscription-Key|nosub|Return dashboard back end: e-file status, diagnostics, return details and dashboard settings.
+put-AccountLicenses=put-accountlicenses|PUT|/AccountLicenses||||J
+get-Details=get-details|GET|/Details||id
+get-Diagnostics=get-diagnostics|GET|/Diagnostics||id
+get-ElfRejectStatus=get-elfrejectstatus|GET|/ElfRejectStatus||returnId,returnUnitCode
+get-ElfStatus=get-elfstatus|GET|/ElfStatus||returnId
+put-FeatureManagerSettings=put-featuremanagersettings|PUT|/FeatureManagerSettings||||J
+get-FirmConfig=get-firmconfig|GET|/FirmConfig
+get-Health=get-health|GET|/Health
+post-OverviewRecordsPerPage=post-overviewrecordsperpage|POST|/OverviewRecordsPerPage||||J
+put-ReturnDashboardData=put-returndashboarddata|PUT|/ReturnDashboardData||||J
+get-Test=get-test|GET|/Test

@@ -1,0 +1,18 @@
+@|iq-internal|iq-internal-api|iQ Internal API||axcess/iq/event|http|Ocp-Apim-Subscription-Key|nosub|Internal variant of the iQ API, with TaskFlow operations added.
+Get-a-list-of-affected-clients-for-an-Event|POST|/Clients/query||||j
+Get-a-list-of-ELPs|POST|/Elps/query||||j
+Get-a-list-of-Offices|GET|/Offices
+Get-a-list-of-positions|GET|/Positions
+Get-a-list-of-Signers|GET|/Signers
+Get-a-list-of-StaffAssignments|GET|/StaffAssignments
+Get-details-for-an-ELP|GET|/Elps/{elpId}|elpId*
+Get-details-of-a-position-based-on-the-position-Id|GET|/Positions/{positionId}|positionId*:integer
+Get-details-of-a-staff-assignment-based-on-the-staff-assignment-Id|GET|/StaffAssignments/{staffAssignmentId}|staffAssignmentId*:integer
+Get-elp-sevents-for-certain-client|POST|/ClientElps/{clientGuid}|clientGuid*|||j|Get elps/events for certain client
+Get-number-of-affected-clients-for-an-Event|POST|/Clients/count||||j
+Letters_Post|POST|/Letters||||X
+TaskFlow_GetClientByClientGuid|GET|/taskflow/getClientByReturnGuid/{returnGuid}|returnGuid*
+TaskFlow_GetTaxData|POST|/taskflow/gettaxdata/{workstreamInstanceId}|workstreamInstanceId*|||j
+TaskFlow_Update|PUT|/taskflow/workstream/{workstreamId}|workstreamId*|||j
+TaskFlowAuthorization_HasCreateWorkStreamPermission|GET|/taskflowauthorization/package/{packageId}|packageId*
+TaskFlowAuthorization_HasViewOrDeleteWorkStreamPermission|GET|/taskflowauthorization/workstream/{workstreamId}|workstreamId*

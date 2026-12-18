@@ -1,0 +1,4 @@
+@|nextgen-data-access|NextGen-data-access-Rest|NextGen-data-access||DataAccessWebApi|http|Ocp-Apim-Subscription-Key|nosub|Data-access enrollment: firm enrollment status and account lookup.
+GetFirmEnrollmentStatus=6624bb9537520723b03ac12a|GET|/api/v1/FirmDataAccess/GetFirmEnrollmentStatus|||IsEnrollStatusAPI|application/x-www-form-urlencoded|FirmDataAccessControllerV1_Get
+InsertFirmEnrollmentDetails=6624bb9537520723b03ac12b|POST|/api/v1/FirmDataAccess/InsertFirmEnrollmentDetails|||IsEnrollStatusAPI|X|FirmDataAccessControllerV1_Post
+GAAccount=6624bb9537520723b03ac12c|GET|/api/v1/GAAccount?accountNumber={accountNumber}|accountNumber*|||application/x-www-form-urlencoded|GAAccountControllerV1_Get

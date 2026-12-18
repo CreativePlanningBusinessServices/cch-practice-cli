@@ -1,0 +1,2 @@
+@|staff-graphql|staff-gateway-api|Staff GraphQL||api/staff/v1|http|IntegratorKey|sub|Staff GraphQL endpoint, published as a single POST operation.
+Post|POST|/graphql

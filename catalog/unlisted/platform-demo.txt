@@ -1,0 +1,6 @@
+@|platform-demo|platform-demo|Platform Demo||test-service|http|Ocp-Apim-Subscription-Key|nosub|Gateway demo service: token, anonymous, secure and latency test calls.
+AccessToken|GET|/api/Token/AccessToken
+UserAnonymousCall|GET|/api/AuthScopes/GetUserAnonymous
+UserSecureCall|GET|/api/AuthScopes/GetUserSecure
+UserWithBackendLatencyCall|GET|/api/Latency/GetUserWithBackendLatency||delayInMilliseconds:integer
+UserWithGatewayLatencyCall|GET|/api/Latency/GetUserWithGatewayLatency||delayInSeconds:integer

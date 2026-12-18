@@ -1,0 +1,15 @@
+@|publisher|Publisher API|Publisher API||PublisherAPI|http|Ocp-Apim-Subscription-Key|sub|Event publisher registry: publishers and their event types.
+get-api-v1-Publisher=get-api-v1-publisher|GET|/api/v1/Publisher
+post-api-v1-Publisher=post-api-v1-publisher|POST|/api/v1/Publisher||||J
+delete-api-v1-Publisher-id=delete-api-v1-publisher-id|DELETE|/api/v1/Publisher/{id}|id*
+get-api-v1-Publisher-id=get-api-v1-publisher-id|GET|/api/v1/Publisher/{id}|id*
+put-api-v1-Publisher-id=put-api-v1-publisher-id|PUT|/api/v1/Publisher/{id}|id*|||J
+get-api-v1-Publisher-Status-id=get-api-v1-publisher-status-id|GET|/api/v1/Publisher/Status/{id}|id*
+post-api-v1-Publisher-Subscribe=post-api-v1-publisher-subscribe|POST|/api/v1/Publisher/Subscribe||||J
+post-api-v1-Publisher-Validate=post-api-v1-publisher-validate|POST|/api/v1/Publisher/Validate||||J
+get-api-v1-PublisherEvent=get-api-v1-publisherevent|GET|/api/v1/PublisherEvent
+post-api-v1-PublisherEvent=post-api-v1-publisherevent|POST|/api/v1/PublisherEvent||||J
+get-api-v1-PublisherEvent-publisherId=get-api-v1-publisherevent-publisherid|GET|/api/v1/PublisherEvent/{publisherId}|publisherId*
+put-api-v1-PublisherEvent-publisherId=put-api-v1-publisherevent-publisherid|PUT|/api/v1/PublisherEvent/{publisherId}|publisherId*|||J
+delete-api-v1-PublisherEvent-publisherId-eventTypeId=delete-api-v1-publisherevent-publisherid-eventtypeid|DELETE|/api/v1/PublisherEvent/{publisherId}/{eventTypeId}|publisherId*,eventTypeId*
+get-api-v1-PublisherEvent-publisherId-eventTypeId=get-api-v1-publisherevent-publisherid-eventtypeid|GET|/api/v1/PublisherEvent/{publisherId}/{eventTypeId}|publisherId*,eventTypeId*

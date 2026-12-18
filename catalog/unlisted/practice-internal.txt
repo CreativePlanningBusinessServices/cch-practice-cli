@@ -1,0 +1,3 @@
+@|practice-internal|Practice-Internal|Practice Internal APIs||api/practice/internal|http|Ocp-Apim-Subscription-Key|nosub|Practice internal helpers: a B2B token and a Workflow-integration feature check.
+GetB2BToken|GET|/v1.0/GetB2BToken
+IsPracticeWfintFeatureEnabled|GET|/v1.0/IsPracticeWFINTFeatureEnabled

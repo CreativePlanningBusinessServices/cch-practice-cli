@@ -1,7 +1,9 @@
-//! The embedded inventory of every API published at <https://developers.cchaxcess.com/apis>.
+//! The embedded inventory of every API the developer portal at
+//! <https://developers.cchaxcess.com> serves.
 //!
 //! One file per API lives in `catalog/`, one operation per line, as exported from the developer
-//! portal. Fields are `|`-separated:
+//! portal. The APIs listed on the portal's APIs page are in `catalog/`; the ones the portal
+//! serves without listing them are in `catalog/unlisted/`. Fields are `|`-separated:
 //!
 //! ```text
 //! @|slug|portalApiId|displayName|version|gatewayPath|type|subscriptionKeyHeader|sub|description
@@ -57,7 +59,60 @@ const SOURCES: [&str; 32] = [
     include_str!("../catalog/workstream.txt"),
 ];
 
+/// APIs the portal's backend returns to a signed-in developer but does not show on its APIs
+/// page: internal, demo and newer services. They are callable by name like the listed ones.
+const UNLISTED_SOURCES: [&str; 32] = [
+    include_str!("../catalog/unlisted/bbt-pcs-tool.txt"),
+    include_str!("../catalog/unlisted/bbt-return-dashboard.txt"),
+    include_str!("../catalog/unlisted/bbt-return-manager.txt"),
+    include_str!("../catalog/unlisted/bbt-tax-prep.txt"),
+    include_str!("../catalog/unlisted/iq-event-manager.txt"),
+    include_str!("../catalog/unlisted/iq-internal.txt"),
+    include_str!("../catalog/unlisted/licensing.txt"),
+    include_str!("../catalog/unlisted/nextgen-data-access.txt"),
+    include_str!("../catalog/unlisted/permissions.txt"),
+    include_str!("../catalog/unlisted/platform-demo.txt"),
+    include_str!("../catalog/unlisted/platform-demo-secondary.txt"),
+    include_str!("../catalog/unlisted/practice-internal.txt"),
+    include_str!("../catalog/unlisted/practice-invoicing.txt"),
+    include_str!("../catalog/unlisted/time-capture-transactions.txt"),
+    include_str!("../catalog/unlisted/practice-workflow.txt"),
+    include_str!("../catalog/unlisted/privileges.txt"),
+    include_str!("../catalog/unlisted/profile.txt"),
+    include_str!("../catalog/unlisted/publisher.txt"),
+    include_str!("../catalog/unlisted/quickstart.txt"),
+    include_str!("../catalog/unlisted/realm.txt"),
+    include_str!("../catalog/unlisted/staff-graphql.txt"),
+    include_str!("../catalog/unlisted/tax-forms-usage.txt"),
+    include_str!("../catalog/unlisted/tax-k1.txt"),
+    include_str!("../catalog/unlisted/tax-prep.txt"),
+    include_str!("../catalog/unlisted/virus-scan.txt"),
+    include_str!("../catalog/unlisted/scan-optimizer.txt"),
+    include_str!("../catalog/unlisted/scan-optimizer-v2.txt"),
+    include_str!("../catalog/unlisted/scan-optimizer-signalr-hub.txt"),
+    include_str!("../catalog/unlisted/scan-optimizer-signalr-negotiate.txt"),
+    include_str!("../catalog/unlisted/wksupport.txt"),
+    include_str!("../catalog/unlisted/workflow-integration.txt"),
+    include_str!("../catalog/unlisted/workflow-migration.txt"),
+];
+
 const SAMPLES: &str = include_str!("../catalog/samples.txt");
+
+/// Flags every generated operation command adds on top of the operation's own parameters. No
+/// parameter flag may equal one of these.
+pub const RESERVED_FLAGS: [&str; 11] = [
+    "query",
+    "header",
+    "data",
+    "form",
+    "body-file",
+    "content-type",
+    "output",
+    "account",
+    "pretty",
+    "help",
+    "version",
+];
 
 #[derive(Debug)]
 pub struct Catalog {
@@ -82,6 +137,8 @@ pub struct Api {
     /// Header the gateway reads the subscription (integrator) key from.
     pub key_header: String,
     pub subscription_required: bool,
+    /// Whether the portal shows this API on its APIs page.
+    pub listed: bool,
     pub description: String,
     pub operations: Vec<Operation>,
 }
@@ -98,6 +155,8 @@ pub struct Operation {
     pub url_template: String,
     pub template_params: Vec<Param>,
     pub query_params: Vec<Param>,
+    /// Request headers the operation declares beyond authentication and content type.
+    pub header_params: Vec<Param>,
     /// Request content types; empty when the operation takes no body.
     pub body: Vec<String>,
     pub title: String,
@@ -119,10 +178,11 @@ pub struct Param {
 pub fn catalog() -> &'static Catalog {
     static CATALOG: OnceLock<Catalog> = OnceLock::new();
     CATALOG.get_or_init(|| {
-        let mut apis: Vec<Api> = SOURCES
+        let listed = SOURCES.iter().filter_map(|source| parse_api(source, true));
+        let unlisted = UNLISTED_SOURCES
             .iter()
-            .filter_map(|source| parse_api(source))
-            .collect();
+            .filter_map(|source| parse_api(source, false));
+        let mut apis: Vec<Api> = listed.chain(unlisted).collect();
         for (api_slug, operation_name, sample) in sample_lines() {
             let operation = apis
                 .iter_mut()
@@ -252,8 +312,36 @@ impl Operation {
         path_part.contains(&format!("{{{}}}", param.name))
     }
 
-    /// Builds the absolute request URL from the template, the named parameter values and any
-    /// extra query pairs.
+    /// Every parameter of the operation, in the order its flags are shown.
+    pub fn params(&self) -> impl Iterator<Item = &Param> {
+        self.template_params
+            .iter()
+            .chain(&self.query_params)
+            .chain(&self.header_params)
+    }
+
+    /// The declared request headers that have a value, as `(name, value)` pairs.
+    ///
+    /// # Errors
+    ///
+    /// Returns [`CliError::Usage`] if a required header parameter has no value.
+    pub fn header_values(
+        &self,
+        values: &BTreeMap<String, String>,
+    ) -> Result<Vec<(String, String)>, CliError> {
+        let mut headers = Vec::new();
+        for param in &self.header_params {
+            match values.get(&param.flag) {
+                Some(value) => headers.push((param.name.clone(), value.clone())),
+                None if param.required => return Err(missing_param(param)),
+                None => {}
+            }
+        }
+        Ok(headers)
+    }
+
+    /// Builds the absolute request URL from the template, the parameter values (keyed by each
+    /// parameter's flag) and any extra query pairs.
     ///
     /// # Errors
     ///
@@ -278,7 +366,7 @@ impl Operation {
                 continue;
             }
             let value = values
-                .get(&param.name)
+                .get(&param.flag)
                 .ok_or_else(|| missing_param(param))?;
             let encoded = utf8_percent_encode(value, PATH_SEGMENT).to_string();
             path = path.replace(&placeholder, &encoded);
@@ -292,22 +380,24 @@ impl Operation {
                 .and_then(|rest| rest.strip_suffix('}'));
             match placeholder_name {
                 None => query.push((key.to_string(), raw_value.to_string())),
-                Some(param_name) => match values.get(param_name) {
-                    Some(value) => query.push((key.to_string(), value.clone())),
-                    None => {
-                        if let Some(param) = self
-                            .template_params
-                            .iter()
-                            .find(|param| param.name == param_name && param.required)
-                        {
-                            return Err(missing_param(param));
+                Some(param_name) => {
+                    let param = self
+                        .template_params
+                        .iter()
+                        .find(|param| param.name == param_name);
+                    match param.and_then(|param| values.get(&param.flag)) {
+                        Some(value) => query.push((key.to_string(), value.clone())),
+                        None => {
+                            if let Some(required_param) = param.filter(|param| param.required) {
+                                return Err(missing_param(required_param));
+                            }
                         }
                     }
-                },
+                }
             }
         }
         for param in &self.query_params {
-            match values.get(&param.name) {
+            match values.get(&param.flag) {
                 Some(value) => query.push((param.name.clone(), value.clone())),
                 None if param.required => return Err(missing_param(param)),
                 None => {}
@@ -389,7 +479,7 @@ pub fn kebab(name: &str) -> String {
     output.trim_end_matches('-').to_string()
 }
 
-fn parse_api(source: &str) -> Option<Api> {
+fn parse_api(source: &str, listed: bool) -> Option<Api> {
     let mut lines = source.lines().filter(|line| !line.trim().is_empty());
     let header: Vec<&str> = lines.next()?.split('|').collect();
     if header.first() != Some(&"@") || header.len() < 9 {
@@ -408,6 +498,7 @@ fn parse_api(source: &str) -> Option<Api> {
         },
         key_header: header[7].to_string(),
         subscription_required: header[8] == "sub",
+        listed,
         description: header.get(9..).unwrap_or_default().join("|"),
         operations: lines.filter_map(parse_operation).collect(),
     })
@@ -425,18 +516,45 @@ fn parse_operation(line: &str) -> Option<Operation> {
     } else {
         field(7).to_string()
     };
+    let mut template_params = parse_params(field(3));
+    let mut query_params = parse_params(field(4));
+    let mut header_params = parse_params(field(5));
+    make_flags_distinct([
+        ("path", &mut template_params),
+        ("query", &mut query_params),
+        ("header", &mut header_params),
+    ]);
     Some(Operation {
         name: name.to_string(),
         portal_id: portal_id.to_string(),
         slug: kebab(name),
         method: field(1).to_string(),
         url_template: field(2).to_string(),
-        template_params: parse_params(field(3)),
-        query_params: parse_params(field(4)),
+        template_params,
+        query_params,
+        header_params,
         body: expand_body_code(field(6)),
         title,
         sample_body: None,
     })
+}
+
+/// A parameter whose flag would repeat another parameter's, or one of the flags every operation
+/// command shares, gets its kind as a prefix: the path parameter `account` becomes
+/// `--path-account` because `--account` selects the CLI account.
+fn make_flags_distinct(groups: [(&str, &mut Vec<Param>); 3]) {
+    let mut taken: Vec<String> = RESERVED_FLAGS
+        .iter()
+        .map(|flag| (*flag).to_string())
+        .collect();
+    for (prefix, params) in groups {
+        for param in params.iter_mut() {
+            if taken.contains(&param.flag) {
+                param.flag = format!("{prefix}-{}", param.flag);
+            }
+            taken.push(param.flag.clone());
+        }
+    }
 }
 
 fn parse_params(list: &str) -> Vec<Param> {
@@ -477,19 +595,6 @@ mod tests {
 
     use super::*;
 
-    /// Flags every generated operation command adds on top of the operation's own parameters.
-    const RESERVED_FLAGS: [&str; 9] = [
-        "query",
-        "header",
-        "data",
-        "form",
-        "body-file",
-        "content-type",
-        "output",
-        "account",
-        "pretty",
-    ];
-
     /// Operation counts per API as listed on the developer portal when the catalog was exported.
     /// A parse failure silently drops a line, so this pins every file's count.
     const EXPECTED_COUNTS: [(&str, usize); 32] = [
@@ -527,16 +632,69 @@ mod tests {
         ("workstream", 6),
     ];
 
+    /// The same pin for the APIs the portal serves without listing them.
+    const EXPECTED_UNLISTED_COUNTS: [(&str, usize); 32] = [
+        ("bbt-pcs-tool", 44),
+        ("bbt-return-dashboard", 11),
+        ("bbt-return-manager", 83),
+        ("bbt-tax-prep", 31),
+        ("iq-event-manager", 87),
+        ("iq-internal", 17),
+        ("licensing", 8),
+        ("nextgen-data-access", 3),
+        ("permissions", 66),
+        ("platform-demo", 5),
+        ("platform-demo-secondary", 5),
+        ("practice-internal", 2),
+        ("practice-invoicing", 2),
+        ("time-capture-transactions", 27),
+        ("practice-workflow", 30),
+        ("privileges", 4),
+        ("profile", 0),
+        ("publisher", 14),
+        ("quickstart", 67),
+        ("realm", 20),
+        ("staff-graphql", 1),
+        ("tax-forms-usage", 1),
+        ("tax-k1", 35),
+        ("tax-prep", 84),
+        ("virus-scan", 5),
+        ("scan-optimizer", 63),
+        ("scan-optimizer-v2", 3),
+        ("scan-optimizer-signalr-hub", 3),
+        ("scan-optimizer-signalr-negotiate", 2),
+        ("wksupport", 3),
+        ("workflow-integration", 5),
+        ("workflow-migration", 47),
+    ];
+
     #[test]
     fn catalog_holds_every_published_api_and_operation() {
         let catalog = catalog();
-        let counts: Vec<(&str, usize)> = catalog
-            .apis
-            .iter()
-            .map(|api| (api.slug.as_str(), api.operations.len()))
-            .collect();
-        assert_eq!(counts, EXPECTED_COUNTS);
-        assert_eq!(catalog.operation_count(), 585);
+        let counts = |listed: bool| -> Vec<(&str, usize)> {
+            catalog
+                .apis
+                .iter()
+                .filter(|api| api.listed == listed)
+                .map(|api| (api.slug.as_str(), api.operations.len()))
+                .collect()
+        };
+        assert_eq!(counts(true), EXPECTED_COUNTS);
+        assert_eq!(counts(false), EXPECTED_UNLISTED_COUNTS);
+        assert_eq!(catalog.operation_count(), 585 + 778);
+    }
+
+    #[test]
+    fn api_slugs_are_unique_across_listed_and_unlisted() {
+        let mut seen = BTreeSet::new();
+        for api in &catalog().apis {
+            assert!(
+                seen.insert(normalize(&api.slug)),
+                "duplicate API {}",
+                api.slug
+            );
+        }
+        assert_eq!(seen.len(), 64);
     }
 
     #[test]
@@ -564,7 +722,7 @@ mod tests {
             attached += 1;
         }
         assert_eq!(attached, SAMPLES.lines().count());
-        assert_eq!(attached, 254);
+        assert_eq!(attached, 271);
     }
 
     #[test]
@@ -613,11 +771,7 @@ mod tests {
         for api in &catalog().apis {
             for operation in &api.operations {
                 let mut seen: BTreeSet<&str> = RESERVED_FLAGS.into_iter().collect();
-                for param in operation
-                    .template_params
-                    .iter()
-                    .chain(&operation.query_params)
-                {
+                for param in operation.params() {
                     assert!(
                         seen.insert(param.flag.as_str()),
                         "{} {}: flag --{} is ambiguous",
@@ -632,7 +786,7 @@ mod tests {
 
     #[test]
     fn methods_and_templates_are_well_formed() {
-        const METHODS: [&str; 6] = ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"];
+        const METHODS: [&str; 7] = ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS", "HEAD"];
         for api in &catalog().apis {
             assert!(!api.path.is_empty() && !api.name.is_empty());
             assert!(
@@ -705,7 +859,7 @@ mod tests {
             .build_url(
                 api,
                 "https://api.cchaxcess.com",
-                &values(&[("CLIENTGUID", "a b/c")]),
+                &values(&[("clientguid", "a b/c")]),
                 &[],
             )
             .unwrap();
@@ -745,7 +899,7 @@ mod tests {
             .build_url(
                 api,
                 "https://api.cchaxcess.com",
-                &values(&[("searchText", "w2")]),
+                &values(&[("search-text", "w2")]),
                 &[],
             )
             .unwrap();
@@ -765,6 +919,78 @@ mod tests {
             panic!("expected a usage error");
         };
         assert!(message.contains("--client-contact-guid"));
+    }
+
+    #[test]
+    fn a_parameter_named_like_a_shared_flag_gets_a_prefixed_flag() {
+        let api = catalog().find_api("realm").unwrap();
+        let operation = api.find_operation("delete-user-id-account").unwrap();
+        let flags: Vec<&str> = operation
+            .params()
+            .map(|param| param.flag.as_str())
+            .collect();
+        assert_eq!(flags, ["id", "path-account", "token", "x-correlation-id"]);
+        let url = operation
+            .build_url(
+                api,
+                "https://api.cchaxcess.com",
+                &values(&[("id", "u1"), ("path-account", "a1")]),
+                &[],
+            )
+            .unwrap();
+        assert_eq!(url, "https://api.cchaxcess.com/RealmService/User/u1/a1");
+    }
+
+    #[test]
+    fn declared_header_parameters_become_request_headers() {
+        let api = catalog().find_api("workflow-integration").unwrap();
+        let operation = api.find_operation("get-v1-firm-tasktype").unwrap();
+        assert!(matches!(
+            operation.header_values(&BTreeMap::new()),
+            Err(CliError::Usage(message)) if message.contains("--x-tenant-id")
+        ));
+        assert_eq!(
+            operation
+                .header_values(&values(&[("x-tenant-id", "tenant-1")]))
+                .unwrap(),
+            vec![("X-Tenant-Id".to_string(), "tenant-1".to_string())]
+        );
+    }
+
+    #[test]
+    fn template_query_placeholders_are_filled_for_multi_parameter_templates() {
+        let api = catalog().find_api("tax-k1").unwrap();
+        let operation = api.find_operation("get-api-k1-mapping").unwrap();
+        let url = operation
+            .build_url(
+                api,
+                "https://api.cchaxcess.com",
+                &values(&[
+                    ("source-tax-system", "A"),
+                    ("target-tax-system", "B"),
+                    ("tax-year", "2025"),
+                ]),
+                &[],
+            )
+            .unwrap();
+        assert_eq!(
+            url,
+            "https://api.cchaxcess.com/k1ix/api/K1Mapping?sourceTaxSystem=A&targetTaxSystem=B&taxYear=2025"
+        );
+    }
+
+    #[test]
+    fn unlisted_apis_are_marked_and_answer_to_portal_operation_ids() {
+        let api = catalog().find_api("time-capture-transactions").unwrap();
+        assert!(!api.listed);
+        assert!(catalog().find_api("time-capture").unwrap().listed);
+        let k1 = catalog().find_api("tax-k1").unwrap();
+        assert_eq!(
+            k1.find_operation("get-api-k1mapping-filter-taxyear-taxyear")
+                .unwrap()
+                .slug,
+            "get-api-k1-mapping-filter"
+        );
     }
 
     #[test]

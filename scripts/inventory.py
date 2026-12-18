@@ -16,8 +16,11 @@ def main() -> None:
     binary = sys.argv[1] if len(sys.argv) > 1 else "target/debug/cch-practice-cli"
     listing = run_json(binary, "api", "list")
     lines = header_lines(listing)
-    for api in listing["apis"]:
-        lines += api_section(binary, api)
+    for listed, heading in ((True, "Listed APIs"), (False, "Unlisted APIs")):
+        lines += ["", f"# {heading}"]
+        for api in listing["apis"]:
+            if api["listed"] == listed:
+                lines += api_section(binary, api)
     output_path = pathlib.Path("docs/api-inventory.md")
     output_path.parent.mkdir(exist_ok=True)
     output_path.write_text("\n".join(lines) + "\n")
@@ -28,26 +31,32 @@ def header_lines(listing: dict) -> list[str]:
     lines = [
         "# API inventory",
         "",
-        "Every API listed at <https://developers.cchaxcess.com/apis> and every operation the portal",
-        f"publishes for it, as exported on {EXPORTED_ON} while signed in to the portal. This file is",
-        "generated from the catalog the CLI embeds: regenerate it with `scripts/inventory.py` after",
-        "editing `catalog/`.",
+        "Every API the developer portal at <https://developers.cchaxcess.com> serves to a signed-in",
+        f"developer, and every operation it publishes for each, as exported on {EXPORTED_ON}. This file",
+        "is generated from the catalog the CLI embeds: regenerate it with `scripts/inventory.py`",
+        "after editing `catalog/`.",
         "",
         f"**{listing['apiCount']} APIs, {listing['operationCount']} operations.** Each row is callable as",
         "`cch-practice-cli <api> <operation>`.",
         "",
-        "| # | API | CLI name | Type | Gateway path | Operations |",
-        "| ---: | --- | --- | --- | --- | ---: |",
+        f"- **Listed ({listing['listedApiCount']}):** shown on the portal's APIs page,",
+        "  <https://developers.cchaxcess.com/apis>.",
+        f"- **Unlisted ({listing['unlistedApiCount']}):** returned by the portal's backend but not shown on that",
+        "  page. They include internal and demo services, so some will refuse calls from a firm's",
+        "  integrator key.",
+        "",
+        "| # | API | CLI name | Listed | Type | Gateway path | Operations |",
+        "| ---: | --- | --- | --- | --- | --- | ---: |",
     ]
     for index, api in enumerate(listing["apis"], start=1):
         lines.append(
-            f"| {index} | {display_name(api)} | `{api['api']}` | {api['type']} "
-            f"| `{api['basePath']}` | {api['operationCount']} |"
+            f"| {index} | {display_name(api)} | `{api['api']}` | {'yes' if api['listed'] else 'no'} "
+            f"| {api['type']} | `{api['basePath']}` | {api['operationCount']} |"
         )
     lines += [
         "",
-        "The two Audit Engagement APIs are GraphQL: they have no REST operations, and the CLI",
-        "exposes each as `<api> query --query <document>`.",
+        "The Audit Engagement and Profile Service APIs are GraphQL: they have no REST operations,",
+        "and the CLI exposes each as `<api> query --query <document>`.",
     ]
     return lines
 

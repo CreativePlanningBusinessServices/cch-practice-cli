@@ -1,0 +1,6 @@
+@|platform-demo-secondary|platform-demo-secondary|Platform Demo - Secondary||test-service-secondary|http|Ocp-Apim-Subscription-Key|sub|Second instance of the gateway demo service.
+AccessToken|GET|/api/Token/AccessToken
+UserAnonymousCall|GET|/api/AuthScopes/GetUserAnonymous
+UserSecureCall|GET|/api/AuthScopes/GetUserSecure
+UserWithBackendLatencyCall|GET|/api/Latency/GetUserWithBackendLatency||delayInMilliseconds:integer
+UserWithGatewayLatencyCall|GET|/api/Latency/GetUserWithGatewayLatency||delayInSeconds:integer

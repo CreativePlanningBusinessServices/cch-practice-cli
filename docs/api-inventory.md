@@ -1,50 +1,90 @@
 # API inventory
 
-Every API listed at <https://developers.cchaxcess.com/apis> and every operation the portal
-publishes for it, as exported on 2026-12-18 while signed in to the portal. This file is
-generated from the catalog the CLI embeds: regenerate it with `scripts/inventory.py` after
-editing `catalog/`.
+Every API the developer portal at <https://developers.cchaxcess.com> serves to a signed-in
+developer, and every operation it publishes for each, as exported on 2026-12-18. This file
+is generated from the catalog the CLI embeds: regenerate it with `scripts/inventory.py`
+after editing `catalog/`.
 
-**32 APIs, 585 operations.** Each row is callable as
+**64 APIs, 1363 operations.** Each row is callable as
 `cch-practice-cli <api> <operation>`.
 
-| # | API | CLI name | Type | Gateway path | Operations |
-| ---: | --- | --- | --- | --- | ---: |
-| 1 | Audit Engagement API v1 | `audit-engagement-v1` | graphql | `/audit/engagement` | 0 |
-| 2 | Audit Engagement API v2 | `audit-engagement-v2` | graphql | `/audit/engagement` | 0 |
-| 3 | Authentication Login | `auth-login` | http | `/api/AuthService` | 3 |
-| 4 | Authentication Session and Password | `auth-session` | http | `/api/SessionService` | 3 |
-| 5 | Client | `client` | http | `/api/ClientService` | 42 |
-| 6 | Client Associate | `client-associate` | http | `/api/ClientAssociateService` | 1 |
-| 7 | Client Contact | `client-contact` | http | `/api/ClientContactService` | 9 |
-| 8 | Client Note | `client-note` | http | `/api/ClientNoteService` | 5 |
-| 9 | Common Firm Configuration | `firm` | http | `/api/FirmService` | 64 |
-| 10 | Data Scan | `data-scan` | http | `/tax/datascan/v1` | 4 |
-| 11 | Document and Portal | `document` | http | `/api/DocumentService` | 42 |
-| 12 | Event Subscription Management API (BETA) | `event-subscription` | http | `/eventSubscriptions` | 6 |
-| 13 | EventNotificationsManagementAPI | `event-notification` | http | `/EventNotification` | 11 |
-| 14 | iQ | `iq` | http | `/oipiqapi/oipiq/api/v2.0` | 11 |
-| 15 | Notification | `notification` | http | `/api/NotificationService` | 3 |
-| 16 | Oip-data-access | `data-access` | http | `/oipdataaccess` | 147 |
-| 17 | Practice Billing and Accounts Receivable | `billing` | http | `/api/PracticeService` | 2 |
-| 18 | Practice Client Mailing List | `mailing-list` | http | `/api/ClientMailing` | 11 |
-| 19 | Practice Email Invoice Recipient | `email-invoice` | http | `/practice/invoicepreference` | 2 |
-| 20 | Practice Service Code Structure | `service-code` | http | `/practice/servicecode` | 11 |
-| 21 | Practice Time Capture | `time-capture` | http | `/api/TimeCaptureService` | 20 |
-| 22 | Practice Time Capture V2 | `time-capture-v2` | http | `/api/TimeCaptureService/v2.0` | 5 |
-| 23 | Staff | `staff` | http | `/api/StaffService` | 27 |
-| 24 | Tax Return eFile Status | `efile-status` | http | `/api/ElfStatusService` | 8 |
-| 25 | Tax Services V1 (Deprecated) | `tax-v1` | http | `/api/TaxService` | 17 |
-| 26 | Tax Services v2 | `tax` | http | `/taxservices/oiptax` | 38 |
-| 27 | TaxSearch | `tax-search` | http | `/taxsearch/v1` | 2 |
-| 28 | WK Axcess Scan Optimizer SignalR WebSocket Proxy | `scan-optimizer-signalr` | http | `/scanoptimizer/signalr-ws` | 4 |
-| 29 | Workflow Firm Services | `workflow-firm` | http | `/vnext/Firm` | 19 |
-| 30 | Workflow Scheduler Services | `workflow-scheduler` | http | `/workflow/scheduler` | 5 |
-| 31 | Workflow Task Services | `workflow-task` | http | `/vnext/Task` | 57 |
-| 32 | Workstream Projects | `workstream` | http | `/api/WorkStreamService` | 6 |
+- **Listed (32):** shown on the portal's APIs page,
+  <https://developers.cchaxcess.com/apis>.
+- **Unlisted (32):** returned by the portal's backend but not shown on that
+  page. They include internal and demo services, so some will refuse calls from a firm's
+  integrator key.
 
-The two Audit Engagement APIs are GraphQL: they have no REST operations, and the CLI
-exposes each as `<api> query --query <document>`.
+| # | API | CLI name | Listed | Type | Gateway path | Operations |
+| ---: | --- | --- | --- | --- | --- | ---: |
+| 1 | Audit Engagement API v1 | `audit-engagement-v1` | yes | graphql | `/audit/engagement` | 0 |
+| 2 | Audit Engagement API v2 | `audit-engagement-v2` | yes | graphql | `/audit/engagement` | 0 |
+| 3 | Authentication Login | `auth-login` | yes | http | `/api/AuthService` | 3 |
+| 4 | Authentication Session and Password | `auth-session` | yes | http | `/api/SessionService` | 3 |
+| 5 | Client | `client` | yes | http | `/api/ClientService` | 42 |
+| 6 | Client Associate | `client-associate` | yes | http | `/api/ClientAssociateService` | 1 |
+| 7 | Client Contact | `client-contact` | yes | http | `/api/ClientContactService` | 9 |
+| 8 | Client Note | `client-note` | yes | http | `/api/ClientNoteService` | 5 |
+| 9 | Common Firm Configuration | `firm` | yes | http | `/api/FirmService` | 64 |
+| 10 | Data Scan | `data-scan` | yes | http | `/tax/datascan/v1` | 4 |
+| 11 | Document and Portal | `document` | yes | http | `/api/DocumentService` | 42 |
+| 12 | Event Subscription Management API (BETA) | `event-subscription` | yes | http | `/eventSubscriptions` | 6 |
+| 13 | EventNotificationsManagementAPI | `event-notification` | yes | http | `/EventNotification` | 11 |
+| 14 | iQ | `iq` | yes | http | `/oipiqapi/oipiq/api/v2.0` | 11 |
+| 15 | Notification | `notification` | yes | http | `/api/NotificationService` | 3 |
+| 16 | Oip-data-access | `data-access` | yes | http | `/oipdataaccess` | 147 |
+| 17 | Practice Billing and Accounts Receivable | `billing` | yes | http | `/api/PracticeService` | 2 |
+| 18 | Practice Client Mailing List | `mailing-list` | yes | http | `/api/ClientMailing` | 11 |
+| 19 | Practice Email Invoice Recipient | `email-invoice` | yes | http | `/practice/invoicepreference` | 2 |
+| 20 | Practice Service Code Structure | `service-code` | yes | http | `/practice/servicecode` | 11 |
+| 21 | Practice Time Capture | `time-capture` | yes | http | `/api/TimeCaptureService` | 20 |
+| 22 | Practice Time Capture V2 | `time-capture-v2` | yes | http | `/api/TimeCaptureService/v2.0` | 5 |
+| 23 | Staff | `staff` | yes | http | `/api/StaffService` | 27 |
+| 24 | Tax Return eFile Status | `efile-status` | yes | http | `/api/ElfStatusService` | 8 |
+| 25 | Tax Services V1 (Deprecated) | `tax-v1` | yes | http | `/api/TaxService` | 17 |
+| 26 | Tax Services v2 | `tax` | yes | http | `/taxservices/oiptax` | 38 |
+| 27 | TaxSearch | `tax-search` | yes | http | `/taxsearch/v1` | 2 |
+| 28 | WK Axcess Scan Optimizer SignalR WebSocket Proxy | `scan-optimizer-signalr` | yes | http | `/scanoptimizer/signalr-ws` | 4 |
+| 29 | Workflow Firm Services | `workflow-firm` | yes | http | `/vnext/Firm` | 19 |
+| 30 | Workflow Scheduler Services | `workflow-scheduler` | yes | http | `/workflow/scheduler` | 5 |
+| 31 | Workflow Task Services | `workflow-task` | yes | http | `/vnext/Task` | 57 |
+| 32 | Workstream Projects | `workstream` | yes | http | `/api/WorkStreamService` | 6 |
+| 33 | BBT PCSTool Prod | `bbt-pcs-tool` | no | http | `/prod/pcstool` | 44 |
+| 34 | BBT Return Dashboard | `bbt-return-dashboard` | no | http | `/api/taxbbt/prod/returndashboard/v1` | 11 |
+| 35 | BBT Return Manager | `bbt-return-manager` | no | http | `/api/taxbbt/prod/returnmanager/v1` | 83 |
+| 36 | BBT TaxPrep | `bbt-tax-prep` | no | http | `/api/taxbbt/prod/taxprep/v1` | 31 |
+| 37 | CCHIQ Web API v1.0 | `iq-event-manager` | no | http | `/axcess/iq/eventmanager/v1.0` | 87 |
+| 38 | iQ Internal API | `iq-internal` | no | http | `/axcess/iq/event` | 17 |
+| 39 | Licensing Service Api | `licensing` | no | http | `/api/licensing/v1` | 8 |
+| 40 | NextGen-data-access | `nextgen-data-access` | no | http | `/DataAccessWebApi` | 3 |
+| 41 | PermissionsAdministration | `permissions` | no | http | `/permissions` | 66 |
+| 42 | Platform Demo | `platform-demo` | no | http | `/test-service` | 5 |
+| 43 | Platform Demo - Secondary | `platform-demo-secondary` | no | http | `/test-service-secondary` | 5 |
+| 44 | Practice Internal APIs | `practice-internal` | no | http | `/api/practice/internal` | 2 |
+| 45 | Practice Invoicing | `practice-invoicing` | no | http | `/api/practice/invoices` | 2 |
+| 46 | Practice TimeCapture Transactions | `time-capture-transactions` | no | http | `/api/practice/timecapture` | 27 |
+| 47 | Practice Workflow Integration API Service | `practice-workflow` | no | http | `/practice/workflow` | 30 |
+| 48 | Privileges | `privileges` | no | http | `/Privileges` | 4 |
+| 49 | Profile Service v1 | `profile` | no | graphql | `/api/profileservice` | 0 |
+| 50 | Publisher API | `publisher` | no | http | `/PublisherAPI` | 14 |
+| 51 | QuickstartAPI | `quickstart` | no | http | `/QuickstartAPI/v1` | 67 |
+| 52 | Realm Service | `realm` | no | http | `/RealmService` | 20 |
+| 53 | Staff GraphQL | `staff-graphql` | no | http | `/api/staff/v1` | 1 |
+| 54 | Tax Forms Usage | `tax-forms-usage` | no | http | `/forms` | 1 |
+| 55 | Tax k1api | `tax-k1` | no | http | `/k1ix` | 35 |
+| 56 | TaxPrepAPItpw-prod | `tax-prep` | no | http | `/tax/return/v1` | 84 |
+| 57 | Virus Scan API | `virus-scan` | no | http | `/taxvirusscan/v1` | 5 |
+| 58 | WK Axcess Scan Optimizer API | `scan-optimizer` | no | http | `/scanoptimizer/api` | 63 |
+| 59 | WK Axcess Scan Optimizer generic API | `scan-optimizer-v2` | no | http | `/scanoptimizer/api/v2` | 3 |
+| 60 | WK Axcess Scan Optimizer SignalR | `scan-optimizer-signalr-hub` | no | http | `/scanoptimizer/api/signalrhub` | 3 |
+| 61 | WK Axcess Scan Optimizer SignalR Negotiate | `scan-optimizer-signalr-negotiate` | no | http | `/scanoptimizer/signalr-ws/negotiate` | 2 |
+| 62 | wksupport | `wksupport` | no | http | `/wksupport` | 3 |
+| 63 | Workflow Integration API Service | `workflow-integration` | no | http | `/workflow` | 5 |
+| 64 | Workflow Migration API Services | `workflow-migration` | no | http | `/workflow/migration` | 47 |
+
+The Audit Engagement and Profile Service APIs are GraphQL: they have no REST operations,
+and the CLI exposes each as `<api> query --query <document>`.
+
+# Listed APIs
 
 ## Audit Engagement API v1 (`audit-engagement-v1`)
 
@@ -852,3 +892,1006 @@ Workstream projects: a client's or the signed-in staff member's open projects, p
 | `get-workflow-projects-for-client` | POST | `/v1.0/WorkStream/GetWorkflowProjectsForClient` | Get workflow Projects For Client |
 | `retrieves-project-workstream-detail` | POST | `/v1.0/WorkStream/RetrieveProjectWorkstreamDetail` | Retrieves Project Workstream Detail |
 | `update-project-status` | POST | `/v1.0/WorkStream/UpdateProjectStatus/{PROJECTGUID}/{PROJECTSTATUSGUID}` | Update project status |
+
+# Unlisted APIs
+
+## BBT PCSTool Prod (`bbt-pcs-tool`)
+
+Return transfer and backup/restore tooling (PCS tool): transfer requests, mapping templates and workflow status.
+
+| Operation | Method | Path | Title |
+| --- | --- | --- | --- |
+| `post-column-filter-data-pcs` | POST | `/ColumnFilterDataPCS` | post ColumnFilterDataPCS |
+| `put-feature-configuration-feature-key` | PUT | `/FeatureConfiguration/{featureKey}` | put FeatureConfiguration featureKey |
+| `put-feature-toggle-feature-key` | PUT | `/FeatureToggle/{featureKey}` | put FeatureToggle featureKey |
+| `post-filter-quick-search-pcs` | POST | `/Filter/QuickSearchPCS` | post Filter QuickSearchPCS |
+| `post-filter-pcs` | POST | `/FilterPCS` | post FilterPCS |
+| `post-firm-login-exchange-auth-code` | POST | `/FirmLogin/ExchangeAuthCode` | post FirmLogin ExchangeAuthCode |
+| `post-firm-login-login-and-get-token` | POST | `/FirmLogin/LoginAndGetToken` | post FirmLogin LoginAndGetToken |
+| `post-firm-login-refresh-access-token` | POST | `/FirmLogin/RefreshAccessToken` | post FirmLogin RefreshAccessToken |
+| `get-health-check` | GET | `/HealthCheck` | get HealthCheck |
+| `get-health-check-sql` | GET | `/HealthCheck/sql` | get HealthCheck sql |
+| `get-health-check-storage` | GET | `/HealthCheck/storage` | get HealthCheck storage |
+| `get-health-check-temporal` | GET | `/HealthCheck/temporal` | get HealthCheck temporal |
+| `get-health-check-wcf` | GET | `/HealthCheck/wcf` | get HealthCheck wcf |
+| `get-health-check-wcf-pod` | GET | `/HealthCheck/wcf/pod` | get HealthCheck wcf pod |
+| `get-pcs-restore-return-options-get-all-office-and-business-unit-list-for-client` | GET | `/PcsRestoreReturnOptions/GetAllOfficeAndBusinessUnitListForClient` | get PcsRestoreReturnOptions GetAllOfficeAndBusinessUnitListForClient |
+| `post-pcs-restore-return-options-get-column-filter-data` | POST | `/PcsRestoreReturnOptions/GetColumnFilterData` | post PcsRestoreReturnOptions GetColumnFilterData |
+| `get-pcs-restore-return-options-get-return-group-list` | GET | `/PcsRestoreReturnOptions/GetReturnGroupList` | get PcsRestoreReturnOptions GetReturnGroupList |
+| `post-transfer-backup-restore-tax-returns` | POST | `/Transfer/BackupRestoreTaxReturns` | post Transfer BackupRestoreTaxReturns |
+| `post-transfer-cancel-transfer-request-id` | POST | `/Transfer/CancelTransfer/{requestId}` | post Transfer CancelTransfer requestId |
+| `post-transfer-cancel-workflow-workflow-id` | POST | `/Transfer/CancelWorkflow/{workflowId}` | post Transfer CancelWorkflow workflowId |
+| `post-transfer-create-transfer-request` | POST | `/Transfer/CreateTransferRequest` | post Transfer CreateTransferRequest |
+| `delete-transfer-delete-mapping-decision-template-template-id` | DELETE | `/Transfer/DeleteMappingDecisionTemplate/{templateId}` | delete Transfer DeleteMappingDecisionTemplate templateId |
+| `delete-transfer-delete-transfer-request-request-id` | DELETE | `/Transfer/DeleteTransferRequest/{requestId}` | delete Transfer DeleteTransferRequest requestId |
+| `get-transfer-download-mapping-decision-template-format` | GET | `/Transfer/DownloadMappingDecisionTemplateFormat` | get Transfer DownloadMappingDecisionTemplateFormat |
+| `get-transfer-export-mapping-decision-template-template-id` | GET | `/Transfer/ExportMappingDecisionTemplate/{templateId}` | get Transfer ExportMappingDecisionTemplate templateId |
+| `get-transfer-get-default-mapping-decision-template-request-id` | GET | `/Transfer/GetDefaultMappingDecisionTemplate/{requestId}` | get Transfer GetDefaultMappingDecisionTemplate requestId |
+| `get-transfer-get-mapping-decision-template-feature-status` | GET | `/Transfer/GetMappingDecisionTemplateFeatureStatus` | get Transfer GetMappingDecisionTemplateFeatureStatus |
+| `get-transfer-get-mapping-decision-templates` | GET | `/Transfer/GetMappingDecisionTemplates` | get Transfer GetMappingDecisionTemplates |
+| `get-transfer-get-return-detail-mappings-request-id` | GET | `/Transfer/GetReturnDetailMappings/{requestId}` | get Transfer GetReturnDetailMappings requestId |
+| `post-transfer-get-returns-for-transfer` | POST | `/Transfer/GetReturnsForTransfer` | post Transfer GetReturnsForTransfer |
+| `get-transfer-get-transfer-progress-request-id` | GET | `/Transfer/GetTransferProgress/{requestId}` | get Transfer GetTransferProgress requestId |
+| `get-transfer-get-transfer-request-request-id` | GET | `/Transfer/GetTransferRequest/{requestId}` | get Transfer GetTransferRequest requestId |
+| `get-transfer-get-transfer-requests` | GET | `/Transfer/GetTransferRequests` | get Transfer GetTransferRequests |
+| `get-transfer-get-workflow-report-workflow-id` | GET | `/Transfer/GetWorkflowReport/{workflowId}` | get Transfer GetWorkflowReport workflowId |
+| `get-transfer-get-workflow-return-details-workflow-id` | GET | `/Transfer/GetWorkflowReturnDetails/{workflowId}` | get Transfer GetWorkflowReturnDetails workflowId |
+| `get-transfer-get-workflow-status-workflow-id` | GET | `/Transfer/GetWorkflowStatus/{workflowId}` | get Transfer GetWorkflowStatus workflowId |
+| `post-transfer-import-mapping-decision-template` | POST | `/Transfer/ImportMappingDecisionTemplate` | post Transfer ImportMappingDecisionTemplate |
+| `post-transfer-refresh-workflow-tokens-workflow-id` | POST | `/Transfer/RefreshWorkflowTokens/{workflowId}` | post Transfer RefreshWorkflowTokens workflowId |
+| `post-transfer-save-mapping-decision-template` | POST | `/Transfer/SaveMappingDecisionTemplate` | post Transfer SaveMappingDecisionTemplate |
+| `post-transfer-save-return-detail-mappings` | POST | `/Transfer/SaveReturnDetailMappings` | post Transfer SaveReturnDetailMappings |
+| `post-transfer-start-backup-restore` | POST | `/Transfer/StartBackupRestore` | post Transfer StartBackupRestore |
+| `post-transfer-start-backup-restore-workflow` | POST | `/Transfer/StartBackupRestoreWorkflow` | post Transfer StartBackupRestoreWorkflow |
+| `post-transfer-start-transfer-request-id` | POST | `/Transfer/StartTransfer/{requestId}` | post Transfer StartTransfer requestId |
+| `post-transfer-start-transfer-with-returns` | POST | `/Transfer/StartTransferWithReturns` | post Transfer StartTransferWithReturns |
+
+## BBT Return Dashboard (`bbt-return-dashboard`)
+
+Return dashboard back end: e-file status, diagnostics, return details and dashboard settings.
+
+| Operation | Method | Path | Title |
+| --- | --- | --- | --- |
+| `put-account-licenses` | PUT | `/AccountLicenses` | put AccountLicenses |
+| `get-details` | GET | `/Details` | get Details |
+| `get-diagnostics` | GET | `/Diagnostics` | get Diagnostics |
+| `get-elf-reject-status` | GET | `/ElfRejectStatus` | get ElfRejectStatus |
+| `get-elf-status` | GET | `/ElfStatus` | get ElfStatus |
+| `put-feature-manager-settings` | PUT | `/FeatureManagerSettings` | put FeatureManagerSettings |
+| `get-firm-config` | GET | `/FirmConfig` | get FirmConfig |
+| `get-health` | GET | `/Health` | get Health |
+| `post-overview-records-per-page` | POST | `/OverviewRecordsPerPage` | post OverviewRecordsPerPage |
+| `put-return-dashboard-data` | PUT | `/ReturnDashboardData` | put ReturnDashboardData |
+| `get-test` | GET | `/Test` | get Test |
+
+## BBT Return Manager (`bbt-return-manager`)
+
+Return Manager back end: views, filters, templates, recycle bin, user options and client lookups.
+
+| Operation | Method | Path | Title |
+| --- | --- | --- | --- |
+| `get-account-is-account-type-internal` | GET | `/Account/IsAccountTypeInternal` | get Account IsAccountTypeInternal |
+| `post-backup-restore-verify-backup-file-password` | POST | `/BackupRestore/VerifyBackupFilePassword` | post BackupRestore VerifyBackupFilePassword |
+| `post-client-info-check-if-client-exists` | POST | `/ClientInfo/CheckIfClientExists` | post ClientInfo CheckIfClientExists |
+| `post-client-info-create-tax-client` | POST | `/ClientInfo/CreateTaxClient` | post ClientInfo CreateTaxClient |
+| `get-client-info-get-all-office-and-business-unit-list-for-client` | GET | `/ClientInfo/GetAllOfficeAndBusinessUnitListForClient` | get ClientInfo GetAllOfficeAndBusinessUnitListForClient |
+| `post-client-info-get-client-return-info` | POST | `/ClientInfo/GetClientReturnInfo` | post ClientInfo GetClientReturnInfo |
+| `post-client-info-search-client-by-id-and-sub-id` | POST | `/ClientInfo/SearchClientByIdAndSubId` | post ClientInfo SearchClientByIdAndSubId |
+| `post-client-info-search-client-by-id-or-name` | POST | `/ClientInfo/SearchClientByIdOrName` | post ClientInfo SearchClientByIdOrName |
+| `post-client-info-validate-client-password` | POST | `/ClientInfo/ValidateClientPassword` | post ClientInfo ValidateClientPassword |
+| `get-column-all-columns` | GET | `/Column/AllColumns` | get Column AllColumns |
+| `get-column-all-columns-template` | GET | `/Column/AllColumnsTemplate` | get Column AllColumnsTemplate |
+| `put-common-account-licenses` | PUT | `/Common/AccountLicenses` | put Common AccountLicenses |
+| `post-common-feature-manager-settings` | POST | `/Common/FeatureManagerSettings` | post Common FeatureManagerSettings |
+| `get-common-get-chat-bot-session-id` | GET | `/Common/GetChatBotSessionId` | get Common GetChatBotSessionId |
+| `post-common-save-return-history` | POST | `/Common/SaveReturnHistory` | post Common SaveReturnHistory |
+| `put-common-user-product-licenses` | PUT | `/Common/UserProductLicenses` | put Common UserProductLicenses |
+| `get-data-dictionary-module-name` | GET | `/DataDictionary/{moduleName}` | get DataDictionary moduleName |
+| `get-electronic-files-check-if-any-returns-uploaded` | GET | `/ElectronicFiles/CheckIfAnyReturnsUploaded` | get ElectronicFiles CheckIfAnyReturnsUploaded |
+| `get-firm-configuration-data-get-firm-defaults` | GET | `/FirmConfigurationData/GetFirmDefaults` | get FirmConfigurationData GetFirmDefaults |
+| `get-firm-configuration-data-return-status-types` | GET | `/FirmConfigurationData/ReturnStatusTypes` | get FirmConfigurationData ReturnStatusTypes |
+| `get-health` | GET | `/Health` | get Health |
+| `post-new-return-get-new-return-version` | POST | `/NewReturn/GetNewReturnVersion` | post NewReturn GetNewReturnVersion |
+| `post-open-return-open-return-details` | POST | `/OpenReturn/OpenReturnDetails` | post OpenReturn OpenReturnDetails |
+| `post-open-return-recover-return-file` | POST | `/OpenReturn/RecoverReturnFile` | post OpenReturn RecoverReturnFile |
+| `post-open-return-return-details-with-lease-info` | POST | `/OpenReturn/ReturnDetailsWithLeaseInfo` | post OpenReturn ReturnDetailsWithLeaseInfo |
+| `post-open-return-set-or-clear-prohibit-changes-for-tax-return` | POST | `/OpenReturn/SetOrClearProhibitChangesForTaxReturn` | post OpenReturn SetOrClearProhibitChangesForTaxReturn |
+| `post-open-return-unlock-return-in-use-and-update-history` | POST | `/OpenReturn/UnlockReturnInUseAndUpdateHistory` | post OpenReturn UnlockReturnInUseAndUpdateHistory |
+| `post-permission-populate-user-permission-cache` | POST | `/Permission/PopulateUserPermissionCache` | post Permission PopulateUserPermissionCache |
+| `get-permission-validate-all-permissions` | GET | `/Permission/ValidateAllPermissions` | get Permission ValidateAllPermissions |
+| `put-permission-validate-roll-forward-return-permission` | PUT | `/Permission/ValidateRollForwardReturnPermission` | put Permission ValidateRollForwardReturnPermission |
+| `get-recycle-bin-check-recycle-bin-permission` | GET | `/RecycleBin/CheckRecycleBinPermission` | get RecycleBin CheckRecycleBinPermission |
+| `put-recycle-bin-deleted-returns` | PUT | `/RecycleBin/DeletedReturns` | put RecycleBin DeletedReturns |
+| `put-recycle-bin-deleted-templates` | PUT | `/RecycleBin/DeletedTemplates` | put RecycleBin DeletedTemplates |
+| `post-recycle-bin-restore-deleted-item` | POST | `/RecycleBin/RestoreDeletedItem` | post RecycleBin RestoreDeletedItem |
+| `post-recycle-bin-restore-deleted-template` | POST | `/RecycleBin/RestoreDeletedTemplate` | post RecycleBin RestoreDeletedTemplate |
+| `get-return-configuration-get-all-configurationsets` | GET | `/ReturnConfiguration/GetAllConfigurationsets` | get ReturnConfiguration GetAllConfigurationsets |
+| `post-return-details-details` | POST | `/ReturnDetails/Details` | post ReturnDetails Details |
+| `get-return-details-force-close-axcess-return` | GET | `/ReturnDetails/ForceCloseAxcessReturn` | get ReturnDetails ForceCloseAxcessReturn |
+| `get-return-details-get-return-history` | GET | `/ReturnDetails/GetReturnHistory` | get ReturnDetails GetReturnHistory |
+| `get-return-details-open-return-and-get-ras-session-token` | GET | `/ReturnDetails/OpenReturnAndGetRASSessionToken` | get ReturnDetails OpenReturnAndGetRASSessionToken |
+| `get-return-group-get-return-group-list` | GET | `/ReturnGroup/GetReturnGroupList` | get ReturnGroup GetReturnGroupList |
+| `get-return-template-check-if-template-deleted` | GET | `/ReturnTemplate/CheckIfTemplateDeleted` | get ReturnTemplate CheckIfTemplateDeleted |
+| `post-return-template-get-all-matching-return-templates` | POST | `/ReturnTemplate/GetAllMatchingReturnTemplates` | post ReturnTemplate GetAllMatchingReturnTemplates |
+| `post-return-template-unlock-tax-return-template` | POST | `/ReturnTemplate/UnlockTaxReturnTemplate` | post ReturnTemplate UnlockTaxReturnTemplate |
+| `post-return-template-update-return-template` | POST | `/ReturnTemplate/UpdateReturnTemplate` | post ReturnTemplate UpdateReturnTemplate |
+| `get-tax-user-options` | GET | `/TaxUserOptions` | get TaxUserOptions |
+| `get-tax-user-options-get-return-manager-custom-toolbar-settings` | GET | `/TaxUserOptions/GetReturnManagerCustomToolbarSettings` | get TaxUserOptions GetReturnManagerCustomToolbarSettings |
+| `get-tax-user-options-quick-search-filter-settings` | GET | `/TaxUserOptions/QuickSearchFilterSettings` | get TaxUserOptions QuickSearchFilterSettings |
+| `get-tax-user-options-return-manager-settings` | GET | `/TaxUserOptions/ReturnManagerSettings` | get TaxUserOptions ReturnManagerSettings |
+| `put-tax-user-options-return-manager-settings` | PUT | `/TaxUserOptions/ReturnManagerSettings` | put TaxUserOptions ReturnManagerSettings |
+| `get-tax-user-options-thin-client-options` | GET | `/TaxUserOptions/ThinClientOptions` | get TaxUserOptions ThinClientOptions |
+| `patch-tax-user-options-update-forms-in-return-tax-user-option` | PATCH | `/TaxUserOptions/UpdateFormsInReturnTaxUserOption` | patch TaxUserOptions UpdateFormsInReturnTaxUserOption |
+| `put-tax-user-options-update-open-return-settings` | PUT | `/TaxUserOptions/UpdateOpenReturnSettings` | put TaxUserOptions UpdateOpenReturnSettings |
+| `patch-tax-user-options-update-page-size` | PATCH | `/TaxUserOptions/UpdatePageSize` | patch TaxUserOptions UpdatePageSize |
+| `post-tax-user-options-update-quick-search-filter-settings` | POST | `/TaxUserOptions/UpdateQuickSearchFilterSettings` | post TaxUserOptions UpdateQuickSearchFilterSettings |
+| `put-tax-user-options-update-recycle-bin-sort-setting` | PUT | `/TaxUserOptions/UpdateRecycleBinSortSetting` | put TaxUserOptions UpdateRecycleBinSortSetting |
+| `put-tax-user-options-update-return-manager-custom-toolbar-setting` | PUT | `/TaxUserOptions/UpdateReturnManagerCustomToolbarSetting` | put TaxUserOptions UpdateReturnManagerCustomToolbarSetting |
+| `put-tax-user-options-update-return-manager-last-viewed-view` | PUT | `/TaxUserOptions/UpdateReturnManagerLastViewedView` | put TaxUserOptions UpdateReturnManagerLastViewedView |
+| `put-tax-user-options-update-return-manager-page-zoom-setting` | PUT | `/TaxUserOptions/UpdateReturnManagerPageZoomSetting` | put TaxUserOptions UpdateReturnManagerPageZoomSetting |
+| `put-tax-user-options-update-template-view-settings` | PUT | `/TaxUserOptions/UpdateTemplateViewSettings` | put TaxUserOptions UpdateTemplateViewSettings |
+| `put-tax-user-options-update-view-settings` | PUT | `/TaxUserOptions/UpdateViewSettings` | put TaxUserOptions UpdateViewSettings |
+| `post-tax-view-bulk-update-return-descriptions` | POST | `/TaxView/BulkUpdateReturnDescriptions` | post TaxView BulkUpdateReturnDescriptions |
+| `post-tax-view-filter` | POST | `/TaxView/Filter` | post TaxView Filter |
+| `post-tax-view-filter-quick-search` | POST | `/TaxView/Filter/QuickSearch` | post TaxView Filter QuickSearch |
+| `get-tax-view-get-license-years` | GET | `/TaxView/GetLicenseYears` | get TaxView GetLicenseYears |
+| `post-tax-view-get-template-data` | POST | `/TaxView/GetTemplateData` | post TaxView GetTemplateData |
+| `post-tax-view-show-permission-message` | POST | `/TaxView/ShowPermissionMessage` | post TaxView ShowPermissionMessage |
+| `post-tax-view-update-multiple-return` | POST | `/TaxView/UpdateMultipleReturn` | post TaxView UpdateMultipleReturn |
+| `get-user-view-view-guid-setting-is-mr-uview-is-recycle-bin` | GET | `/UserView/{viewGuid}/Setting/{isMRUview}/{isRecycleBin}` | get UserView viewGuid Setting isMRUview isRecycleBin |
+| `get-user-view-all-rollover-year` | GET | `/UserView/All/{rolloverYear}` | get UserView All rolloverYear |
+| `get-user-view-all-settings` | GET | `/UserView/All/Settings` | get UserView All Settings |
+| `get-user-view-all-templates-rollover-year` | GET | `/UserView/AllTemplates/{rolloverYear}` | get UserView AllTemplates rolloverYear |
+| `post-user-view-column-filter-data` | POST | `/UserView/ColumnFilterData` | post UserView ColumnFilterData |
+| `post-user-view-create-view` | POST | `/UserView/CreateView` | post UserView CreateView |
+| `post-user-view-delete-view` | POST | `/UserView/DeleteView` | post UserView DeleteView |
+| `get-user-view-filter-view-guid` | GET | `/UserView/Filter/{viewGuid}` | get UserView Filter viewGuid |
+| `get-user-view-logged-in-user-details` | GET | `/UserView/LoggedInUserDetails` | get UserView LoggedInUserDetails |
+| `get-user-view-module-module-name` | GET | `/UserView/Module/{moduleName}` | get UserView Module moduleName |
+| `post-user-view-query-from-view-data` | POST | `/UserView/QueryFromViewData` | post UserView QueryFromViewData |
+| `post-user-view-rename-view` | POST | `/UserView/RenameView` | post UserView RenameView |
+| `get-user-view-staff-staff-guid` | GET | `/UserView/Staff/{staffGuid}` | get UserView Staff staffGuid |
+| `get-user-view-templates-view-guid-setting-is-mr-uview-is-recycle-bin` | GET | `/UserView/Templates/{viewGuid}/Setting/{isMRUview}/{isRecycleBin}` | get UserView Templates viewGuid Setting isMRUview isRecycleBin |
+| `put-working-project-suite-project-and-work-product-status` | PUT | `/WorkingProjectSuite/ProjectAndWorkProductStatus` | put WorkingProjectSuite ProjectAndWorkProductStatus |
+
+## BBT TaxPrep (`bbt-tax-prep`)
+
+Tax Prep back end: open, validate and update returns, tax authorizations and user options.
+
+| Operation | Method | Path | Title |
+| --- | --- | --- | --- |
+| `get-account-is-account-type-internal` | GET | `/Account/IsAccountTypeInternal` | get Account IsAccountTypeInternal |
+| `post-client-info-check-multiple-return-open-for-client` | POST | `/ClientInfo/CheckMultipleReturnOpenForClient` | post ClientInfo CheckMultipleReturnOpenForClient |
+| `post-client-info-encrypt-and-save-client-password-with-history` | POST | `/ClientInfo/EncryptAndSaveClientPasswordWithHistory` | post ClientInfo EncryptAndSaveClientPasswordWithHistory |
+| `post-client-info-get-client-return-info` | POST | `/ClientInfo/GetClientReturnInfo` | post ClientInfo GetClientReturnInfo |
+| `post-client-info-validate-client-password` | POST | `/ClientInfo/ValidateClientPassword` | post ClientInfo ValidateClientPassword |
+| `post-common-feature-manager-settings` | POST | `/Common/FeatureManagerSettings` | post Common FeatureManagerSettings |
+| `get-common-get-chat-bot-session-id` | GET | `/Common/GetChatBotSessionId` | get Common GetChatBotSessionId |
+| `post-common-save-return-history` | POST | `/Common/SaveReturnHistory` | post Common SaveReturnHistory |
+| `get-health` | GET | `/Health` | get Health |
+| `post-new-return-get-new-return-version` | POST | `/NewReturn/GetNewReturnVersion` | post NewReturn GetNewReturnVersion |
+| `post-open-return-open-return-details` | POST | `/OpenReturn/OpenReturnDetails` | post OpenReturn OpenReturnDetails |
+| `post-open-return-recover-return-file` | POST | `/OpenReturn/RecoverReturnFile` | post OpenReturn RecoverReturnFile |
+| `post-open-return-return-details-with-lease-info` | POST | `/OpenReturn/ReturnDetailsWithLeaseInfo` | post OpenReturn ReturnDetailsWithLeaseInfo |
+| `post-open-return-set-or-clear-prohibit-changes-for-tax-return` | POST | `/OpenReturn/SetOrClearProhibitChangesForTaxReturn` | post OpenReturn SetOrClearProhibitChangesForTaxReturn |
+| `post-open-return-unlock-return-in-use-and-update-history` | POST | `/OpenReturn/UnlockReturnInUseAndUpdateHistory` | post OpenReturn UnlockReturnInUseAndUpdateHistory |
+| `put-open-return-validate-return` | PUT | `/OpenReturn/ValidateReturn` | put OpenReturn ValidateReturn |
+| `get-permission-check-calc-permission-return-guid` | GET | `/Permission/CheckCalcPermission/{returnGuid}` | get Permission CheckCalcPermission returnGuid |
+| `get-permission-validate-all-permissions` | GET | `/Permission/ValidateAllPermissions` | get Permission ValidateAllPermissions |
+| `get-return-details-get-return` | GET | `/ReturnDetails/GetReturn` | get ReturnDetails GetReturn |
+| `get-return-details-get-return-history` | GET | `/ReturnDetails/GetReturnHistory` | get ReturnDetails GetReturnHistory |
+| `get-return-details-get-return-in-use-list` | GET | `/ReturnDetails/GetReturnInUseList` | get ReturnDetails GetReturnInUseList |
+| `post-return-details-update-return` | POST | `/ReturnDetails/UpdateReturn` | post ReturnDetails UpdateReturn |
+| `get-tax-authorization-get-tax-authorization` | GET | `/TaxAuthorization/GetTaxAuthorization` | get TaxAuthorization GetTaxAuthorization |
+| `post-tax-authorization-save-tax-authorization` | POST | `/TaxAuthorization/SaveTaxAuthorization` | post TaxAuthorization SaveTaxAuthorization |
+| `get-tax-user-options` | GET | `/TaxUserOptions` | get TaxUserOptions |
+| `get-tax-user-options-get-tax-prep-custom-toolbar-settings` | GET | `/TaxUserOptions/GetTaxPrepCustomToolbarSettings` | get TaxUserOptions GetTaxPrepCustomToolbarSettings |
+| `patch-tax-user-options-update-forms-in-return-tax-user-option` | PATCH | `/TaxUserOptions/UpdateFormsInReturnTaxUserOption` | patch TaxUserOptions UpdateFormsInReturnTaxUserOption |
+| `put-tax-user-options-update-open-return-settings` | PUT | `/TaxUserOptions/UpdateOpenReturnSettings` | put TaxUserOptions UpdateOpenReturnSettings |
+| `put-tax-user-options-update-tax-prep-custom-toolbar-setting` | PUT | `/TaxUserOptions/UpdateTaxPrepCustomToolbarSetting` | put TaxUserOptions UpdateTaxPrepCustomToolbarSetting |
+| `post-tax-view-filter` | POST | `/TaxView/Filter` | post TaxView Filter |
+| `get-user-firm-logged-in-user-details` | GET | `/UserFirm/LoggedInUserDetails` | get UserFirm LoggedInUserDetails |
+
+## CCHIQ Web API v1.0 (`iq-event-manager`)
+
+iQ event manager web API: events, affected clients, letters, advisor dashboard, saved views and settings.
+
+| Operation | Method | Path | Title |
+| --- | --- | --- | --- |
+| `action-taken-get` | GET | `/Clients/ActionTaken/{clientGuid}/{elpId}/{messageType}` | ActionTaken_Get |
+| `action-taken-post` | POST | `/Clients/DeleteActionTaken` | ActionTaken_Post |
+| `advisor-dashboard-advisory-completion-by-month-post` | POST | `/AdvisorDashboard/advisorycompletionbymonth` | AdvisorDashboard_AdvisoryCompletionByMonth_Post |
+| `advisor-dashboard-advisory-suggestions-get` | GET | `/AdvisorDashboard/advisorysuggestions?clientGuid={clientGuid}` | AdvisorDashboard_AdvisorySuggestions_Get |
+| `advisor-dashboard-high-impact-score-get` | GET | `/AdvisorDashboard/highimpactscore` | AdvisorDashboard_HighImpactScore_Get |
+| `advisor-dashboard-in-progress-events-post` | POST | `/AdvisorDashboard/inprogressevents` | AdvisorDashboard_InProgressEvents_Post |
+| `advisor-dashboard-recommendation-summary-get` | GET | `/AdvisorDashboard/recommendationsummary?clientGuid={clientGuid}` | AdvisorDashboard_RecommendationSummary_Get |
+| `advisor-dashboard-status-counts-get` | GET | `/AdvisorDashboard/statuscounts` | AdvisorDashboard_StatusCounts_Get |
+| `change-log-check-changelog-status` | GET | `/ChangeLog/hasNewItems` | ChangeLog_CheckChangelogStatus |
+| `change-log-get-change-logs` | GET | `/ChangeLog` | ChangeLog_GetChangeLogs |
+| `change-log-get-change-logs-unlicensed` | GET | `/ChangeLog/getChangeLogsUnlicensed` | ChangeLog_GetChangeLogsUnlicensed |
+| `client-dashboard-post` | POST | `/ClientEvents/{clientGuid}` | ClientDashboard_Post |
+| `client-impact-score-attribute-get` | GET | `/ClientImpactScoreAttribute/{clientGUID}` | ClientImpactScoreAttribute_Get |
+| `client-impact-score-attribute-post` | POST | `/ClientImpactScoreAttribute` | ClientImpactScoreAttribute_Post |
+| `client-impact-score-attribute-put` | PUT | `/ClientImpactScoreAttribute/{id}` | ClientImpactScoreAttribute_Put |
+| `client-letter-get` | GET | `/Clients/ClientLetter/{elpId}` | ClientLetter_Get |
+| `clients-export` | POST | `/Clients/export` | Clients_Export |
+| `clients-post` | POST | `/Clients` | Clients_Post |
+| `settings-create-default-view` | PUT | `/settings/CreateDefaultView` | Creates a view with default settings. |
+| `criteria-column-get-criteria-column` | GET | `/CriteriaColumn/{id}` | CriteriaColumn_GetCriteriaColumn |
+| `settings-delete-saved-view` | PUT | `/settings/DeleteSavedView` | Delete a view. |
+| `trusted-advisor-delete` | DELETE | `/TrustedAdvisor/{taxReturnId}` | Endpoint to delete Trusted Advisor for a return. |
+| `trusted-advisor-get` | GET | `/TrustedAdvisor/taskflowworkstream/{taxReturnId}` | Endpoint to get TaskflowWorkstream by taxreturnId. |
+| `auth-gettoken` | POST | `/Auth/GetToken` | Endpoint to get token. |
+| `trusted-advisor-mark-advisory-service-to-na` | PATCH | `/TrustedAdvisor/markadvisoryservicetona/{taxReturnId}` | Endpoint to mark Trusted Advisory Service to NA. |
+| `auth-refresh-token` | POST | `/Auth/RefreshToken` | Endpoint to refresh token. |
+| `messaging-send-email` | POST | `/Messaging/SendEmail` | Endpoint to send emails to the CCHIQ clients. |
+| `messaging-send-email-pdf` | POST | `/Messaging/SendEmail/Pdf` | Endpoint to send emails with pdf to the CCHIQ clients. |
+| `trusted-advisor-create` | POST | `/TrustedAdvisor` | Endpoint to Start Trusted Advisor for a return. |
+| `trusted-advisor-un-mark-advisory-service` | PATCH | `/TrustedAdvisor/unmarkadvisoryservice/{taxReturnId}` | Endpoint to unmark trusted avisory service from NA to Not Started. |
+| `events-get-all-events` | GET | `/Events` | Events_GetAllEvents |
+| `events-get-clients-count` | POST | `/Events/{id}/count` | Events_GetClientsCount |
+| `events-get-event` | GET | `/Events/{id}` | Events_GetEvent |
+| `events-post` | POST | `/Events` | Events_Post |
+| `events-query` | POST | `/Events/query` | Events_Query |
+| `events-querybyreturnid` | POST | `/Events/Querybyreturnid` | Events_QueryByReturnID |
+| `events-querybyreturnorclient` | POST | `/Events/QueryByReturnOrClient` | Events_QueryByReturnOrClient |
+| `features-get` | GET | `/Features/{flagName}` | Features_Get |
+| `filters-get` | GET | `/Filters` | Filters_Get |
+| `get-healths` | GET | `/HealthCheck/{id}` | HealthCheck_CheckHealthServices |
+| `get-health` | GET | `/HealthCheck` | HealthCheck_GetHealth |
+| `impact-score-get-impact-score-form` | POST | `/ImpactScore/GetImpactScoreForm` | ImpactScore_GetImpactScoreForm |
+| `impact-score-reset-impact-score-form` | POST | `/ImpactScore/ResetImpactScoreForm` | ImpactScore_ResetImpactScoreForm |
+| `impact-score-save-impact-score-form` | POST | `/ImpactScore/SaveImpactScoreForm` | ImpactScore_SaveImpactScoreForm |
+| `letters-customized-client-letter` | POST | `/Letters/CustomizedClientLetter` | Letters_CustomizedClientLetter |
+| `letters-get-check-doc` | GET | `/Letters/checkdoc/{id}` | Letters_GetCheckDoc |
+| `letters-get-letter-url` | GET | `/Letters/getletterurl/{letterId}` | Letters_GetLetterUrl |
+| `letters-post` | POST | `/Letters` | Letters_Post |
+| `my-client-events-exists` | POST | `/MyClients/CheckIfClientExists` | MyClientEvents_Exists |
+| `my-client-events-get` | POST | `/MyClientEvents/getevents` | MyClientEvents_Get |
+| `my-client-events-get-return-filter-lookup` | GET | `/MyClientEvents/getreturnfilter/{clientGuid}` | MyClientEvents_GetReturnFilterLookup |
+| `my-clients-clientdetails` | GET | `/MyClients/clientdetails/{clientGuid}` | MyClients_Clientdetails |
+| `my-clients-delete` | DELETE | `/MyClients/{clientGuid}` | MyClients_Delete |
+| `my-clients-get-client-lookup-data` | POST | `/MyClients/GetClientLookupData` | MyClients_GetClientLookupData |
+| `my-clients-get-my-client-by-user-guid` | POST | `/MyClients/GetMyClientByUserGuid` | MyClients_GetMyClientByUserGuid |
+| `my-clients-save-my-client-data` | POST | `/MyClients/SaveMyClientData` | MyClients_SaveMyClientData |
+| `office-get-office` | GET | `/Office` | Office_GetOffice |
+| `pdfs-get-check-doc` | GET | `/Pdfs/checkdoc/{id}` | Pdfs_GetCheckDoc |
+| `pdfs-post` | POST | `/Pdfs` | Pdfs_Post |
+| `positions-delete-position` | POST | `/Positions/deleteposition` | Positions_DeletePosition |
+| `positions-get-positions` | GET | `/Positions` | Positions_GetPositions |
+| `positions-get-positions-by-firm` | GET | `/Positions/{firmGuid}` | Positions_GetPositionsByFirm |
+| `positions-post` | POST | `/Positions` | Positions_Post |
+| `settings-saved-views` | GET | `/settings/savedViews` | Return all the saved views by the user. |
+| `settings-get-view-status-by-name` | GET | `/settings/getViewStatusByName/{viewName}` | Return information from a savedView item from CosmosDB collection. |
+| `settings-active-view` | GET | `/settings/activeView` | Return the active view by the user. |
+| `settings-set-as-an-active-view` | PUT | `/settings/SetAsAnActiveView` | Set a view as the active view. |
+| `settings-get` | GET | `/settings` | Settings_Get |
+| `settings-get-email-toogle` | GET | `/settings/emailToogle` | Settings_GetEmailToogle |
+| `settings-put` | PUT | `/settings` | Settings_Put |
+| `settings-save-view` | PUT | `/settings/saveView` | Settings_SaveView |
+| `signers-get-signers` | GET | `/Signers` | Signers_GetSigners |
+| `staff-assignments-delete-staff` | POST | `/StaffAssignments/deletestaff` | StaffAssignments_DeleteStaff |
+| `staff-assignments-get-staff-assignments` | GET | `/StaffAssignments` | StaffAssignments_GetStaffAssignments |
+| `staff-assignments-get-staff-by-firm` | GET | `/StaffAssignments/getstaffbyfirm/{firmGuid}` | StaffAssignments_GetStaffByFirm |
+| `staff-assignments-post` | POST | `/StaffAssignments` | StaffAssignments_Post |
+| `staff-assignments-search` | POST | `/StaffAssignments/search/{searchTerm}` | StaffAssignments_Search |
+| `tax-years-get` | GET | `/taxyears` | TaxYears_Get |
+| `teaser-event-get-elp` | GET | `/TeaserEvent` | Teaser_Event_Get_ELP |
+| `teaser-get-event` | GET | `/TeaserEvent/{id}` | Teaser_GetEvent |
+| `total-estimated-tax-savings-get` | GET | `/TaxSavings/totalestimatedtaxsavings` | TotalEstimatedTaxSavings_Get |
+| `settings-update-toogle-settings` | PUT | `/settings/UpdateToogleSettings` | Update the property isEmailFilter equals to true for a given view. |
+| `users-get-licenses` | GET | `/Users/canView` | Users_getLicenses |
+| `users-get-user-info` | GET | `/Users` | Users_GetUserInfo |
+| `user-saved-grid-view-delete` | DELETE | `/UserSavedGridView/{userSavedGridViewIntId}` | UserSavedGridView_Delete |
+| `user-saved-grid-view-get` | GET | `/UserSavedGridView/views/{pageKey}` | UserSavedGridView_Get |
+| `user-saved-grid-view-upsert` | POST | `/UserSavedGridView` | UserSavedGridView_upsert |
+
+## iQ Internal API (`iq-internal`)
+
+Internal variant of the iQ API, with TaskFlow operations added.
+
+| Operation | Method | Path | Title |
+| --- | --- | --- | --- |
+| `get-a-list-of-affected-clients-for-an-event` | POST | `/Clients/query` | Get a list of affected clients for an Event |
+| `get-a-list-of-el-ps` | POST | `/Elps/query` | Get a list of ELPs |
+| `get-a-list-of-offices` | GET | `/Offices` | Get a list of Offices |
+| `get-a-list-of-positions` | GET | `/Positions` | Get a list of positions |
+| `get-a-list-of-signers` | GET | `/Signers` | Get a list of Signers |
+| `get-a-list-of-staff-assignments` | GET | `/StaffAssignments` | Get a list of StaffAssignments |
+| `get-details-for-an-elp` | GET | `/Elps/{elpId}` | Get details for an ELP |
+| `get-details-of-a-position-based-on-the-position-id` | GET | `/Positions/{positionId}` | Get details of a position based on the position Id |
+| `get-details-of-a-staff-assignment-based-on-the-staff-assignment-id` | GET | `/StaffAssignments/{staffAssignmentId}` | Get details of a staff assignment based on the staff assignment Id |
+| `get-elp-sevents-for-certain-client` | POST | `/ClientElps/{clientGuid}` | Get elps/events for certain client |
+| `get-number-of-affected-clients-for-an-event` | POST | `/Clients/count` | Get number of affected clients for an Event |
+| `letters-post` | POST | `/Letters` | Letters_Post |
+| `task-flow-get-client-by-client-guid` | GET | `/taskflow/getClientByReturnGuid/{returnGuid}` | TaskFlow_GetClientByClientGuid |
+| `task-flow-get-tax-data` | POST | `/taskflow/gettaxdata/{workstreamInstanceId}` | TaskFlow_GetTaxData |
+| `task-flow-update` | PUT | `/taskflow/workstream/{workstreamId}` | TaskFlow_Update |
+| `task-flow-authorization-has-create-work-stream-permission` | GET | `/taskflowauthorization/package/{packageId}` | TaskFlowAuthorization_HasCreateWorkStreamPermission |
+| `task-flow-authorization-has-view-or-delete-work-stream-permission` | GET | `/taskflowauthorization/workstream/{workstreamId}` | TaskFlowAuthorization_HasViewOrDeleteWorkStreamPermission |
+
+## Licensing Service Api (`licensing`)
+
+License service: products, firm entitlements and staff license seat assignments.
+
+| Operation | Method | Path | Title |
+| --- | --- | --- | --- |
+| `assign-license-seat` | POST | `/license-seat-assignments` | Assign License Seat |
+| `check-license-by-id` | GET | `/licenses/{id}` | Check License for Work Product |
+| `get-current-firm-product-entitlements` | GET | `/current-firm/product-entitlements` | Get Current Firm Product Entitlements |
+| `health-check` | GET | `/health` | Get Health |
+| `get-license-seat-assignments-by-product` | GET | `/license-seat-assignments/{productCode}` | Get License Seat Assignments By Product |
+| `get-staff-license-seat-assignments` | GET | `/staff/{staffGuid}/license-seat-assignments` | Get Staff License Seat Assignments |
+| `get-products` | GET | `/licenses` | List of Active Work Products |
+| `unassign-license-seat` | DELETE | `/license-seat-assignments/{productCode}/{staffGuid}` | Unassign License Seat |
+
+## NextGen-data-access (`nextgen-data-access`)
+
+Data-access enrollment: firm enrollment status and account lookup.
+
+| Operation | Method | Path | Title |
+| --- | --- | --- | --- |
+| `get-firm-enrollment-status` | GET | `/api/v1/FirmDataAccess/GetFirmEnrollmentStatus` | FirmDataAccessControllerV1_Get |
+| `insert-firm-enrollment-details` | POST | `/api/v1/FirmDataAccess/InsertFirmEnrollmentDetails` | FirmDataAccessControllerV1_Post |
+| `ga-account` | GET | `/api/v1/GAAccount?accountNumber={accountNumber}` | GAAccountControllerV1_Get |
+
+## PermissionsAdministration (`permissions`)
+
+Permissions administration: applications, modules, permissions, roles, identity and resource groups, and access policies.
+
+| Operation | Method | Path | Title |
+| --- | --- | --- | --- |
+| `get-access-client` | GET | `/AccessClient` | get AccessClient |
+| `get-access-client-get-allowed-permissions` | GET | `/AccessClient/GetAllowedPermissions` | get AccessClient GetAllowedPermissions |
+| `get-access-client-get-allowed-permissions-by-resource` | GET | `/AccessClient/GetAllowedPermissionsByResource` | get AccessClient GetAllowedPermissionsByResource |
+| `delete-access-policy` | DELETE | `/AccessPolicy` | delete AccessPolicy |
+| `get-access-policy` | GET | `/AccessPolicy` | get AccessPolicy |
+| `post-access-policy` | POST | `/AccessPolicy` | post AccessPolicy |
+| `put-access-policy` | PUT | `/AccessPolicy` | put AccessPolicy |
+| `get-access-policy-access-policy-id` | GET | `/AccessPolicy/{AccessPolicyId}` | get AccessPolicy AccessPolicyId |
+| `post-access-policy-disable-access-policy` | POST | `/AccessPolicy/DisableAccessPolicy` | post AccessPolicy DisableAccessPolicy |
+| `post-access-policy-enable-access-policy` | POST | `/AccessPolicy/EnableAccessPolicy` | post AccessPolicy EnableAccessPolicy |
+| `get-access-policy-get-all-access-policies-by-application` | GET | `/AccessPolicy/GetAllAccessPoliciesByApplication` | get AccessPolicy GetAllAccessPoliciesByApplication |
+| `get-access-policy-get-all-grant-and-deny-policies` | GET | `/AccessPolicy/GetAllGrantAndDenyPolicies` | get AccessPolicy GetAllGrantAndDenyPolicies |
+| `get-access-policy-search-access-policy-by-name` | GET | `/AccessPolicy/SearchAccessPolicyByName` | get AccessPolicy SearchAccessPolicyByName |
+| `delete-application` | DELETE | `/Application` | delete Application |
+| `get-application` | GET | `/Application` | get Application |
+| `post-application` | POST | `/Application` | post Application |
+| `put-application` | PUT | `/Application` | put Application |
+| `get-application-application-guid` | GET | `/Application/{ApplicationGuid}` | get Application ApplicationGuid |
+| `get-application-get-applications-having-permissions` | GET | `/Application/GetApplicationsHavingPermissions` | get Application GetApplicationsHavingPermissions |
+| `get-application-search-application-by-name` | GET | `/Application/SearchApplicationByName` | get Application SearchApplicationByName |
+| `post-authorize-access-token` | POST | `/Authorize/AccessToken` | post Authorize AccessToken |
+| `post-authorize-refresh-token` | POST | `/Authorize/RefreshToken` | post Authorize RefreshToken |
+| `delete-identity-group` | DELETE | `/IdentityGroup` | delete IdentityGroup |
+| `get-identity-group` | GET | `/IdentityGroup` | get IdentityGroup |
+| `post-identity-group` | POST | `/IdentityGroup` | post IdentityGroup |
+| `put-identity-group` | PUT | `/IdentityGroup` | put IdentityGroup |
+| `post-identity-group-assign-user-to-identity-group` | POST | `/IdentityGroup/AssignUserToIdentityGroup` | post IdentityGroup AssignUserToIdentityGroup |
+| `get-identity-group-get-identity-group` | GET | `/IdentityGroup/GetIdentityGroup` | get IdentityGroup GetIdentityGroup |
+| `get-identity-group-search-identity-group` | GET | `/IdentityGroup/SearchIdentityGroup` | get IdentityGroup SearchIdentityGroup |
+| `delete-module` | DELETE | `/Module` | delete Module |
+| `get-module` | GET | `/Module` | get Module |
+| `post-module` | POST | `/Module` | post Module |
+| `put-module` | PUT | `/Module` | put Module |
+| `get-module-get-all-application-modules-having-permissions` | GET | `/Module/GetAllApplicationModulesHavingPermissions` | get Module GetAllApplicationModulesHavingPermissions |
+| `get-module-get-module-by-id` | GET | `/Module/GetModuleById` | get Module GetModuleById |
+| `get-module-get-module-by-name` | GET | `/Module/GetModuleByName` | get Module GetModuleByName |
+| `post-oip-get-clients-data` | POST | `/Oip/GetClientsData` | post Oip GetClientsData |
+| `get-oip-get-firm-client-staff` | GET | `/Oip/GetFirmClientStaff` | get Oip GetFirmClientStaff |
+| `get-oip-get-firm-offices` | GET | `/Oip/GetFirmOffices` | get Oip GetFirmOffices |
+| `get-oip-get-firm-positions` | GET | `/Oip/GetFirmPositions` | get Oip GetFirmPositions |
+| `post-oip-get-staff-details` | POST | `/Oip/GetStaffDetails` | post Oip GetStaffDetails |
+| `get-oip-get-staff-profile` | GET | `/Oip/GetStaffProfile` | get Oip GetStaffProfile |
+| `post-oip-get-staff-with-crs-label` | POST | `/Oip/GetStaffWithCRSLabel` | post Oip GetStaffWithCRSLabel |
+| `post-on-boarding` | POST | `/OnBoarding` | post OnBoarding |
+| `delete-permission` | DELETE | `/Permission` | delete Permission |
+| `get-permission` | GET | `/Permission` | get Permission |
+| `post-permission` | POST | `/Permission` | post Permission |
+| `put-permission` | PUT | `/Permission` | put Permission |
+| `get-permission-find-permission` | GET | `/Permission/FindPermission` | get Permission FindPermission |
+| `get-permission-get-all-permission-by-module-id` | GET | `/Permission/GetAllPermissionByModuleID` | get Permission GetAllPermissionByModuleID |
+| `get-permission-search-permission` | GET | `/Permission/SearchPermission` | get Permission SearchPermission |
+| `delete-resource-group` | DELETE | `/ResourceGroup` | delete ResourceGroup |
+| `get-resource-group` | GET | `/ResourceGroup` | get ResourceGroup |
+| `post-resource-group` | POST | `/ResourceGroup` | post ResourceGroup |
+| `put-resource-group` | PUT | `/ResourceGroup` | put ResourceGroup |
+| `get-resource-group-get-resource-group` | GET | `/ResourceGroup/GetResourceGroup` | get ResourceGroup GetResourceGroup |
+| `get-resource-group-get-resource-type-guid` | GET | `/ResourceGroup/GetResourceTypeGuid` | get ResourceGroup GetResourceTypeGuid |
+| `get-resource-group-search-resource-group-policy-by-name` | GET | `/ResourceGroup/SearchResourceGroupPolicyByName` | get ResourceGroup SearchResourceGroupPolicyByName |
+| `delete-roles` | DELETE | `/Roles` | delete Roles |
+| `get-roles` | GET | `/Roles` | get Roles |
+| `post-roles` | POST | `/Roles` | post Roles |
+| `put-roles` | PUT | `/Roles` | put Roles |
+| `get-roles-page-index-page-size` | GET | `/Roles/{PageIndex}/{PageSize}` | get Roles PageIndex PageSize |
+| `get-roles-role-id` | GET | `/Roles/{RoleId}` | get Roles RoleId |
+| `post-roles-assign-user-to-role` | POST | `/Roles/AssignUserToRole` | post Roles AssignUserToRole |
+| `get-roles-search-role-by-name` | GET | `/Roles/SearchRoleByName` | get Roles SearchRoleByName |
+
+## Platform Demo (`platform-demo`)
+
+Gateway demo service: token, anonymous, secure and latency test calls.
+
+| Operation | Method | Path | Title |
+| --- | --- | --- | --- |
+| `access-token` | GET | `/api/Token/AccessToken` | AccessToken |
+| `user-anonymous-call` | GET | `/api/AuthScopes/GetUserAnonymous` | UserAnonymousCall |
+| `user-secure-call` | GET | `/api/AuthScopes/GetUserSecure` | UserSecureCall |
+| `user-with-backend-latency-call` | GET | `/api/Latency/GetUserWithBackendLatency` | UserWithBackendLatencyCall |
+| `user-with-gateway-latency-call` | GET | `/api/Latency/GetUserWithGatewayLatency` | UserWithGatewayLatencyCall |
+
+## Platform Demo - Secondary (`platform-demo-secondary`)
+
+Second instance of the gateway demo service.
+
+| Operation | Method | Path | Title |
+| --- | --- | --- | --- |
+| `access-token` | GET | `/api/Token/AccessToken` | AccessToken |
+| `user-anonymous-call` | GET | `/api/AuthScopes/GetUserAnonymous` | UserAnonymousCall |
+| `user-secure-call` | GET | `/api/AuthScopes/GetUserSecure` | UserSecureCall |
+| `user-with-backend-latency-call` | GET | `/api/Latency/GetUserWithBackendLatency` | UserWithBackendLatencyCall |
+| `user-with-gateway-latency-call` | GET | `/api/Latency/GetUserWithGatewayLatency` | UserWithGatewayLatencyCall |
+
+## Practice Internal APIs (`practice-internal`)
+
+Practice internal helpers: a B2B token and a Workflow-integration feature check.
+
+| Operation | Method | Path | Title |
+| --- | --- | --- | --- |
+| `get-b2-b-token` | GET | `/v1.0/GetB2BToken` | GetB2BToken |
+| `is-practice-wfint-feature-enabled` | GET | `/v1.0/IsPracticeWFINTFeatureEnabled` | IsPracticeWfintFeatureEnabled |
+
+## Practice Invoicing (`practice-invoicing`)
+
+Practice invoicing v2: invoice lookup and an invoice's payment transactions.
+
+| Operation | Method | Path | Title |
+| --- | --- | --- | --- |
+| `invoice-lookup` | POST | `/v2.0/LookUp` | InvoiceLookup |
+| `payment-transactions` | GET | `/v2.0/{invoiceguid}/PaymentTransactions` | PaymentTransactions |
+
+## Practice TimeCapture Transactions (`time-capture-transactions`)
+
+Practice time capture transactions (newer REST API): create, read, update, delete and search transactions, timers, weekly totals and lookups.
+
+| Operation | Method | Path | Title |
+| --- | --- | --- | --- |
+| `calculate-rate-and-amount` | POST | `/v1.0/CalculateRateAndAmount` | Calculates adjusted rate and amount |
+| `get-clients-for-seed-data` | POST | `/v1.0/ClientSearch` | Client Search |
+| `create-transaction` | POST | `/v1.0/Transaction` | Create Transaction |
+| `create-timer-transaction` | POST | `/v1.0/timers` | Creates a timer transaction for the provided request payload. |
+| `delete-time-capture-transaction` | DELETE | `/v1.0/Transaction` | Delete Transactions |
+| `get-firm-error-condition-lookup` | GET | `/v1.0/FirmErrorConditionLookup` | Firm error condition lookup. |
+| `client-details-by-client-guid` | GET | `/v1.0/ClientDetailsByClientGuid/{clientGuid}` | Get Client Details |
+| `get-firm-practice` | GET | `/v1.0/GetFirmPractice` | Get Practice Firm Information |
+| `get-transaction-by-wip-guid` | GET | `/v1.0/Transaction/{wipGuid}` | Get Transaction by WipGuid |
+| `get-staff-details-by-user-guid` | GET | `/v1.0/StaffDetailsByUserGuid` | GetStaffDetailsByUserGuid |
+| `get-project-actuals` | GET | `/v1.0/ProjectActuals/{projectGuid}` | Project actuals by project guid. |
+| `get-project-details-by-guid` | GET | `/v1.0/ProjectDetails/{projectGuid}` | Project details by project guid. |
+| `project-lookup-by-client-guid` | GET | `/v1.0/ProjectLookup/{clientGuid}` | Project Lookup by Client Guid |
+| `get-reason-code-lookup` | GET | `/v1.0/ReasonCodeLookup/{type}` | Reason code lookup. |
+| `get-timer-records` | GET | `/v1.0/timers/{staffGuid}` | Retrieves timer records for a specific staff member. |
+| `get-weekly-totals` | GET | `/v1.0/WeeklyTotals` | Retrieves weekly and monthly totals for DailyEntry week totals panel. |
+| `service-code-lookup` | GET | `/v1.0/ServiceCodeLookup` | Service code lookup. |
+| `staff-details-by-staff-guid` | GET | `/v1.0/StaffDetailsByStaffGuid` | Staff details by staff guid |
+| `sub-activity-lookup` | GET | `/v1.0/SubActivityLookup/{taskId}` | Sub-activity lookup |
+| `get-task-look-up-by-client-guid` | GET | `/v1.0/TaskLookUp/{clientGuid}` | Task Lookup by Client Guid |
+| `transaction-search` | POST | `/v1.0/transactionsearch` | Transaction search |
+| `update-transaction` | PUT | `/v1.0/Transaction/{wipGuid}` | Update Transaction |
+| `update-transaction-staff` | PATCH | `/v1.0/Transactions/Staff` | Updates staff assignment for one or more WIP records. |
+| `update-project-actuals` | PUT | `/v1.0/ProjectActuals` | Updates supplied project and optional selected-workstep actuals. |
+| `update-time-capture-status` | PATCH | `/v1.0/Transactions/Status` | Updates the status of one or more time capture (WIP) transactions. |
+| `update-transaction-date` | PATCH | `/v1.0/Transactions/Date` | Updates transaction date for one or more WIP records. |
+| `get-work-location-lookup` | GET | `/v1.0/WorkLocationLookUp` | Work location lookup |
+
+## Practice Workflow Integration API Service (`practice-workflow`)
+
+Practice and Workflow integration: billable activities, sub-activities, types and statuses, account sync status and feature flags.
+
+| Operation | Method | Path | Title |
+| --- | --- | --- | --- |
+| `bulk-process-deleted-billable-activity` | POST | `/v1/BulkDeletedBillableActivity` | BulkProcessDeletedBillableActivity |
+| `bulk-upsert-billable-activity` | POST | `/v1/BulkBillableActivity` | BulkUpsertBillableActivity |
+| `bulk-upsert-billable-activity-status` | POST | `/v1/BulkBillableActivityStatus` | BulkUpsertBillableActivityStatus |
+| `bulk-upsert-billable-activity-type` | POST | `/v1/BulkBillableActivityType` | BulkUpsertBillableActivityType |
+| `bulk-upsert-billable-firm-category` | POST | `/v1/BulkBillableFirmCategory` | BulkUpsertBillableFirmCategory |
+| `bulk-upsert-billable-sub-activity` | POST | `/v1/BulkBillableSubActivity` | BulkUpsertBillableSubActivity |
+| `create-billable-activity-item` | POST | `/v1/BillableActivity` | CreateBillableActivityItem |
+| `create-billable-activity-status` | POST | `/v1/BillableActivityStatus` | CreateBillableActivityStatus |
+| `create-billable-activity-type` | POST | `/v1/BillableActivityType` | CreateBillableActivityType |
+| `create-bill-sub-activity-item` | POST | `/v1/BillableSubActivity` | CreateBillSubActivityItem |
+| `delete-billable-activity` | DELETE | `/v1/BillableActivity/{externalActivityId}/{activityTenantID}` | DeleteBillableActivity |
+| `delete-billable-activity-status` | DELETE | `/v1/BillableActivityStatus/{externalActivityParentID}/{externalActivityStatusID}/{categoryID}/{activityTenantId}` | DeleteBillableActivityStatus |
+| `delete-billable-activity-type` | DELETE | `/v1/BillableActivityType/{externalActivityParentID}/{externalActivityTypeID}/{activityTenantId}` | DeleteBillableActivityType |
+| `delete-billable-sub-activity` | DELETE | `/v1/BillableSubActivity/{externalSubActivityId}/{externalActivityId}` | DeleteBillableSubActivity |
+| `get-existing-activity-ids` | POST | `/v1/BulkBillableActivity/existingActivityIds` | GetExistingActivityIds |
+| `get-statuses-by-parent-ids` | POST | `/v1/BulkBillableActivityStatus/byParentIds` | GetStatusesByParentIds |
+| `get-sub-activities-by-activity-ids` | POST | `/v1/BulkBillableSubActivity/byActivityIds` | GetSubActivitiesByActivityIds |
+| `get-types-by-parent-ids` | POST | `/v1/BulkBillableActivityType/byParentIds` | GetTypesByParentIds |
+| `get-v1-account-sync-status-id` | GET | `/v1/AccountSyncStatus/{account_id}` | GetV1AccountSyncStatusId |
+| `get-v1-feature-flag-enabled-accounts` | GET | `/v1/FeatureFlag/EnabledAccounts` | GetV1FeatureFlagEnabledAccounts |
+| `get-v1-feature-flag-pod-enabled-accounts` | GET | `/v1/FeatureFlag/PodEnabledAccounts` | GetV1FeatureFlagPodEnabledAccounts |
+| `get-v1-feature-flag-real-time-sync-enabled` | GET | `/v1/FeatureFlag/RealTimeSyncEnabled/{accountId}` | GetV1FeatureFlagRealTimeSyncEnabled |
+| `post-v1-account-sync-status` | POST | `/v1/AccountSyncStatus` | PostV1AccountSyncStatus |
+| `post-v1-receiver-receive` | POST | `/v1/Receiver/receive` | PostV1ReceiverReceive |
+| `put-v1-account-sync-status` | PUT | `/v1/AccountSyncStatus` | PutV1AccountSyncStatus |
+| `get-message` | GET | `/v1/Receiver/message` | Returns a secure message. |
+| `update-billable-activity` | PUT | `/v1/BillableActivity/{externalActivityId}` | UpdateBillableActivity |
+| `update-billable-activity-status` | PUT | `/v1/BillableActivityStatus/{externalActivityParentID}/{externalActivityStatusID}` | UpdateBillableActivityStatus |
+| `update-billable-activity-type` | PUT | `/v1/BillableActivityType/{externalActivityParentID}/{externalActivityTypeID}` | UpdateBillableActivityType |
+| `update-billable-sub-activity` | PUT | `/v1/BillableSubActivity/{externalActivityId}/{externalSubActivityId}` | UpdateBillableSubActivity |
+
+## Privileges (`privileges`)
+
+Client access privileges: grant or revoke a staff member's access to a client, and list who can access what.
+
+| Operation | Method | Path | Title |
+| --- | --- | --- | --- |
+| `post-client-access` | POST | `/v1/Client/GrantAccess` | Grant Access |
+| `put-client-access` | PUT | `/v1/Client/RevokeAccess` | Revoke Access |
+| `post-view-clients-by-staff` | POST | `/v1/Client/ViewClientsByStaff` | View clients that a staff is allowed to access |
+| `post-view-staff-by-client` | POST | `/v1/Client/ViewStaffsByClient` | View staff allowed to access a client |
+
+## Profile Service v1 (`profile`)
+
+Profile Service GraphQL endpoint.
+
+GraphQL endpoint: `POST /api/profileservice/v1`. Command: `cch-practice-cli profile query`.
+
+## Publisher API (`publisher`)
+
+Event publisher registry: publishers and their event types.
+
+| Operation | Method | Path | Title |
+| --- | --- | --- | --- |
+| `get-api-v1-publisher` | GET | `/api/v1/Publisher` | get api v1 Publisher |
+| `post-api-v1-publisher` | POST | `/api/v1/Publisher` | post api v1 Publisher |
+| `delete-api-v1-publisher-id` | DELETE | `/api/v1/Publisher/{id}` | delete api v1 Publisher id |
+| `get-api-v1-publisher-id` | GET | `/api/v1/Publisher/{id}` | get api v1 Publisher id |
+| `put-api-v1-publisher-id` | PUT | `/api/v1/Publisher/{id}` | put api v1 Publisher id |
+| `get-api-v1-publisher-status-id` | GET | `/api/v1/Publisher/Status/{id}` | get api v1 Publisher Status id |
+| `post-api-v1-publisher-subscribe` | POST | `/api/v1/Publisher/Subscribe` | post api v1 Publisher Subscribe |
+| `post-api-v1-publisher-validate` | POST | `/api/v1/Publisher/Validate` | post api v1 Publisher Validate |
+| `get-api-v1-publisher-event` | GET | `/api/v1/PublisherEvent` | get api v1 PublisherEvent |
+| `post-api-v1-publisher-event` | POST | `/api/v1/PublisherEvent` | post api v1 PublisherEvent |
+| `get-api-v1-publisher-event-publisher-id` | GET | `/api/v1/PublisherEvent/{publisherId}` | get api v1 PublisherEvent publisherId |
+| `put-api-v1-publisher-event-publisher-id` | PUT | `/api/v1/PublisherEvent/{publisherId}` | put api v1 PublisherEvent publisherId |
+| `delete-api-v1-publisher-event-publisher-id-event-type-id` | DELETE | `/api/v1/PublisherEvent/{publisherId}/{eventTypeId}` | delete api v1 PublisherEvent publisherId eventTypeId |
+| `get-api-v1-publisher-event-publisher-id-event-type-id` | GET | `/api/v1/PublisherEvent/{publisherId}/{eventTypeId}` | get api v1 PublisherEvent publisherId eventTypeId |
+
+## QuickstartAPI (`quickstart`)
+
+Quickstart setup wizard back end: firm info and configuration, staff, tax signers, security groups, licensing and return configuration sets.
+
+| Operation | Method | Path | Title |
+| --- | --- | --- | --- |
+| `get-api-e-learning-course-get-staff-learning-info` | GET | `/api/ELearningCourse/get/StaffLearningInfo` | get api ELearningCourse get StaffLearningInfo |
+| `get-api-firm-config-get-feature-manager-mfa-remember-device` | GET | `/api/FirmConfig/GetFeatureManagerMFARememberDevice` | get api FirmConfig GetFeatureManagerMFARememberDevice |
+| `post-api-staff-info-staff-create` | POST | `/api/StaffInfo/Staff/create` | Creates the staff detail using the specified staff list object |
+| `post-api-staff-info-staff-phone-create` | POST | `/api/StaffInfo/Staff/phone/create` | Creates the staff phone detail using the specified phone objects |
+| `post-api-firm-info-disable-isw` | POST | `/api/FirmInfo/disableISW` | Disables the isw |
+| `get-api-ids-get-client-structure-status` | GET | `/api/Ids/getClientStructureStatus` | Get Client Structure Status |
+| `get-api-staff-info-staff-guid-office-guid-business-unit-guid` | GET | `/api/StaffInfo/{staffGuid}/{officeGuid}/{businessUnitGuid}` | Get Staff info details |
+| `post-access-token` | POST | `/api/Authorize/AccessToken` | Gets Access Token |
+| `post-api-authorize-refresh-token` | POST | `/api/Authorize/RefreshToken` | Gets Refresh Token |
+| `get-api-licensing-get-staff-product-assignment` | GET | `/api/Licensing/GetStaffProductAssignment` | Gets the all configurationsets |
+| `get-api-return-configuration-get-all-configurationsets` | GET | `/api/ReturnConfiguration/GetAllConfigurationsets` | Gets the all configurationsets |
+| `get-api-firm-config-load-firm-configuration` | GET | `/api/FirmConfig/LoadFirmConfiguration` | Gets the all firm configuration |
+| `get-api-licensing-get-firm-level-ax-te-license` | GET | `/api/Licensing/get/firmLevel/AxTE/license` | Gets the all GetUserFirmAndOverLicensedProductInfo |
+| `get-api-licensing-get-available-product-licenses-staff-guid` | GET | `/api/Licensing/GetAvailableProductLicenses/{staffGuid}` | Gets the available product licenses using the specified staff guid |
+| `get-api-return-configuration-get-configuration-set-config-set-id` | GET | `/api/ReturnConfiguration/GetConfigurationSet/{configSetId}` | Gets the configuration set using the specified config set id |
+| `get-api-staff-info-get-countries-info` | GET | `/api/StaffInfo/getCountriesInfo` | Gets the countries info |
+| `get-api-return-configuration-get-default-configurationset` | GET | `/api/ReturnConfiguration/GetDefaultConfigurationset` | Gets the default configurationset |
+| `get-api-efile-notifications-get-efile-notifications-configuration-config-set-id` | GET | `/api/EfileNotifications/get/efileNotificationsConfiguration/{configSetId}` | Gets the efile configuration set using the specified config set id |
+| `get-api-efile-settings-get-efile-settings-configuration-config-set-id` | GET | `/api/EfileSettings/get/efileSettingsConfiguration/{configSetId}` | Gets the efile configuration set using the specified config set id |
+| `get-api-return-configuration-efile-get-configuration-set-config-set-id` | GET | `/api/ReturnConfiguration/efile/GetConfigurationSet/{configSetId}` | Gets the efile configuration set using the specified config set id |
+| `get-api-firm-info-get-firm-configuration` | GET | `/api/FirmInfo/getFirmConfiguration` | Gets the firm configuration |
+| `get-api-watermark-info-get-watermark-configuration-firm-guid` | GET | `/api/WatermarkInfo/getWatermarkConfiguration/{firmGuid}` | Gets the firm configuration |
+| `get-api-ids-get-client-dropdown-data` | GET | `/api/Ids/getClientDropdownData` | Gets the firm setup reference details |
+| `get-api-letter-header-and-footer-get-config-set-id` | GET | `/api/LetterHeaderAndFooter/get/{configSetId}` | Gets the letter setting configuration set using the specified config set id |
+| `get-api-return-configuration-letter-setting-get-config-set-id` | GET | `/api/ReturnConfiguration/letterSetting/Get/{configSetId}` | Gets the letter setting configuration set using the specified config set id |
+| `get-api-staff-info-staff-details` | GET | `/api/StaffInfo/staff/details` | Gets the list of staff details |
+| `get-api-letter-header-and-footer-get-original-image-config-set-id` | GET | `/api/LetterHeaderAndFooter/get/Original/Image/{configSetId}` | Gets the original image data using the specified config set id |
+| `get-api-print-settings-get-print-settings-config-set-id` | GET | `/api/PrintSettings/GetPrintSettings/{configSetId}` | Gets the other returns Print settings set using the specified config set id |
+| `get-api-staff-info-staff-phone-info-staff-id` | GET | `/api/StaffInfo/staff/phone/info/{staffId}` | Gets the phone detail by staff id using the specified staff id |
+| `get-api-staff-info-get-phone-type` | GET | `/api/StaffInfo/getPhoneType` | Gets the phone type |
+| `get-api-staff-info-get-staff-and-phone-staff-guid-office-guid-business-unit-guid` | GET | `/api/StaffInfo/getStaffAndPhone/{staffGuid}/{officeGuid}/{businessUnitGuid}` | Gets the staff and phone info using the specified staff guid |
+| `get-api-staff-info-get-staff-contact-info-staff-guid-office-guid-business-unit-guid` | GET | `/api/StaffInfo/getStaffContactInfo/{staffGuid}/{officeGuid}/{businessUnitGuid}` | Gets the staff contact info using the specified staff guid |
+| `get-api-staff-info-staff-staff-id` | GET | `/api/StaffInfo/staff/{staffId}` | Gets the staff details by staff id using the specified staff id |
+| `get-api-tax-signer-staff-guid` | GET | `/api/TaxSigner/{staffGuid}` | Gets the staff guid |
+| `get-api-standard-security-group-get-staff-guid` | GET | `/api/StandardSecurityGroup/Get/{staffGuid}` | Gets the standard security group using the specified staff guid |
+| `get-api-permission-gettaxsignerpermissions-staff-guid-office-guid-business-unit-guid` | GET | `/api/Permission/gettaxsignerpermissions/{staffGuid}/{officeGuid}/{businessUnitGuid}` | Gets the tax signer permissions using the specified staff guid |
+| `get-api-firm-info` | GET | `/api/FirmInfo` | Gets this instance |
+| `get-api-ids-get-client-ids` | GET | `/api/Ids/getClientIds` | Gets this instance |
+| `get-api-learning-get-video-json` | GET | `/api/Learning/get/VideoJson` | Gets this instance |
+| `get-health-check` | GET | `/HealthCheck` | Health Check |
+| `post-api-tax-signer` | POST | `/api/TaxSigner` | Posts the tax signer info |
+| `put-api-tax-signer` | PUT | `/api/TaxSigner` | Puts the tax signer info |
+| `get-api-learning-remove-cache` | GET | `/api/Learning/remove/cache` | Removes the cache |
+| `put-api-efile-notifications-save` | PUT | `/api/EfileNotifications/save` | Saves the configuration set using the specified return configuration efile request ui |
+| `put-api-efile-settings-save` | PUT | `/api/EfileSettings/save` | Saves the configuration set using the specified return configuration efile request ui |
+| `put-api-return-configuration-efile-save` | PUT | `/api/ReturnConfiguration/efile/save` | Saves the configuration set using the specified return configuration efile request ui |
+| `put-api-return-configuration-save-configuration-set` | PUT | `/api/ReturnConfiguration/SaveConfigurationSet` | Saves the configuration set using the specified return configuration master request ui |
+| `put-api-firm-config-save-firm-configuration` | PUT | `/api/FirmConfig/SaveFirmConfiguration` | Saves the firm configuration settings using the provided request |
+| `put-api-return-configuration-letter-settings-save` | PUT | `/api/ReturnConfiguration/letterSettings/save` | Saves the letter settings configuration set using the specified return configuration le... |
+| `put-api-letter-header-and-footer-original-image-save` | PUT | `/api/LetterHeaderAndFooter/OriginalImage/save` | Saves the origninal image data using the specified return configuration stationery requ... |
+| `put-api-print-settings-save-print-setting` | PUT | `/api/PrintSettings/SavePrintSetting` | Saves the print setting request ui |
+| `put-api-letter-header-and-footer-stationery-save` | PUT | `/api/LetterHeaderAndFooter/stationery/save` | Saves the stationery configuration set using the specified return configuration station... |
+| `post-api-e-learning-course-send-dynamic-email` | POST | `/api/ELearningCourse/SendDynamicEmail` | Sends a dynamic email with attachments |
+| `get-api-return-configuration-closing-signature-option` | GET | `/api/ReturnConfiguration/ClosingSignatureOption` | Taxes the parameter values collection |
+| `get-api-return-configuration-notification-parameter-values-parameter-code` | GET | `/api/ReturnConfiguration/NotificationParameterValues/{parameterCode}` | Taxes the parameter values collection |
+| `put-api-licensing-update` | PUT | `/api/Licensing/update` | Update axcerss tax license |
+| `post-api-firm-info-update-firm-configuration` | POST | `/api/FirmInfo/updateFirmConfiguration` | Updates the firm configuration using the specified wizard state |
+| `put-api-ids-update-client-ids` | PUT | `/api/Ids/updateClientIds` | Updates the firm default setup |
+| `post-api-firm-info` | POST | `/api/FirmInfo` | Updates the firm info |
+| `post-api-standard-security-group-add-standard-security-groups-license` | POST | `/api/StandardSecurityGroup/add/standardSecurityGroups/license` | Updates the ssg and lic for first time staff using the specified staff guid |
+| `put-api-standard-security-group-update-ssg-license-staff-guid` | PUT | `/api/StandardSecurityGroup/update/ssg/license/{staffGuid}` | Updates the ssg and lic for first time staff using the specified staff guid |
+| `post-api-staff-info-update-staff-and-phone` | POST | `/api/StaffInfo/UpdateStaffAndPhone` | Updates the staff and phone using the specified combined staff info |
+| `post-api-staff-info-update-staff-contact-info` | POST | `/api/StaffInfo/updateStaffContactInfo` | Updates the staff contact info using the specified staff contact info |
+| `post-api-staff-info-staff-update` | POST | `/api/StaffInfo/Staff/update` | Updates the staff detail using the specified staff list object |
+| `post-api-staff-info-update-default-admin-info` | POST | `/api/StaffInfo/updateDefaultAdminInfo` | Updates the staff info json |
+| `post-api-staff-info-staff-phone-update` | POST | `/api/StaffInfo/Staff/phone/update` | Updates the staff phone detail using the specified phone objects |
+| `put-api-standard-security-group-update-standard-security-groups` | PUT | `/api/StandardSecurityGroup/update/standardSecurityGroups` | Updates the standard security group using the specified staff guid |
+
+## Realm Service (`realm`)
+
+Realm service: gateway users, subscriptions, rate limits and license details by realm.
+
+| Operation | Method | Path | Title |
+| --- | --- | --- | --- |
+| `put-rate-limit` | PUT | `/RateLimit` | Creates or Updates Rate Limits |
+| `put-user-id` | PUT | `/User/{id}` | Creates or Updates User in APIM |
+| `put-user-subscription` | PUT | `/UserSubscription` | Creates or Updates UserSubscription in APIM |
+| `delete-user-id-account` | DELETE | `/User/{id}/{account}` | Deletes User in APIM |
+| `get-user-all-license-detail-by-realm-realm` | GET | `/UserAllLicenseDetailByRealm/{realm}` | Gets All License Details of User by Realm |
+| `get-rate-limit` | GET | `/RateLimit` | Gets all Rate Limits |
+| `get-accounts` | GET | `/accounts` | Gets paginated list of accounts based on search criteria |
+| `get-rate-limit-history-by-realm-realm-page-index` | GET | `/RateLimitHistoryByRealm/{realm}/{pageIndex}` | Gets paginated list of rate limit history records by realm and page index |
+| `get-rate-limit-history-by-realm-and-subscription-realm-subscription-id-page-index` | GET | `/RateLimitHistoryByRealmAndSubscription/{realm}/{subscriptionId}/{pageIndex}` | Gets paginated list of rate limit history records by realm, subscription id and page index |
+| `get-rate-limit-by-subscription-subscription-id` | GET | `/RateLimitBySubscription/{subscriptionId}` | Gets rate limit by subscription id |
+| `get-rate-limits-by-realm-realm` | GET | `/RateLimitsByRealm/{realm}` | Gets rate limits by realm |
+| `get-user-subscription-is-valid-realm-realm-subscription-id` | GET | `/UserSubscription/IsValidRealm/{realm}/{subscriptionId}` | Gets realm validation status for an existing user subscription by realm and subscriptio... |
+| `get-user-apim-sso-token-user-id` | GET | `/User/ApimSsoToken/{userId}` | Gets SSO token from APIM for the user to login to APIM developer portal |
+| `get-user-subscription-is-valid-subscription-subscription-id` | GET | `/UserSubscription/IsValidSubscription/{subscriptionId}` | Gets subscription validation status for an existing user subscription by subscription id |
+| `get-user-subscription-is-valid-subscription-subscription-id-realm` | GET | `/UserSubscription/IsValidSubscription/{subscriptionId}/{realm}` | Gets subscription validation status for an existing user subscription by subscription i... |
+| `get-user-license-detail-by-subscription-id-subscription-id` | GET | `/UserLicenseDetailBySubscriptionId/{subscriptionId}` | Gets UserLicenseDetail by subscriptionId |
+| `get-user-subscriptions-page-index` | GET | `/UserSubscriptions/{pageIndex}` | Gets UserSubscription by page index |
+| `get-user-subscription-by-realm-realm` | GET | `/UserSubscriptionByRealm/{realm}` | Gets UserSubscription by realm |
+| `get-user-subscription-by-realm-realm-include-all` | GET | `/UserSubscriptionByRealm/{realm}/{includeAll}` | Gets UserSubscription by realm |
+| `put-transfer-user-subscription` | PUT | `/TransferUserSubscription` | Transfers user subscription from one user to another |
+
+## Staff GraphQL (`staff-graphql`)
+
+Staff GraphQL endpoint, published as a single POST operation.
+
+| Operation | Method | Path | Title |
+| --- | --- | --- | --- |
+| `post` | POST | `/graphql` | Post |
+
+## Tax Forms Usage (`tax-forms-usage`)
+
+Upload of tax forms usage data files.
+
+| Operation | Method | Path | Title |
+| --- | --- | --- | --- |
+| `upload-file` | POST | `/usagedata/v1/data` | Upload forms usage data file |
+
+## Tax k1api (`tax-k1`)
+
+K-1 exchange: K-1 entities, activities, mappings, reclassification, and import and export workflows.
+
+| Operation | Method | Path | Title |
+| --- | --- | --- | --- |
+| `post-api-activities-get-activities` | POST | `/api/Activities/GetActivities` | post api Activities GetActivities |
+| `post-api-activities` | POST | `/api/Activities?sourceReturnGuid={sourceReturnGuid}` | post api Activities |
+| `post-api-k1-entity-bulk-delete` | POST | `/api/K1Entity/BulkDelete` | post api K1Entity BulkDelete |
+| `post-api-k1-entity-entities` | POST | `/api/K1Entity/Entities` | post api K1Entity Entities |
+| `post-api-k1-entity-matching-entities` | POST | `/api/K1Entity/MatchingEntities` | post api K1Entity MatchingEntities |
+| `post-api-k1-entity-save-matching-axcess-entities` | POST | `/api/K1Entity/SaveMatchingAxcessEntities` | post api K1Entity SaveMatchingAxcessEntities |
+| `post-api-k1-mapping` | POST | `/api/K1Mapping` | post api K1Mapping |
+| `get-api-k1-mapping-filter` | GET | `/api/K1Mapping/filter?taxYear={taxYear}` | get api K1Mapping filter |
+| `get-api-k1-mapping-status` | GET | `/api/K1Mapping/status?taskId={taskId}` | get api K1Mapping status |
+| `post-api-k1-mapping-deploy` | POST | `/api/K1MappingDeploy` | post api K1MappingDeploy |
+| `get-api-k1-mapping-deploy-status` | GET | `/api/K1MappingDeploy/status?taskId={taskId}` | get api K1MappingDeploy status |
+| `post-api-k1-reclass` | POST | `/api/K1Reclass` | post api K1Reclass |
+| `post-api-k1-reclass-skip-line-save` | POST | `/api/K1Reclass/SkipLineSave` | post api K1Reclass SkipLineSave |
+| `post-api-k1-reclass-undo-line-reclass` | POST | `/api/K1Reclass/UndoLineReclass` | post api K1Reclass UndoLineReclass |
+| `post-api-k1-workflow-export` | POST | `/api/K1Workflow/Export` | post api K1Workflow Export |
+| `get-api-k1-workflow-function-status` | GET | `/api/K1Workflow/FunctionStatus` | get api K1Workflow FunctionStatus |
+| `post-api-k1-workflow-import` | POST | `/api/K1Workflow/Import` | post api K1Workflow Import |
+| `get-api-k1-workflow-import-has-new-imports-target-return-guid-client-id-tax-year` | GET | `/api/K1Workflow/Import/HasNewImports/{targetReturnGuid}/{clientId}/{taxYear}` | get api K1Workflow Import HasNewImports targetReturnGuid clientId taxYear |
+| `delete-api-k1-workflow-purge-history` | DELETE | `/api/K1Workflow/PurgeHistory` | delete api K1Workflow PurgeHistory |
+| `get-api-k1-workflow-terminate-function` | GET | `/api/K1Workflow/TerminateFunction` | get api K1Workflow TerminateFunction |
+| `post-api-k1-workflow-verify` | POST | `/api/K1Workflow/Verify` | post api K1Workflow Verify |
+| `get-api-status-source-return-guid-status` | GET | `/api/Status/{sourceReturnGuid}/status` | get api Status sourceReturnGuid status |
+| `get-health-check` | GET | `/HealthCheck` | get HealthCheck |
+| `post-api-activities-delete` | POST | `/api/Activities/Delete?sourceReturnGuid={sourceReturnGuid}&targetReturnGuid={targetReturnGuid}&entityNumber={entityNumber}&targetActivityNumber={targetActivityNumber}` | post api Activities Delete |
+| `post-api-activities-delete-all` | POST | `/api/Activities/DeleteAll?targetReturnGuid={targetReturnGuid}&entityNumber={entityNumber}` | post api Activities DeleteAll |
+| `post-api-activities-delete-by-entity` | POST | `/api/Activities/DeleteByEntity?targetReturnGuid={targetReturnGuid}&entityNumber={entityNumber}` | post api Activities DeleteByEntity |
+| `post-api-activities-prior-year-k1` | POST | `/api/Activities/PriorYearK1?priorYearReturnGuid={priorYearReturnGuid}&currentYearReturnGuid={currentYearReturnGuid}` | post api Activities PriorYearK1 |
+| `get-api-activities` | GET | `/api/Activities?sourceReturnGuid={sourceReturnGuid}&targetReturnGuid={targetReturnGuid}&clientId={clientId}&returnSession={returnSession}&sourceEntityNumber={sourceEntityNumber}` | get api Activities |
+| `post-api-k1-entity-delete` | POST | `/api/K1Entity/Delete?sourceReturnGuid={sourceReturnGuid}&targetReturnGuid={targetReturnGuid}&clientId={clientId}&sourceEntityNumber={sourceEntityNumber}` | post api K1Entity Delete |
+| `post-api-k1-entity-delete-imported-entity` | POST | `/api/K1Entity/DeleteImportedEntity?targetReturnGuid={targetReturnGuid}&entityNumber={entityNumber}` | post api K1Entity DeleteImportedEntity |
+| `get-api-k1-mapping` | GET | `/api/K1Mapping?sourceTaxSystem={sourceTaxSystem}&targetTaxSystem={targetTaxSystem}&taxYear={taxYear}` | get api K1Mapping |
+| `get-api-k1-mapping-deploy` | GET | `/api/K1MappingDeploy?sourceTaxSystem={sourceTaxSystem}&targetTaxSystem={targetTaxSystem}&taxYear={taxYear}` | get api K1MappingDeploy |
+| `get-api-k1-reclass` | GET | `/api/K1Reclass?sourceReturnGuid={sourceReturnGuid}&clientId={clientId}&sourceEntityNumber={sourceEntityNumber}&returnSession={returnSession}&targetReturnGuid={targetReturnGuid}` | get api K1Reclass |
+| `post-api-k1-workflow-auto-import` | POST | `/api/K1Workflow/AutoImport?Taxyear={Taxyear}&SourceTaxType={SourceTaxType}&SourceTaxId={SourceTaxId}&ClientId={ClientId}` | post api K1Workflow AutoImport |
+| `post-api-k1-workflow-export-standard-format` | POST | `/api/K1Workflow/ExportStandardFormat?Taxyear={Taxyear}&SourceTaxType={SourceTaxType}&SourceTaxId={SourceTaxId}&ClientId={ClientId}` | post api K1Workflow ExportStandardFormat |
+
+## TaxPrepAPItpw-prod (`tax-prep`)
+
+Tax Prep calc-session API: open a return in a calc session, read and write fields, grids, notes, tick marks and diagnostics, calculate and print.
+
+| Operation | Method | Path | Title |
+| --- | --- | --- | --- |
+| `create-session-note` | POST | `/calc-sessions/{sessionId}/notes` | Add a note to the active session |
+| `add-return-diagnostic-sign-off` | PUT | `/calc-sessions/{sessionId}/diagnostics/{occurrence}/{code}/{sequence}/sign-off` | Add a sign-off for a single Return Diagnostic |
+| `add-tick-mark2` | PUT | `/calc-sessions/{sessionId}/occurrences/{occurrence}/fields/{fieldName}/ticks/{tickType}` | Add a tickmark to a field |
+| `add-or-clear-multiple-return-diagnostic-sign-offs` | POST | `/calc-sessions/{sessionId}/diagnostics/sign-offs?matchCode={matchCode}` | Add or clear a sign-off for multiple `DiagnosticItem`s that match the "diagnostic code"... |
+| `add-grid-rows2` | POST | `/calc-sessions/{sessionId}/occurrences/{occurrence}/grids/{contentId}/rows` | Add rows to a grid (section or summary) |
+| `calculate-return` | POST | `/calc-sessions/{sessionId}/calculateReturn` | Calculates a return |
+| `clear-field-value2` | DELETE | `/calc-sessions/{sessionId}/occurrences/{occurrence}/fields/{fieldName}/value` | Clear a field's value |
+| `clear-return-diagnostic-sign-off` | DELETE | `/calc-sessions/{sessionId}/diagnostics/{occurrence}/{code}/{sequence}/sign-off` | Clear a sign-off from a single Return Diagnostic |
+| `remove-field-estimate2` | DELETE | `/calc-sessions/{sessionId}/occurrences/{occurrence}/fields/{fieldName}/estimate` | Clear the estimate from a field |
+| `delete-calc-session` | DELETE | `/calc-sessions/{sessionId}` | Close an active session |
+| `create-calc-session` | POST | `/calc-sessions` | Create a new calc session |
+| `create-calc-session-from-file` | POST | `/calc-sessions/import` | Create a new calc session from a return file |
+| `create-new-form-occurrence` | POST | `/calc-sessions/{sessionId}/occurrences/{occurrence}/{contentId}` | Create a new occurrence of a form or worksheet |
+| `delete-note` | DELETE | `/calc-sessions/{sessionId}/notes/{noteId}` | Delete a note |
+| `delete-grid-rows2` | DELETE | `/calc-sessions/{sessionId}/occurrences/{occurrence}/grids/{contentId}/rows/{rowInstance}` | Delete a row from a grid (section or summary) |
+| `delete-bulk-occurrence` | DELETE | `/calc-sessions/{sessionId}/occurrences/{occurrence}/{contentId}` | Delete all occurrences with matching `contentId` in context of the `occurrence` |
+| `delete-all-ticks` | DELETE | `/calc-sessions/{sessionId}/ticks` | Delete all tick marks in a return |
+| `delete-ticks-by-type` | DELETE | `/calc-sessions/{sessionId}/ticks/{tickType}` | Delete all tick marks of the specific type in a return |
+| `delete-occurrence` | DELETE | `/calc-sessions/{sessionId}/occurrences/{occurrence}` | Delete an occurrence of a form, worksheet or section |
+| `delete-occurrence-field` | DELETE | `/calc-sessions/{sessionId}/occurrences/{occurrence}/fields/{fieldName}` | Delete field value, annotations, tickmarks, etc. |
+| `delete-field-list2` | DELETE | `/calc-sessions/{sessionId}/occurrences/{occurrence}/fields/{fieldName}/list` | Delete the list for a field |
+| `delete-field-note2` | DELETE | `/calc-sessions/{sessionId}/occurrences/{occurrence}/fields/{fieldName}/note` | Delete the note on a field |
+| `download-document` | GET | `/calc-sessions/{sessionId}/occurrences/{occurrence}/fields/{fieldName}/document` | Download a document attachment from a return field |
+| `fup-scan-result` | POST | `/fup/scan-result` | FUP scan result callback |
+| `fup-scan-result-probe` | HEAD | `/fup/scan-result` | FUP scan result callback reachability probe |
+| `get-form-definition` | GET | `/taxsystems/{taxYear}/{systemName}/forms/{formName}/definition` | Get a form definition |
+| `list-calc-sessions` | GET | `/calc-sessions` | Get a list of active calc sessions for the authenticated user |
+| `get-all-estimates` | GET | `/calc-sessions/{sessionId}/estimates` | Get a list of all estimates in a return |
+| `get-all-forms-in-use` | GET | `/calc-sessions/{sessionId}/usage/forms` | Get a list of all forms that are "in use" for a return |
+| `get-jurisdictions` | GET | `/calc-sessions/{sessionId}/jurisdictions` | Get a list of all jurisdictions in an open return |
+| `get-all-overrides` | GET | `/calc-sessions/{sessionId}/overrides` | Get a list of all overrides in a return |
+| `get-all-sys-vars` | GET | `/calc-sessions/{sessionId}/attributes` | Get a list of all sysvars |
+| `get-all-ticks` | GET | `/calc-sessions/{sessionId}/ticks` | Get a list of all tick-marks in a return |
+| `get-all-worksheets-in-use` | GET | `/calc-sessions/{sessionId}/usage/worksheets` | Get a list of all worksheets that are "in use" for a return |
+| `get-session-notes` | GET | `/calc-sessions/{sessionId}/notes` | Get a list of notes for the active session |
+| `get-sections-in-use` | GET | `/calc-sessions/{sessionId}/usage/worksheets/{occurrence}` | Get a list of sections "in use" for a worksheet occurrence |
+| `get-worksheet-definition` | GET | `/taxsystems/{taxYear}/{systemName}/worksheets/{worksheetName}` | Get a worksheet definition |
+| `get-user-active-timings` | GET | `/calc-sessions/{sessionId}/user-active` | Get aggregated user timing totals for a session |
+| `get-ticks-by-type` | GET | `/calc-sessions/{sessionId}/ticks/{tickType}` | Get all tick marks of the specific type in a return |
+| `get-enum` | GET | `/taxsystems/{taxYear}/{systemName}/enums/{enumName}` | Get an enum definition |
+| `get-occurrence-field-data` | GET | `/calc-sessions/{sessionId}/occurrences/{occurrence}/fields/{fieldName}` | Get data and properties of a specific field |
+| `get-return-data` | GET | `/calc-sessions/{sessionId}/data` | Get data for a calc session |
+| `get-grid-rows2` | GET | `/calc-sessions/{sessionId}/occurrences/{occurrence}/grids/{contentId}/rows` | Get data for a grid (section or summary) |
+| `get-form-header` | GET | `/taxsystems/{taxYear}/{systemName}/forms/{formName}` | Get details about a form |
+| `get-calc-session-details` | GET | `/calc-sessions/{sessionId}` | Get details of a calc session |
+| `get-note-details` | GET | `/calc-sessions/{sessionId}/notes/{noteId}` | Get details of a specific note |
+| `get-tax-system` | GET | `/taxsystems/{taxYear}/{systemName}` | Get details of a tax system |
+| `get-dynamic-table-data` | GET | `/calc-sessions/{sessionId}/occurrences/{occurrence}/fields/{fieldName}/dynamicTable` | Get dynamic table data for a field |
+| `get-return-diagnostics` | GET | `/calc-sessions/{sessionId}/diagnostics` | Get Return Diagnostics for an open return |
+| `get-collaboration-status` | GET | `/calc-sessions/{sessionId}/collaborate/status` | Get the collaboration status mode of the return session |
+| `get-collaboration-users` | GET | `/calc-sessions/{sessionId}/collaborate/users` | Get the collaboration users in return session |
+| `get-items-count` | POST | `/calc-sessions/{sessionId}/item-count` | Get the count of items in an open return |
+| `get-field-estimate2` | GET | `/calc-sessions/{sessionId}/occurrences/{occurrence}/fields/{fieldName}/estimate` | Get the estimate value of a field |
+| `get-field-list2` | GET | `/calc-sessions/{sessionId}/occurrences/{occurrence}/fields/{fieldName}/list` | Get the list for a field |
+| `get-firm-signers` | GET | `/firm-settings/signers` | Get the list of signers configured for the firm |
+| `get-field-note2` | GET | `/calc-sessions/{sessionId}/occurrences/{occurrence}/fields/{fieldName}/note` | Get the note associated with a field |
+| `get-field-override2` | GET | `/calc-sessions/{sessionId}/occurrences/{occurrence}/fields/{fieldName}/override` | Get the override value of a field |
+| `get-document-upload-status` | GET | `/calc-sessions/{sessionId}/occurrences/{occurrence}/fields/{fieldName}/document/status` | Get upload status and result for a document attachment |
+| `get-calc-status` | GET | `/calc-sessions/{sessionId}/calculateReturn/{calcId}` | Gets the current status of the requested calc |
+| `import-grid-data` | POST | `/calc-sessions/{sessionId}/occurrences/{occurrence}/grids/{contentId}/import` | Import data into the grid in an open return |
+| `healthget` | GET | `/health` | Internal operation for supporting health endpoint passthrough |
+| `signalrpost` | POST | `/returnhub/negotiate` | Internal operation for supporting Signal R |
+| `get-documents` | GET | `/calc-sessions/{sessionId}/documents` | List all document attachments for an open tax return |
+| `get-menu-list` | GET | `/taxsystems/{taxYear}/{systemName}/menus` | List available top-level menus |
+| `list-occurrence-fields` | GET | `/calc-sessions/{sessionId}/occurrences/{occurrence}/fields` | List field data for a form occurrence. |
+| `get-menu-items` | GET | `/taxsystems/{taxYear}/{systemName}/menus/{unit}/{menuName}` | List MenuItems of the specified unit and menu name |
+| `list-form-occurrences` | GET | `/calc-sessions/{sessionId}/occurrences/{occurrence}/{contentId}` | List occurrences of a form or worksheet in an open return |
+| `list-tax-systems` | GET | `/taxsystems` | List the available tax systems |
+| `add-field-estimate2` | PUT | `/calc-sessions/{sessionId}/occurrences/{occurrence}/fields/{fieldName}/estimate` | Mark a field as an estimate |
+| `add-field-override2` | PUT | `/calc-sessions/{sessionId}/occurrences/{occurrence}/fields/{fieldName}/override` | Override the calculated value of a field |
+| `remove-tick-mark2` | DELETE | `/calc-sessions/{sessionId}/occurrences/{occurrence}/fields/{fieldName}/ticks/{tickType}` | Remove a tickmark from a field |
+| `remove-field-override2` | DELETE | `/calc-sessions/{sessionId}/occurrences/{occurrence}/fields/{fieldName}/override` | Remove the override and restore the calculated value of a field |
+| `print-return` | POST | `/calc-sessions/{sessionId}/print/return` | Request a new "print return" job |
+| `get-print-return-artifact` | GET | `/calc-sessions/{sessionId}/print/return/{jobId}/artifact` | Retrieve the artifact produced by the print return job |
+| `get-print-return-job-status` | GET | `/calc-sessions/{sessionId}/print/return/{jobId}/status` | Retrieve the status of a print return job |
+| `save-return-data` | GET | `/calc-sessions/{sessionId}/save` | Saves the active calc session |
+| `set-collaboration-status` | PUT | `/calc-sessions/{sessionId}/collaborate/status` | Set the collaboration status mode of the return session |
+| `set-user-active-ranges` | POST | `/calc-sessions/{sessionId}/user-active` | Set user active ranges |
+| `update-note` | PUT | `/calc-sessions/{sessionId}/notes/{noteId}` | Update an existing note |
+| `update-field-list2` | PUT | `/calc-sessions/{sessionId}/occurrences/{occurrence}/fields/{fieldName}/list` | Update the list for a field |
+| `update-field-note2` | PUT | `/calc-sessions/{sessionId}/occurrences/{occurrence}/fields/{fieldName}/note` | Update the note on a field |
+| `update-field-value2` | PUT | `/calc-sessions/{sessionId}/occurrences/{occurrence}/fields/{fieldName}/value` | Update the value of a specific field |
+| `keep-alive` | POST | `/calc-sessions/{sessionId}/keep-alive` | Updates a users last activity timestamp in a return session lease |
+| `upload-document` | POST | `/calc-sessions/{sessionId}/occurrences/{occurrence}/fields/{fieldName}/document` | Upload an document attachment to a return field |
+
+## Virus Scan API (`virus-scan`)
+
+Virus scan service: scan one or several files and cancel scan requests.
+
+| Operation | Method | Path | Title |
+| --- | --- | --- | --- |
+| `get-health` | GET | `/health` | get health |
+| `get-api-filescan-cancel` | GET | `/api/filescan/cancel` | Cancel a single request by RequestID. |
+| `post-api-filescan-cancel` | POST | `/api/filescan/cancel` | Cancel multiple request IDs. |
+| `post-api-filescan-file` | POST | `/api/filescan/file` | Scan file for virus. |
+| `post-api-filescan-multiplefile` | POST | `/api/filescan/multiplefile` | Scans multiple files for viruses. |
+
+## WK Axcess Scan Optimizer API (`scan-optimizer`)
+
+Axcess Scan Optimizer: jobs, files, forms, pages, workpapers, AutoFlow, export to tax, billing and settings.
+
+| Operation | Method | Path | Title |
+| --- | --- | --- | --- |
+| `post-auth-access-token` | POST | `/auth/access-token` | post auth access token |
+| `get-auth-csrf-token` | GET | `/auth/csrf-token` | get auth csrf token |
+| `post-auth-refresh-token` | POST | `/auth/refresh-token` | post auth refresh token |
+| `post-auth-revoke-token` | POST | `/auth/revoke-token` | post auth revoke token |
+| `post-entitlements-sync-retry` | POST | `/Entitlements/sync-retry` | post Entitlements sync retry |
+| `get-health-check` | GET | `/HealthCheck` | get HealthCheck |
+| `get-health-check-readiness` | GET | `/HealthCheck/readiness` | get HealthCheck readiness |
+| `get-job-job-id-is-exportable` | GET | `/Job/{jobId}/is-exportable` | get Job jobId is exportable |
+| `post-job-create` | POST | `/Job/create` | post Job create |
+| `get-permissions-my-rights` | GET | `/permissions/my-rights` | get permissions my rights |
+| `post-webhook-process-virus-scan-message` | POST | `/webhook/processVirusScanMessage` | post webhook processVirusScanMessage |
+| `get-auto-flow-return-lock-status` | GET | `/AutoFlow/returnLockStatus` | Check if a tax return is locked/open in Tax Services |
+| `get-feature-flag` | GET | `/FeatureFlag` | Checks if a specific feature flag is enabled. |
+| `get-wk-delete-job-available` | GET | `/WkDeleteJob/available` | get WkDeleteJob available |
+| `post-auto-flow-tax-transaction` | POST | `/AutoFlow/taxTransaction` | post AutoFlow taxTransaction |
+| `delete-file-delete-file-id` | DELETE | `/file/delete/{fileId}` | Delete a file for a job. |
+| `delete-job-job-id` | DELETE | `/Job/{jobId}` | Delete job. |
+| `get-workpaper-workpaper-id-download` | GET | `/workpaper/{workpaperId}/download` | get workpaper workpaperId download |
+| `get-file-download-job-id` | GET | `/file/download/{jobId}` | Downloads the final file associated with a specific job. |
+| `post-export-send-to-tax-job-id` | POST | `/Export/send-to-tax/{jobId}` | Exports the specified forms for a job to the tax system. |
+| `post-form-form-page-details` | POST | `/Form/form-page-details` | Get a specific page from a PDF form file along with total page count. |
+| `get-auto-flow-iterative-rows-form-id` | GET | `/AutoFlow/iterativeRows/{formId}` | Get AutoFlow iterative rows for an iterative form |
+| `get-auto-flow-available-forms-form-id` | GET | `/AutoFlow/availableForms/{formId}` | Get available forms from AutoFlow for a specific form |
+| `post-client-search` | POST | `/Client/search` | Get axcess client manager client list |
+| `get-reference-data-tax-years` | GET | `/ReferenceData/tax-years` | Get current and prior 2 tax years |
+| `post-page-page-details` | POST | `/Page/page-details` | Get Extracted Page Data. |
+| `get-job-job-id-statistics` | GET | `/Job/{jobId}/statistics` | Get extraction statistics for a job. |
+| `get-job-job-id-details` | GET | `/Job/{jobId}/details` | Get job details. |
+| `get-file-file-id-classification-details` | GET | `/file/{fileId}/classification-details` | Get page-level classification details for a file. |
+| `get-job-job-id-activities` | GET | `/Job/{jobId}/activities` | Get the job activity history. |
+| `get-job-job-id` | GET | `/Job/{jobId}` | Get the job metadata by jobId. |
+| `get-job-job-id-status` | GET | `/Job/{jobId}/status` | Get the lightweight status for a single job (used by real-time SignalR updates). |
+| `get-job-job-id-files` | GET | `/Job/{jobId}/files` | Get the list of files for a job. |
+| `get-job-job-id-forms` | GET | `/Job/{jobId}/forms` | Get the list of forms for a job. |
+| `get-job` | GET | `/Job` | Get the list of jobs for a user. |
+| `get-job-job-id-return-id-lock-status` | GET | `/Job/{jobId}/return-id-lock-status` | get Job jobId return id lock status |
+| `get-auto-flow-tax-return-job-id` | GET | `/AutoFlow/taxReturn/{jobId}` | Get the tax return version associated with a specific job ID from TaxTransaction table |
+| `get-formatting-rules` | GET | `/FormattingRules` | Gets formatting reference rules used for field formatting during PDF generation. |
+| `get-reference-data-tax-types` | GET | `/ReferenceData/tax-types` | Gets the supported tax types for New Job and Credit Usage. |
+| `get-validation-rules` | GET | `/ValidationRules` | get ValidationRules |
+| `get-auto-flow-decisions-job-id` | GET | `/AutoFlow/decisions/{jobId}` | get AutoFlow decisions jobId |
+| `post-pdf-generation-job-id` | POST | `/PdfGeneration/{jobId}` | Initiates PDF generation for a job (sets status to Job500 when valid). |
+| `post-job-job-id-lock-return-id` | POST | `/Job/{jobId}/lock-return-id` | post Job jobId lock return id |
+| `delete-job-job-id-wk-delete` | DELETE | `/Job/{jobId}/wk-delete` | delete Job jobId wk delete |
+| `get-workpaper-job-id` | GET | `/workpaper/{jobId}` | Lists all workpapers for a job with status and metadata |
+| `post-auto-flow-tax-return-job-id-freshness-check` | POST | `/AutoFlow/taxReturn/{jobId}/freshness-check` | Records the observed Tax Services freshness metadata from a job-entry return-list check. |
+| `get-billing-balance` | GET | `/billing/balance` | get billing balance |
+| `get-account-settings` | GET | `/account-settings` | get account settings |
+| `get-auto-flow-tax-returns` | GET | `/AutoFlow/taxReturns?TaxYear={TaxYear}` | Retrieves the tax return ids available for a specific client and year. |
+| `get-admin-ledger-summary` | GET | `/admin/ledger/summary` | get admin ledger summary |
+| `get-admin-ledger-feature-credit-costs` | GET | `/admin/ledger/feature-credit-costs` | Returns all active per-feature credit cost entries for the "View Cost Details" popover. |
+| `post-admin-ledger-client-credit-usage-report` | POST | `/admin/ledger/client-credit-usage-report` | Returns filtered credit usage transactions for the authenticated firm. |
+| `post-billing-charge-estimates` | POST | `/billing/charge-estimates` | post billing charge estimates |
+| `put-page-page-details-form-id` | PUT | `/Page/page-details/{formId}` | Save Corrected Page Data. |
+| `delete-form-form-id` | DELETE | `/Form/{formId}` | Soft-delete a form. |
+| `post-auto-flow-tax-return-job-id-refresh` | POST | `/AutoFlow/taxReturn/{jobId}/refresh` | Starts a manual refresh of the linked tax return import data. |
+| `post-workpaper-workpaper-id-send-to-document` | POST | `/workpaper/{workpaperId}/send-to-document` | Starts an asynchronous upload of a completed workpaper to Axcess Document. |
+| `post-workpaper-job-id-generate` | POST | `/workpaper/{jobId}/generate` | Triggers a Full or Delta workpaper generation for a job. |
+| `put-form` | PUT | `/Form` | Update form |
+| `post-auto-flow-mode-form-id` | POST | `/AutoFlow/mode/{formId}` | post AutoFlow mode formId |
+| `put-account-settings` | PUT | `/account-settings` | put account settings |
+| `put-auto-flow-tax-transaction-job-id` | PUT | `/AutoFlow/taxTransaction/{jobId}` | Updates the TaxReturnId of TaxTransaction records. |
+| `post-file-upload` | POST | `/file/upload` | Upload a file for a job. |
+
+## WK Axcess Scan Optimizer generic API (`scan-optimizer-v2`)
+
+Axcess Scan Optimizer generic API: file upload, virus-scan webhook and health check.
+
+| Operation | Method | Path | Title |
+| --- | --- | --- | --- |
+| `get-health-check` | GET | `/HealthCheck` | get HealthCheck |
+| `post-webhook-process-virus-scan-message` | POST | `/webhook/processVirusScanMessage` | post webhook processVirusScanMessage |
+| `post-file-upload` | POST | `/file/upload` | Upload files for a job. |
+
+## WK Axcess Scan Optimizer SignalR (`scan-optimizer-signalr-hub`)
+
+Axcess Scan Optimizer SignalR hub: negotiate and server-sent-event transport.
+
+| Operation | Method | Path | Title |
+| --- | --- | --- | --- |
+| `signal-r-events-connect` | GET | `/` | Processing events SSE connection |
+| `signal-r-events-send` | POST | `/` | Send messages over SSE transport |
+| `signal-r-negotiate` | POST | `/negotiate` | SignalR Negotiate |
+
+## WK Axcess Scan Optimizer SignalR Negotiate (`scan-optimizer-signalr-negotiate`)
+
+Axcess Scan Optimizer SignalR negotiate endpoint.
+
+| Operation | Method | Path | Title |
+| --- | --- | --- | --- |
+| `signal-r-negotiate-preflight` | OPTIONS | `/` | Negotiate preflight |
+| `signal-r-negotiate` | POST | `/` | SignalR Negotiate with SignalR Service |
+
+## wksupport (`wksupport`)
+
+Support log upload service.
+
+| Operation | Method | Path | Title |
+| --- | --- | --- | --- |
+| `get-health` | GET | `/health` | Monitors Supportability API and returns JsonResult describing health status. |
+| `post-api-uploads-logs` | POST | `/api/Uploads/Logs` | Uploads a file asynchronously and performs validation, handling, and send email notific... |
+| `post-api-v1-uploads-logs` | POST | `/api/v1/Uploads/Logs` | Uploads a file asynchronously and performs validation, handling, and send email notific... |
+
+## Workflow Integration API Service (`workflow-integration`)
+
+Workflow integration feed: categories, task statuses, task types, tasks and checklists for a tenant.
+
+| Operation | Method | Path | Title |
+| --- | --- | --- | --- |
+| `get-v1-firm-categories` | GET | `/v1/firm/categories` | Fetches all categories for the current tenant. |
+| `get-v1-firm-taskstatus` | GET | `/v1/firm/taskstatus` | Fetches all task statuses for the current tenant. |
+| `get-v1-firm-tasktype` | GET | `/v1/firm/tasktype` | Fetches all task types for the current tenant. |
+| `get-v1-checklist` | GET | `/v1/checklist?fromDate={fromDate}&toDateExclusive={toDateExclusive}` | Fetches checklists for the current tenant. |
+| `get-v1-task` | GET | `/v1/task?offSet={offSet}&fromDate={fromDate}&toDateExclusive={toDateExclusive}` | Fetches task details by Axcess account number with pagination. |
+
+## Workflow Migration API Services (`workflow-migration`)
+
+Workstream-to-Workflow migration: mapping tables, batch migration runs and progress.
+
+| Operation | Method | Path | Title |
+| --- | --- | --- | --- |
+| `post-v1-batch-auth` | POST | `/v1/BatchAuth` | Add or Update auth token |
+| `post-v1-category-mapping` | POST | `/v1/CategoryMapping` | Add or Update category mapping for the firm |
+| `post-v1-check-list-mapping` | POST | `/v1/CheckListMapping` | Add or Update checklist mapping for the firm |
+| `post-v1-complexity-mapping` | POST | `/v1/ComplexityMapping` | Add or Update complexity mapping for the firm |
+| `post-v1-custom-field-mapping` | POST | `/v1/CustomFieldMapping` | Add or Update customfield mapping for the firm |
+| `post-v1-note-type-mapping` | POST | `/v1/NoteTypeMapping` | Add or Update notetype mapping for the firm |
+| `post-v1-priorities-mapping` | POST | `/v1/PrioritiesMapping` | Add or Update priorities mapping for the firm |
+| `post-v1-signoff-mapping` | POST | `/v1/SignoffMapping` | Add or Update signoff mapping for the firm |
+| `post-v1-status-mapping` | POST | `/v1/StatusMapping` | Add or Update status mapping for the firm |
+| `post-v1-task-type-mapping` | POST | `/v1/TaskTypeMapping` | Add or Update tasktype mapping for the firm |
+| `post-v1-run-migration` | POST | `/v1/RunMigration` | Create an run migration requests. |
+| `delete-v1-category-mapping` | DELETE | `/v1/CategoryMapping` | Delete category and status mapping |
+| `delete-v1-task-type-mapping` | DELETE | `/v1/TaskTypeMapping` | Deletes the specified task type identifier. |
+| `get-v1-batch-migration` | GET | `/v1/BatchMigration` | Get the Batch Migration details for the selected Project Type |
+| `get-v1-batch-migration-progress` | GET | `/v1/BatchMigrationProgress` | Get the Batch Migration Progress Screen details for the selected Firm Id |
+| `get-v1-batch-migration-progress-get-batch-migration-report` | GET | `/v1/BatchMigrationProgress/GetBatchMigrationReport` | Get the Batch Migration Report details for the selected Firm Id and Plan Id |
+| `get-v1-firm-branch-location` | GET | `/v1/FirmBranchLocation` | Get the list of branch location of the firm |
+| `get-v1-category-mapping` | GET | `/v1/CategoryMapping` | Get the list of categories mapping for the firm |
+| `get-v1-check-list-mapping` | GET | `/v1/CheckListMapping` | Get the list of checklist mapping for the firm |
+| `get-v1-complexity-mapping` | GET | `/v1/ComplexityMapping` | Get the list of complexity mapping for the firm |
+| `get-v1-custom-field-mapping` | GET | `/v1/CustomFieldMapping` | Get the list of customfield mapping for the firm |
+| `get-v1-delivery-method-mapping` | GET | `/v1/DeliveryMethodMapping` | Get the list of Delivery mapping for the firm |
+| `get-v1-mapping-review` | GET | `/v1/MappingReview` | Get the list of mapping review details for the firm |
+| `get-v1-note-type-mapping` | GET | `/v1/NoteTypeMapping` | Get the list of notetype mapping for the firm |
+| `get-v1-priorities-mapping` | GET | `/v1/PrioritiesMapping` | Get the list of priorities mapping for the firm |
+| `get-v1-mapping-review-get-project-template-mapping` | GET | `/v1/MappingReview/GetProjectTemplateMapping` | Get the list of project template mapping for the firm |
+| `get-v1-mapping-review-get-project-type-mapping` | GET | `/v1/MappingReview/GetProjectTypeMapping` | Get the list of project type mapping for the firm |
+| `get-v1-project-type` | GET | `/v1/ProjectType` | Get the list of project types for showing in the batch migration |
+| `get-v1-signoff-mapping` | GET | `/v1/SignoffMapping` | Get the list of signoff mapping for the firm |
+| `get-v1-status-mapping` | GET | `/v1/StatusMapping` | Get the list of status mapping for the firm |
+| `get-v1-task-type-mapping` | GET | `/v1/TaskTypeMapping` | Get the list of tasktype mapping for the firm |
+| `get-v1-custom-field` | GET | `/v1/CustomField` | Get the list of Workstream CustomFields for the firm |
+| `get-v1-delivery-method` | GET | `/v1/DeliveryMethod` | Get the list of Workstream Delivery for the firm |
+| `get-v1-signoff` | GET | `/v1/Signoff` | Get the list of Workstream Milestone for the firm |
+| `get-v1-status` | GET | `/v1/Status` | Get the list of Workstream Status for the firm |
+| `get-v1-task-types` | GET | `/v1/TaskTypes` | Get the list of Workstream Templates for the firm |
+| `get-v1-category` | GET | `/v1/Category` | Get the list of Workstream Types for the firm |
+| `get-v1-responsible-role` | GET | `/v1/ResponsibleRole` | Get the list of Workstream Types for the firm |
+| `get-v1-checklist` | GET | `/v1/Checklist` | Get the list of Workstream WorkSteps for the firm |
+| `get-v1-user-navigation` | GET | `/v1/UserNavigation` | Get the stepBar and SubStepBar |
+| `get-v1-signoff-mapping-get-mapping-errors` | GET | `/v1/SignoffMapping/GetMappingErrors` | Gets the signoff mapping error deatils. |
+| `get-v1-status-mapping-get-mapping-errors` | GET | `/v1/StatusMapping/GetMappingErrors` | Gets the status mapping error deatils. |
+| `get-v1-task-type-mapping-get-mapping-errors` | GET | `/v1/TaskTypeMapping/GetMappingErrors` | Gets the TaskType mapping error deatils. |
+| `post-v1-user-navigation` | POST | `/v1/UserNavigation` | Insert Or Update the stepBar and SubStepBar |
+| `post-v1-batch-migration` | POST | `/v1/BatchMigration` | Save Batch migration details |
+| `post-v1-delivery-method-mapping` | POST | `/v1/DeliveryMethodMapping` | Save or Edit DeliveryMethod mapping |
+| `post-v1-batch-migration-progress-retry-batch-migration` | POST | `/v1/BatchMigrationProgress/RetryBatchMigration` | Update BatchMigrationRetry count and push the retry message in the queue |

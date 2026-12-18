@@ -191,6 +191,7 @@ pub enum HttpMethodArg {
     Patch,
     Delete,
     Options,
+    Head,
 }
 
 impl HttpMethodArg {
@@ -202,6 +203,7 @@ impl HttpMethodArg {
             HttpMethodArg::Patch => reqwest::Method::PATCH,
             HttpMethodArg::Delete => reqwest::Method::DELETE,
             HttpMethodArg::Options => reqwest::Method::OPTIONS,
+            HttpMethodArg::Head => reqwest::Method::HEAD,
         }
     }
 }
@@ -398,13 +400,11 @@ async fn dispatch_api(
 
 fn call_args(operation: &Operation, matches: &ArgMatches) -> Result<CallArgs, CliError> {
     let values: BTreeMap<String, String> = operation
-        .template_params
-        .iter()
-        .chain(&operation.query_params)
+        .params()
         .filter_map(|param| {
             matches
-                .get_one::<String>(param.name.as_str())
-                .map(|value| (param.name.clone(), value.clone()))
+                .get_one::<String>(param.flag.as_str())
+                .map(|value| (param.flag.clone(), value.clone()))
         })
         .collect();
     let body = BodyArgs {
@@ -473,21 +473,25 @@ const GRAPHQL_QUERY: &str = "query";
 const GRAPHQL_VARIABLES: &str = "variables";
 const GRAPHQL_OPERATION_NAME: &str = "operation-name";
 
+const UNLISTED_NOTE: &str = "\n\nUnlisted: the developer portal serves this API but does not show it on its APIs page. It may be internal or need a separate entitlement, so calls can be refused.";
+
 fn api_command(api: &'static Api) -> clap::Command {
-    let summary = match api.kind {
-        ApiKind::GraphQl => format!("{} (GraphQL)", display_name(api)),
-        ApiKind::Http => format!(
-            "{} ({} operations)",
-            display_name(api),
-            api.operations.len()
-        ),
+    let size = match api.kind {
+        ApiKind::GraphQl => "GraphQL".to_string(),
+        ApiKind::Http => format!("{} operations", api.operations.len()),
+    };
+    let summary = if api.listed {
+        format!("{} ({size})", display_name(api))
+    } else {
+        format!("{} ({size}, unlisted)", display_name(api))
     };
     let command = clap::Command::new(api.slug.as_str())
         .about(summary)
         .long_about(format!(
-            "{}\n\n{}\n\nDocumentation: {}",
+            "{}\n\n{}{}\n\nDocumentation: {}",
             display_name(api),
             api.description,
+            if api.listed { "" } else { UNLISTED_NOTE },
             api.portal_url()
         ))
         .subcommand_required(true)
@@ -545,34 +549,47 @@ fn operation_command(api: &'static Api, operation: &'static Operation) -> clap::
     let command = clap::Command::new(operation.slug.as_str())
         .about(format!("{} — {}", operation.method, operation.title))
         .long_about(details);
-    // The portal's own spelling (`GetV21Task`) works too, wherever it differs from the slug.
-    let command = if operation.name == operation.slug {
-        command
-    } else {
-        command.alias(operation.name.as_str())
-    };
+    // The portal's own spellings (`GetV21Task`, or its operation id) work too, wherever they
+    // differ from the slug.
+    let mut spellings = vec![operation.name.as_str(), operation.portal_id.as_str()];
+    spellings.dedup();
+    let command = spellings
+        .into_iter()
+        .filter(|spelling| *spelling != operation.slug)
+        .fold(command, clap::Command::alias);
     let command = operation
         .template_params
         .iter()
         .fold(command, |command, param| {
             let required = param.required || operation.is_path_param(param);
-            command.arg(param_arg(param, required))
+            command.arg(param_arg(param, required, "path"))
         });
     let command = operation
         .query_params
         .iter()
         .fold(command, |command, param| {
-            command.arg(param_arg(param, param.required))
+            command.arg(param_arg(param, param.required, "query"))
+        });
+    let command = operation
+        .header_params
+        .iter()
+        .fold(command, |command, param| {
+            command.arg(param_arg(param, param.required, "header"))
         });
     shared_args(command, operation)
 }
 
-fn param_arg(param: &'static Param, required: bool) -> Arg {
-    Arg::new(param.name.as_str())
+/// The argument id is the flag, which the catalog guarantees is unique within the operation and
+/// different from every shared flag.
+fn param_arg(param: &'static Param, required: bool, kind: &str) -> Arg {
+    Arg::new(param.flag.as_str())
         .long(param.flag.as_str())
         .value_name(param.name.as_str())
         .required(required)
-        .help(format!("{} ({})", param.name, param.value_type))
+        .help(format!(
+            "{} ({kind} parameter, {})",
+            param.name, param.value_type
+        ))
 }
 
 fn shared_args(command: clap::Command, operation: &Operation) -> clap::Command {
@@ -687,8 +704,8 @@ mod tests {
         let api = catalog().find_api("data-scan").unwrap();
         let operation = api.require_operation(operation_name).unwrap();
         let args = call_args(operation, operation_matches).unwrap();
-        assert_eq!(args.values["taxYear"], "2025");
-        assert_eq!(args.values["searchText"], "k1");
+        assert_eq!(args.values["tax-year"], "2025");
+        assert_eq!(args.values["search-text"], "k1");
         assert_eq!(
             args.extra_query,
             vec![("extra".to_string(), "1".to_string())]
@@ -721,6 +738,39 @@ mod tests {
             .unwrap();
         let (_, api_matches) = matches.subcommand().unwrap();
         assert_eq!(api_matches.subcommand_name(), Some("get-v21-task"));
+    }
+
+    #[test]
+    fn header_and_colliding_parameters_parse_under_their_distinct_flags() {
+        let matches = full_command()
+            .try_get_matches_from([
+                "cch-practice-cli",
+                "realm",
+                "delete-user-id-account",
+                "--id",
+                "u1",
+                "--path-account",
+                "a1",
+                "--x-correlation-id",
+                "c-9",
+                "--account",
+                "prod",
+            ])
+            .unwrap();
+        assert_eq!(
+            matches.get_one::<String>("account").map(String::as_str),
+            Some("prod")
+        );
+        let (_, api_matches) = matches.subcommand().unwrap();
+        let (operation_name, operation_matches) = api_matches.subcommand().unwrap();
+        let api = catalog().find_api("realm").unwrap();
+        let operation = api.require_operation(operation_name).unwrap();
+        let args = call_args(operation, operation_matches).unwrap();
+        assert_eq!(args.values["path-account"], "a1");
+        assert_eq!(
+            operation.header_values(&args.values).unwrap(),
+            vec![("X-Correlation-ID".to_string(), "c-9".to_string())]
+        );
     }
 
     #[test]

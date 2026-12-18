@@ -1,0 +1,4 @@
+@|scan-optimizer-v2|AxcessScanOptimizergenericApi|WK Axcess Scan Optimizer generic API||scanoptimizer/api/v2|http|Ocp-Apim-Subscription-Key|nosub|Axcess Scan Optimizer generic API: file upload, virus-scan webhook and health check.
+get-HealthCheck=get-healthcheck|GET|/HealthCheck
+post-webhook-processVirusScanMessage=post-webhook-processvirusscanmessage|POST|/webhook/processVirusScanMessage|||aeg-sas-key
+post-file-upload|POST|/file/upload||||multipart/form-data|Upload files for a job.

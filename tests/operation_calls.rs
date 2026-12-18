@@ -82,7 +82,7 @@ async fn apis_on_the_apim_key_header_send_that_header_instead() {
     let api = catalog().find_api("event-subscription").unwrap();
     let operation = api.find_operation("GetSubscriptionDetails").unwrap();
     let args = CallArgs {
-        values: values(&[("subscriptionId", "sub-1")]),
+        values: values(&[("subscription-id", "sub-1")]),
         ..CallArgs::default()
     };
     call(&client_for(&server), api, operation, args)
@@ -107,7 +107,7 @@ async fn odata_style_query_parameters_keep_their_dollar_names() {
     let api = catalog().find_api("tax").unwrap();
     let operation = api.find_operation("get-returns").unwrap();
     let args = CallArgs {
-        values: values(&[("$filter", "TaxYear eq 2025"), ("$orderby", "ClientID")]),
+        values: values(&[("filter", "TaxYear eq 2025"), ("orderby", "ClientID")]),
         ..CallArgs::default()
     };
     call(&client_for(&server), api, operation, args)
@@ -134,7 +134,7 @@ async fn binary_download_is_written_to_the_output_file() {
         .find_operation("download-the-document-based-on-document-guid")
         .unwrap();
     let args = CallArgs {
-        values: values(&[("DOCUMENTGUID", "doc-guid")]),
+        values: values(&[("documentguid", "doc-guid")]),
         output: Some(output_path.clone()),
         ..CallArgs::default()
     };
@@ -147,6 +147,40 @@ async fn binary_download_is_written_to_the_output_file() {
         std::fs::read(&output_path).unwrap(),
         [0x25, 0x50, 0x44, 0x46, 0xff]
     );
+}
+
+#[tokio::test]
+async fn unlisted_api_operation_sends_its_declared_header() {
+    let server = MockServer::start().await;
+    Mock::given(method("GET"))
+        .and(path("/workflow/v1/firm/tasktype"))
+        .and(header("X-Tenant-Id", "tenant-1"))
+        .and(header("IntegratorKey", TEST_INTEGRATOR_KEY))
+        .respond_with(ResponseTemplate::new(200).set_body_json(json!([{"taskTypeId": 1}])))
+        .expect(1)
+        .mount(&server)
+        .await;
+
+    let api = catalog().find_api("workflow-integration").unwrap();
+    let operation = api.find_operation("get-v1-firm-tasktype").unwrap();
+    let args = CallArgs {
+        values: values(&[("x-tenant-id", "tenant-1")]),
+        ..CallArgs::default()
+    };
+    let result = call(&client_for(&server), api, operation, args)
+        .await
+        .unwrap();
+    assert_eq!(result, json!([{"taskTypeId": 1}]));
+}
+
+#[tokio::test]
+async fn missing_required_header_fails_before_any_request() {
+    let server = MockServer::start().await;
+    let api = catalog().find_api("workflow-integration").unwrap();
+    let operation = api.find_operation("get-v1-firm-tasktype").unwrap();
+    let result = call(&client_for(&server), api, operation, CallArgs::default()).await;
+    assert!(matches!(result, Err(CliError::Usage(_))));
+    assert!(server.received_requests().await.unwrap().is_empty());
 }
 
 #[tokio::test]

@@ -23,8 +23,9 @@ fn stdout_json(command: &mut Command) -> serde_json::Result<Value> {
 #[test]
 fn api_list_prints_the_whole_catalog_as_json() {
     let listing = stdout_json(cli().args(["api", "list"])).unwrap();
-    assert_eq!(listing["apiCount"], 32);
-    assert_eq!(listing["operationCount"], 585);
+    assert_eq!(listing["apiCount"], 64);
+    assert_eq!(listing["listedApiCount"], 32);
+    assert_eq!(listing["operationCount"], 1363);
 }
 
 #[test]
@@ -56,6 +57,8 @@ fn help_lists_every_api_as_a_subcommand() {
         "time-capture",
         "workflow-task",
         "audit-engagement-v2",
+        "time-capture-transactions",
+        "practice-invoicing",
     ] {
         assert!(help.contains(&format!("\n  {api} ")), "missing {api}");
     }

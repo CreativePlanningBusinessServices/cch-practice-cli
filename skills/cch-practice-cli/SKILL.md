@@ -1,12 +1,13 @@
 ---
 name: cch-practice-cli
-description: Use when a task needs CCH Axcess data or actions from the command line — Practice time entries, billing and open invoices, service codes, clients, client contacts and notes, staff, firm setup lists, Workstream projects, Workflow tasks, Document files, tax returns and e-file status, or any other CCH Axcess API call. Covers finding the right operation among the 585 published ones, bootstrapping an account, request-body recipes, and triaging errors by exit code.
+description: Use when a task needs CCH Axcess data or actions from the command line — Practice time entries, billing and open invoices, service codes, clients, client contacts and notes, staff, firm setup lists, Workstream projects, Workflow tasks, Document files, tax returns and e-file status, or any other CCH Axcess API call. Covers finding the right operation among the 1,363 catalogued ones, bootstrapping an account, request-body recipes, and triaging errors by exit code.
 ---
 
 # cch-practice-cli
 
-Single-binary CLI for the CCH Axcess APIs published at
-https://developers.cchaxcess.com/apis (32 APIs, 585 operations). stdout is always exactly
+Single-binary CLI for the CCH Axcess APIs served by the developer portal at
+https://developers.cchaxcess.com: the 32 listed on its APIs page (585 operations) and 32
+unlisted ones (778 operations). stdout is always exactly
 one JSON value; errors are JSON on stderr. Add `--pretty` for humans.
 
 Every API is a subcommand and every operation is a subcommand of it:
@@ -27,8 +28,8 @@ Discovery needs no account and no network. Do not guess operation names.
 | Request line, parameters, flags, sample body, docs link | `cch-practice-cli api describe <api> <operation>` |
 | A path the catalog does not have | `cch-practice-cli raw <METHOD> <path> ...` |
 
-`api describe` returns `command` (the exact invocation), `pathParameters` and
-`queryParameters` with their `--flag` names, `sampleRequestBody` when the portal
+`api describe` returns `command` (the exact invocation), `pathParameters`,
+`queryParameters` and `headerParameters` with their `--flag` names, `sampleRequestBody` when the portal
 publishes a compact one, and `documentation`, the developer-portal page with the full
 request and response schemas (portal sign-in required).
 
@@ -45,6 +46,20 @@ The APIs, by slug:
 | Events | `event-subscription` (beta), `event-notification` |
 | GraphQL | `audit-engagement-v1`, `audit-engagement-v2` |
 | Rarely needed | `auth-login`, `auth-session` (legacy login), `scan-optimizer-signalr` |
+
+Unlisted APIs (`"listed": false` in `api list`) are served by the portal but not shown on
+its APIs page. Prefer a listed API when one does the job; an unlisted one may refuse the
+firm's key or need a separate entitlement.
+
+| Area | Unlisted APIs |
+| --- | --- |
+| Practice | `time-capture-transactions` (newer time entry REST API), `practice-invoicing`, `practice-workflow`, `practice-internal`, `privileges` (client access) |
+| Firm and staff | `licensing`, `permissions`, `quickstart`, `realm`, `staff-graphql`, `profile` (GraphQL) |
+| Tax | `tax-prep` (calc sessions), `tax-k1`, `tax-forms-usage`, `bbt-tax-prep`, `bbt-return-manager`, `bbt-return-dashboard`, `bbt-pcs-tool` |
+| iQ | `iq-event-manager`, `iq-internal` |
+| Workflow | `workflow-integration`, `workflow-migration` |
+| Scanning | `scan-optimizer`, `scan-optimizer-v2`, `scan-optimizer-signalr-hub`, `scan-optimizer-signalr-negotiate`, `virus-scan` |
+| Other | `publisher`, `nextgen-data-access`, `wksupport`, `platform-demo`, `platform-demo-secondary` |
 
 Operation names are the portal's own, kebab-cased, so they are long
 (`gets-the-list-of-client-emails-based-on-the-client-id`). The portal spelling works too
@@ -128,6 +143,11 @@ check whether it took effect before sending it again.
   the `method` in `api describe`, not the name.
 - A path parameter such as `--clientguid` is required even when the portal does not
   mark it so.
+- A parameter named like a shared flag is prefixed with its kind: `--path-account`,
+  `--query-version`. Take flag names from `api describe`, not from the parameter name.
+- Unlisted APIs whose operations the portal auto-named use method-and-path names
+  (`get-job-job-id-status` for `GET /Job/{jobId}/status`); find them with
+  `api ops <api> --search <path fragment>`.
 - `data-access` has one operation per data set and version (`wip-request-v1`,
   `wip-request-v2`). List a data set's versions with `api ops data-access --search <name>`.
 - `tax-v1`, `auth-login` and `auth-session` exist for completeness. Use `tax` and the
