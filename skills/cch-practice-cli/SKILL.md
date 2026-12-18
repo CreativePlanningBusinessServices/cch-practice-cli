@@ -102,10 +102,15 @@ with that user's CCH Axcess permissions.
   Filter `Field` and `Operator` are numeric codes; look them up through the operation's
   `documentation` link.
 - **Most operations key on a GUID, not the client id.** Get `ClientGuid` from a client
-  search or `client get-client-based-on-the-client-id --clientid <id>`, then pass it on.
+  search or from the recent-clients list (below), then pass it on.
 - **Open invoices:** `cch-practice-cli billing get-open-invoices --data '{"ClientGuid":"<guid>","PageIndex":1,"PageSize":50}'`.
-- **Time entries:** `cch-practice-cli time-capture retrieves-the-transaction --data @filter.json`;
-  the sample body lists the filters (staff, client, dates, status).
+- **Time entries:** `cch-practice-cli time-capture retrieves-the-transaction --data '{"Dates":["/Date(<ms>-0600)/"]}'`
+  returns one day's entries firm-wide (`<ms>` is that day's midnight UTC plus the offset
+  hours, in milliseconds). The sample body lists the other filters (staff, client,
+  status, paging); every filter is optional.
+- **Start a session with `account test`.** It proves the token and the integrator key in
+  one call and returns the signed-in user's staff record, whose `Guid` is the
+  `StaffGuid` other operations want.
 - **Lookup lists** (offices, departments, client types, service codes): `firm`, `service-code`
   and the `time-capture get-*-lookup` operations.
 - **Paging:** the caller pages with `PageIndex` and `PageSize` in the body (or `--page-index`
@@ -162,6 +167,10 @@ check whether it took effect before sending it again.
 - Unlisted APIs whose operations the portal auto-named use method-and-path names
   (`get-job-job-id-status` for `GET /Job/{jobId}/status`); find them with
   `api ops <api> --search <path fragment>`.
+- Some calls are slow: a few took 15 to 30 seconds in testing. Do not treat a pause as a
+  hang, and do not start the same write twice.
+- A health-check operation answering on an unlisted API shows the key reaches that API,
+  not that its other operations are allowed.
 - `data-access` has one operation per data set and version (`wip-request-v1`,
   `wip-request-v2`). List a data set's versions with `api ops data-access --search <name>`.
 - `tax-v1`, `auth-login` and `auth-session` exist for completeness. Use `tax` and the
