@@ -1,0 +1,4 @@
+@|auth-session|f9aeda893b8e48af9cd7909978bd04ac|Authentication Session and Password||api/SessionService|http|IntegratorKey|sub|Legacy session renewal and password management for firms on the CCH Axcess login method.
+Change-Password|POST|/v1.0/ChangePassword||||j
+Load-Password-Policy|GET|/v1.0/LoadPasswordPolicy
+Renew-the-Authentication-Session|POST|/v1.0/RenewAuthenticationSession||||j

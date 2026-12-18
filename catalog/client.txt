@@ -1,0 +1,43 @@
+@|client|2f630a99611748bb8d02cb7f1299ffe0|Client||api/ClientService|http|IntegratorKey|sub|Clients of every type (individual, corporate, partnership, fiduciary and so on) and their addresses, emails, phones, favorites and responsible staff.
+Creates-Client-Address|POST|/v1.0/Client/Address||||j
+Creates-Client-Email|POST|/v1.0/Client/Email||||j
+Creates-Client-Instant-Messenger|POST|/v1.0/Client/InstantMessenger||||j
+Creates-Client-Phone|POST|/v1.0/Client/Phone||||j
+Creates-Custom-Clients|POST|/v1.0/Client/Custom||||j
+Creates-Employee-Plan-Clients|POST|/v1.0/Client/EmployeePlan||||j
+Creates-Exempt-Organization-Clients|POST|/v1.0/Client/ExemptOrganization||||j
+Creates-Fiduciary-Clients|POST|/v1.0/Client/Fiduciary||||j
+Creates-List-of-Corporate-Clients|POST|/v1.0/Client/Corporate||||j
+Creates-List-of-Individual-Clients|POST|/v1.0/Client/Individual||||j
+Creates-Partnership-Clients|POST|/v1.0/Client/Partnership||||j
+Creates-Sole-Proprietorship-Clients|POST|/v1.0/Client/SoleProprietorship||||j
+Get-Client-based-on-the-Client-Id|GET|/v1.0/Client/{CLIENTID}|CLIENTID*
+Get-Client-based-on-the-Client-Id-and-Client-Sub-Id|GET|/v1.0/Client?id={id}|id*|subid
+Get-Client-details-based-on-the-Client-Guid|GET|/v1.0/Client/ClientGuid/{CLIENTGUID}|CLIENTGUID*|||j
+Gets-a-List-of-Favorite-Clients|POST|/v1.0/Client/GetFavoriteClients||||j
+Gets-Modle-view-data-for-passed-parameter|GET|/v1.0/Client/RecentClients
+Gets-the-Client-Address-List-based-on-the-Client-Id-and-Sub-Id|GET|/v1.0/Client/{CLIENTID}/{CLIENTSUBID}/AddressList|CLIENTID*,CLIENTSUBID*||||Gets the Client Address List based on the Client Id and Sub Id.
+Gets-the-Client-Address-List-based-on-the-Client-Id|GET|/v1.0/Client/{CLIENTID}/AddressList|CLIENTID*||||Gets the Client Address List based on the Client Id.
+Gets-the-List-of-Client-Emails-based-on-the-Client-Id-and-Sub-Id|GET|/v1.0/Client/{CLIENTID}/{CLIENTSUBID}/EmailList|CLIENTID*,CLIENTSUBID*
+Gets-the-List-of-Client-Emails-based-on-the-Client-Id|GET|/v1.0/Client/{CLIENTID}/EmailList|CLIENTID*||||Gets the List of Client Emails based on the Client Id.
+Gets-the-List-of-Client-Instant-Messengers-based-on-the-Client-Id-and-Sub-Id|GET|/v1.0/Client/{CLIENTID}/{CLIENTSUBID}/InstantMessengerList|CLIENTID*,CLIENTSUBID*
+Gets-the-List-of-Client-Instant-Messengers-based-on-the-Client-Id|GET|/v1.0/Client/{CLIENTID}/InstantMessengerList|CLIENTID*||||Gets the List of Client Instant Messengers based on the Client Id.
+Gets-the-List-of-Client-Phones-based-on-the-Client-Id|GET|/v1.0/Client/{CLIENTID}/PhoneList|CLIENTID*
+Gets-the-List-of-Client-Phones-based-on-the-Client-Id-and-Sub-Id|GET|/v1.0/Client/{CLIENTID}/{CLIENTSUBID}/PhoneList|CLIENTID*,CLIENTSUBID*
+Gets-the-list-of-Responsible-staff|GET|/v1.0/Client/{CLIENTGUID}/ResponsibleStaffs|CLIENTGUID*
+Manage-a-List-of-Favorite-Clients|POST|/v1.0/Client/ManageFavoriteClients||||j
+Manage-responsible-staff-assignments-for-Clients|POST|/v1.0/Client/ManageClientResponsibleStaffAssignments||||j
+Mobile-Client-Search-Clients-based-on-search-parameters|POST|/v1.0/MobileClient?action={action}|action*|||j|Mobile Client - Search Clients based on search parameters
+Search-Clients-based-on-search-parameters|POST|/v1.0/Client?action={action}|action*|||j
+Updates-Client-Address|PUT|/v1.0/Client/Address||||j
+Updates-Client-Email|PUT|/v1.0/Client/Email||||j
+Updates-Client-Instant-Messenger|PUT|/v1.0/Client/InstantMessenger||||j
+Updates-Client-Phone|PUT|/v1.0/Client/Phone||||j
+Updates-Custom-Clients|PUT|/v1.0/Client/Custom||||j
+Updates-Employee-Plan-Clients|PUT|/v1.0/Client/EmployeePlan||||j
+Updates-Exempt-Organization-Clients|PUT|/v1.0/Client/ExemptOrganization||||j
+Updates-Fiduciary-Clients|PUT|/v1.0/Client/Fiduciary||||j
+Updates-List-of-Corporate-Clients|PUT|/v1.0/Client/Corporate||||j
+Updates-List-of-Individual-Clients|PUT|/v1.0/Client/Individual||||j
+Updates-Partnership-Clients|PUT|/v1.0/Client/Partnership||||j
+Updates-Sole-Proprietorship-Clients|PUT|/v1.0/Client/SoleProprietorship||||j

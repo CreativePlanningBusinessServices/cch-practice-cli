@@ -1,0 +1,12 @@
+@|service-code|Practice-Service-Code-Structure|Practice Service Code Structure||practice/servicecode|http|IntegratorKey|sub|Practice service code structure: categories, subcategories, service codes, and the bill rate, tax rate and service class lookups.
+AddCategory|POST|/api/v1.0/CategoryAndSubCategory/AddCategory||||j
+AddServiceCode|POST|/api/v1.0/ServiceCode/AddServiceCode||||j
+AddSubCategory|POST|/api/v1.0/CategoryAndSubCategory/AddSubCategory||||j
+GetAllCategoryByFirmGuid|GET|/api/v1.0/CategoryAndSubCategory/GetAllCategoryByFirmGuid
+GetBillRates|GET|/api/v1.0/ServiceCode/GetBillRates
+GetServiceClass|GET|/api/v1.0/ServiceCode/GetServiceClass
+GetServiceCodes|GET|/api/v1.0/ServiceCode/GetServiceCodes
+GetTaxRates|GET|/api/v1.0/ServiceCode/GetTaxRates
+UpdateCategory|PUT|/api/v1.0/CategoryAndSubCategory/UpdateCategory||||j
+UpdateServiceCode|PUT|/api/v1.0/ServiceCode/UpdateServiceCode||||j
+UpdateSubCategory|PUT|/api/v1.0/CategoryAndSubCategory/UpdateSubCategory||||j

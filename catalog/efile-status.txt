@@ -1,0 +1,9 @@
+@|efile-status|3fa06172a9344ca49c5e68b86a8322e4|Tax Return eFile Status||api/ElfStatusService|http|IntegratorKey|sub|Electronic filing status of tax returns: status changes by account, client or return, plus history, rejections and schema errors.
+Gets-the-Elf-Return-History-Details|GET|/v1.0/ElfStatus/History?ReturnId={ReturnId}|ReturnId*||||Gets the Elf return history details based on the return Id
+Gets-the-Elf-Return-Rejection-Details|GET|/v1.0/ElfStatus/Reject?ReturnId={ReturnId}|ReturnId*||||Gets the Elf return rejection details based on the return Id
+Gets-the-Elf-Return-SchemaError-Details|GET|/v1.0/ElfStatus/SchemaError?ReturnId={ReturnId}|ReturnId*||||Gets the Elf return schema error details based on the return Id
+Gets-the-Elf-Status-based-on-list-of-Clients|POST|/v1.0/ElfStatus/Client||||j|Gets the Elf status based on list of clients
+Gets-the-Elf-Status-based-on-list-of-Returns|POST|/v1.0/ElfStatus/Return||||j|Gets the Elf status based on list of returns
+Gets-the-Elf-Status-based-on-one-Account|POST|/v1.0/ElfStatus/Account||||j|Gets the Elf status based on one account
+Gets-the-Elf-Status-based-on-the-Client-Id|GET|/v1.0/ElfStatus/Client?id={id}|id*||||Gets the Elf status based on the client Id
+Gets-the-Elf-Status-based-on-the-Return-Id|GET|/v1.0/ElfStatus/Return?id={id}|id*||||Gets the Elf status based on the return Id

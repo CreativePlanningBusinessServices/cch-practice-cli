@@ -1,0 +1,6 @@
+@|client-note|aec255e103f441b4a77c21922ca747ec|Client Note||api/ClientNoteService|http|IntegratorKey|sub|Free-text notes attached to a client: list, read, create, update and delete.
+Create-Client-notes|POST|/v1.0/ClientNote||||j
+Deletes-the-client-note-details|DELETE|/v1.0/DeleteClientNote||||j
+Get-the-client-note-details|GET|/v1.0/ClientNoteDetail/{CLIENTNOTEGUID}|CLIENTNOTEGUID
+Gets-the-client-note-details-based-on-the-Client-Guid|GET|/v1.0/ClientNote/{CLIENTGUID}|CLIENTGUID
+Update-the-client-note-details|PUT|/v1.0/ClientNote||||j

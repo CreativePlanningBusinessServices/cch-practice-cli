@@ -1,0 +1,18 @@
+@|tax-v1|baaf56ceedbf485ebe3d6560477af254|Tax Services V1 (Deprecated)||api/TaxService|http|IntegratorKey|sub|DEPRECATED first version of the tax API; use `tax` for new work. Return lists, lookups, and import or export of return data.
+Download-tax-return-data-to-xml|GET|/v1.0/DownloadTaxReturnDataXml/{batchGuid}|batchGuid*
+Export-tax-data-to-file|GET|/v1.0/ExportTaxData/{batchGuid}|batchGuid*
+Export-tax-return-data-async|POST|/v1.0/ExportTaxReturnDataAsync||||J|Export tax return data
+Export-tax-return-data-sync|POST|/v1.0/ExportTaxReturnDataSync||||J
+Export-tax-return-data-xml-async|POST|/v1.0/ExportTaxReturnDataXmlAsync||||J
+Get-Batch-Detail|GET|/v1.0/GetBatchDetail/{batchGuid}|batchGuid*
+Get-Batch-Item-Log|GET|/v1.0/GetBatchItemLog/{batchItemGuid}|batchItemGuid*
+Get-licensed-tax-years|GET|/v1.0/LicensedTaxYears
+Get-Offices-and-its-business-units|GET|/v1.0/Offices
+Get-return-configurations|GET|/v1.0/ReturnConfigurations
+Get-Return-groups|GET|/v1.0/ReturnGroups
+Get-return-templates|POST|/v1.0/GetReturnTemplates||||J|Get Return Templates
+Get-returns|POST|/v1.0/GetReturns||||J|Get Returns
+Get-Signers|GET|/v1.0/Signers
+Import-Tax-Return-Data-Async|POST|/v1.0/ImportTaxReturnDataAsync||||J
+Import-Tax-Return-Data-Sync|POST|/v1.0/ImportTaxReturnDataSync||||J
+Import-Tax-Return-Data-XML-Async|POST|/v1.0/ImportTaxReturnDataXmlAsync||||multipart/form-data

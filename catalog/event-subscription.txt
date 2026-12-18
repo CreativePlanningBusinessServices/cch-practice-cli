@@ -1,0 +1,7 @@
+@|event-subscription|Event Subscription Management API|Event Subscription Management API (BETA)||eventSubscriptions|http|Ocp-Apim-Subscription-Key|sub|BETA webhook subscriptions: discover the available events, then create, read, update or delete subscriptions.
+post-v1-subscription|POST|/v1/subscription||||J|Create subscriptions for specific events you want to be notified about
+DeleteSubscription|DELETE|/v1/subscription/{subscriptionId}|subscriptionId*||||Delete your existing subscription.
+GetSubscriptionDetails|GET|/v1/subscription/{subscriptionId}|subscriptionId*||||Fetch details of a particular subscription
+get-v1-discover-events|GET|/v1/discover/events|||||Fetch details of all the events which you can subscribe.
+get-v1-subscription|GET|/v1/subscription|||||Fetch details of all the subscriptions you have created
+UpdateSubscription|PUT|/v1/subscription/{subscriptionId}|subscriptionId*|||J|Update your existing subscription.

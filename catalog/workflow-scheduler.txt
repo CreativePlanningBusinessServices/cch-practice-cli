@@ -1,0 +1,6 @@
+@|workflow-scheduler|workflow-scheduler-service|Workflow Scheduler Services||workflow/scheduler|http|IntegratorKey|sub|Workflow scheduler: job codes and task or non-task bookings.
+post-v1-bookings|POST|/v1/Bookings||||J|Create Task/Non-Task based booking
+delete-v1-bookings-bookingid|DELETE|/v1/Bookings/{bookingId}|bookingId*:integer||||Delete Task/Non-Task based booking
+put-v1-bookings-bookingid|PUT|/v1/Bookings/{bookingId}|bookingId*:integer|||J|Update Task/NonTask based booking
+get-v1-jobcodes|GET|/v1/Jobcodes|||||User can get List of available Job codes for Firm
+get-v1-bookings|GET|/v1/Bookings||taskId:integer,bookingStartDate,bookingEndDate,resourceId,pageIndex:integer,pageCount:integer|||User can search for Bookings based on either TaskId or ResourceId for a specific date range using Start Date and End Date. The maximum date range allowed is 90 days.

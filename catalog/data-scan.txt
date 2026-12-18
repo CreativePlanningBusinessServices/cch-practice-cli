@@ -1,0 +1,5 @@
+@|data-scan|tax-datascan-v1|Data Scan||tax/datascan/v1|http|IntegratorKey|sub|DataScan: list the defined scans, submit a scan request, poll its status and download its report.
+get-download-report|GET|/Report/{requestId}|requestId*||||Download scan request's report.
+get-scans|GET|/Scans||searchText,searchType,lastModifiedBy,taxYear:integer,pageSize:integer,pageNumber:integer,sortColumn,sortOrder|||Get list of available scans
+get-scan-request-status|GET|/ScanRequest/{requestId}|requestId*||||Get the status of the specified scan request
+post-submit-scan-request|POST|/ScanRequest||||J|Submit a scan request for a specific scan.

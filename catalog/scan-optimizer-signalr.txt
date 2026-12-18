@@ -1,0 +1,5 @@
+@|scan-optimizer-signalr|AxcessScanOptimizerSignalRWebSocketApi|WK Axcess Scan Optimizer SignalR WebSocket Proxy||scanoptimizer/signalr-ws|http|Ocp-Apim-Subscription-Key|nosub|SignalR transport endpoints for Axcess Scan Optimizer (poll, send, abort), all at the API root.
+SignalR_ClientDelete|DELETE|/|||||SignalR client poll abort
+SignalR_ClientGet|GET|/|||||SignalR client poll or server-sent events
+SignalR_ClientPreflight|OPTIONS|/|||||SignalR client preflight
+SignalR_ClientPost|POST|/|||||SignalR client send

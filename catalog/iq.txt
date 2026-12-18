@@ -1,0 +1,12 @@
+@|iq|ef6ea6b5e2ea40a09c8d3503f65eb89b|iQ||oipiqapi/oipiq/api/v2.0|http|IntegratorKey|sub|CCH Axcess iQ: event landing pages (ELPs) and the clients each event affects.
+Get-a-list-of-affected-clients-for-an-Event|POST|/Clients/query||||j
+Get-a-list-of-ELPs|POST|/Elps/query||||j
+Get-a-list-of-Offices|GET|/Offices
+Get-a-list-of-positions|GET|/Positions
+Get-a-list-of-Signers|GET|/Signers
+Get-a-list-of-StaffAssignments|GET|/StaffAssignments
+Get-details-for-an-ELP|GET|/Elps/{elpId}|elpId*
+Get-details-of-a-position-based-on-the-position-Id|GET|/Positions/{positionId}|positionId*:integer
+Get-details-of-a-staff-assignment-based-on-the-staff-assignment-Id|GET|/StaffAssignments/{staffAssignmentId}|staffAssignmentId*:integer
+Get-elp-sevents-for-certain-client|POST|/ClientElps/{clientGuid}|clientGuid*|||j|Get elps/events for certain client
+Get-number-of-affected-clients-for-an-Event|POST|/Clients/count||||j

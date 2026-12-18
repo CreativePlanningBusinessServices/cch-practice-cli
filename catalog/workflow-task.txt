@@ -1,0 +1,58 @@
+@|workflow-task|workflow-task-service|Workflow Task Services||vnext/Task|http|IntegratorKey|sub|Workflow tasks: search, create, update and move them, with their sign-offs, checklists, deliverables, extensions, issue points, time and linked documents.
+checklistactualtime|POST|/{taskId}/checklist/{checklistId}/actualtime|taskId*:integer,checklistId*:integer|||j|API endpoint to update Checklist Actual time
+checklistbudgettime|POST|/{taskId}/checklist/{checklistId}/budgettime|taskId*:integer,checklistId*:integer|||j|API endpoint to update Checklist Budget time
+eFile|PUT|/{taskId}/deliverable/eFile/{eFileId}|taskId*:integer,eFileId*:integer|||j|API endpoint to update Task eFiling record
+put-taskid-signoff-signoffid|PUT|/{taskId}/signoff/{signOffId}|taskId*:integer,signOffId*:integer|||j|Api for updating task signoff
+post-searchtaskbystatus|POST|/SearchTaskByStatus||||j|Api gets the task's information, based on the task status movement.
+post-taskid-extension|POST|/{taskId}/extension|taskId*:integer||||API to create an extension for a task
+AddTask|POST|/||||j|Api to create Task
+delete-taskid-staffassignment-roleid|DELETE|/{taskId}/staffAssignment/{roleId}|taskId*:integer,roleId*:integer||||API to Delete staff assignment for the Role of task by using task id
+TaskV21AdvancedSearch|POST|/v2.1/Task/search/advanced||||j|API to do advance search on task(s) with multiple filters and combinations returns task information along with externalid for each item in the result.
+get-taskid-statuslist|GET|/{taskId}/statuslist|taskId*:integer||||Api to fetch status details on the task movement.
+get-taskid-assembly|GET|/{taskId}/assembly|taskId*:integer||||API to fetch task assembly for a particular task by using task id
+GetV21TaskDeliverables|GET|/v2.1/Task/{taskId}/deliverables|taskId*:integer||||API to fetch task deliverables (v2.1) for a particular task by using task id. Includes FormFilingCode, FormFilingId, and isDeleted.
+GetTaskDeliverables|GET|/{taskId}/deliverables|taskId*:integer||||API to fetch task deliverables for a particular task by using task id
+GetTask|GET|/{taskId}|taskId*:integer||||API to fetch task details by using internal task id. It is an enhanced version which supports inclusion of custom fields and external ID
+GetV21Task|GET|/v2.1/Task/{taskId}|taskId*:integer||||API to fetch task details by using task id along with Budget Method.
+GetV3TaskDetails|GET|/v3/Task/{taskId}|taskId*:integer||||API to fetch task details by using task id.
+get-taskid-deliverable-efile|GET|/{taskId}/deliverable/eFile|taskId*:integer||||API to fetch task eFiling detail for a particular task by using task id
+get-taskid-engagement|GET|/{taskId}/engagement|taskId*:integer||||API to fetch task engagements detail for a particular task by using task id
+get-taskid-shipping|GET|/{taskId}/shipping|taskId*:integer||||API to fetch task shipping detail for a particular task by using task id
+get-taskid-signoff|GET|/{taskId}/signoff|taskId*:integer||||API to fetch task signoff detail for a particular task by using task id
+GetTaskExtension|GET|/{taskId}/extension|taskId*:integer||||API to get extensions by using task Id
+GetV21TaskExtension|GET|/v2.1/Task/{taskId}/extension|taskId*:integer||||API to get extensions by using task Id
+post-taskid-searchtaskbymovingstatus|POST|/{taskId}/SearchTaskByMovingStatus|taskId*:integer|||j|Api to get task's status history.
+MoveTask|POST|/MoveTask/{taskId}|taskId*:integer|||j|API to move task
+post-search|POST|/search||||j|API to search task(s)
+post-v2-1-task-search|POST|/v2.1/Task/search||||j|API to search task(s)
+TaskSearchV2-2|POST|/v2.2/Task/search||||j|API to search task(s)
+UpdateTask|PUT|/{taskId}|taskId*:integer|||j|API to update task
+AddChecklist|POST|/{taskId}/checklist|taskId*:integer|||j|Create checklist for certain Task
+AddIssuepoint|POST|/{taskId}/issuepoints|taskId*:integer|||j|Create Issue Point for certain Task
+Addv21Issuepoint|POST|/v2.1/Task/{taskId}/issuepoints|taskId*:integer|||j|Create Issue Point for certain Task
+get-taskid-staffbudget|GET|/{taskId}/staffBudget|taskId*:integer||||get all the staff budget details by task id
+get-v2-1-task-taskid-checklist|GET|/v2.1/Task/{taskId}/checklist|taskId*:integer||||Get collection of checklist along with Budget for certain Task
+GetCheckListCollectionForTask|GET|/{taskId}/checklist|taskId*:integer||||Get collection of checklist for certain Task
+GetDocumentCollectionForTask|GET|/{taskId}/documentlink|taskId*:integer||||Get collection of linked documents for certain task
+GetIssuepointCollectionForTask|GET|/{taskId}/issuepoints|taskId*:integer||||Get collection of message/issuepoint for certain Task
+Getv21IssuepointCollectionForTask|GET|/v2.1/Task/{taskId}/issuepoints|taskId*:integer||||Get collection of message/issuepoint for certain Task
+GetCheckListForTask|GET|/{taskId}/checklist/{checklistId}|taskId*:integer,checklistId*:integer||||Get single checklist for certain Task
+GetSingleTaskDocument|GET|/{taskId}/documentlink/{documentId}|taskId*:integer,documentId*:integer||||Get single linked document for certain task
+GetIssuepointForTask|GET|/{taskId}/issuepoints/{pointsId}|taskId*:integer,pointsId*:integer||||Get single message/issuepoint for certain Task
+Getv21IssuepointForTask|GET|/v2.1/Task/{taskId}/issuepoints/{pointsId}|taskId*:integer,pointsId*:integer||||Get single message/issuepoint for certain Task
+AddTaskDocument|POST|/{taskId}/documentlink|taskId*:integer|||j|Link document for existing task
+DeleteTaskDeliverable|DELETE|/{taskId}/deliverables/{deliverableId}|taskId*:integer,deliverableId*:integer||||Soft delete deliverable for existing task
+CreateTaskDeliverable|POST|/{taskId}/deliverable/create|taskId*:integer|||j|DEPRECATED: create task deliverable; use the latest version of this API
+post-search-advanced|POST|/search/advanced||||j|DEPRECATED: advanced task search; use the latest version of this API
+put-movetask-taskid|PUT|/MoveTask/{taskId}|taskId*:integer|||j|DEPRECATED: move task; use the latest version of this API
+put-taskid-actualtime|PUT|/{taskId}/actualtime|taskId*:integer|||j|DEPRECATED: update actual time; use the latest version of this API
+put-taskid-budgettime|PUT|/{taskId}/budgettime|taskId*:integer|||j|DEPRECATED: update budget time; use the latest version of this API
+CreateAllDeliverable|POST|/{taskId}/deliverables|taskId*:integer|||j|Unified endpoint for creating a deliverable on a task.
+post-taskid-actualtime|POST|/{taskId}/actualtime|taskId*:integer|||j|Update Actual time for existing task
+put-taskid-actualtime-role|PUT|/{taskId}/actualtime/{role}|taskId*:integer,role*|||j|Update Actual time for existing task
+post-taskid-budgettime|POST|/{taskId}/budgettime|taskId*:integer|||j|Update Budget time for existing task
+put-taskid-budgettime-role|PUT|/{taskId}/budgettime/{role}|taskId*:integer,role*|||j|Update Budget time for existing task
+Patchchecklist|PATCH|/{taskId}/checklist/{checklistId}|taskId*:integer,checklistId*:integer|||j|Update checklist for certain Task
+PatchTaskExtension|PATCH|/{taskId}/extension/{extensionId}|taskId*:integer,extensionId*:integer|||j|Update extension for certain Task
+UpdateIssuepoint|PATCH|/{taskId}/issuepoints/{pointsId}|taskId*:integer,pointsId*:integer|||j|Update Issue Point for certain Task
+Updatev21Issuepoint|PATCH|/v2.1/Task/{taskId}/issuepoints/{pointsId}|taskId*:integer,pointsId*:integer|||j|Update Issue Point for certain Task

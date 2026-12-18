@@ -1,0 +1,21 @@
+@|time-capture|731fbf3573e4417b8683b6d46c1edd6e|Practice Time Capture||api/TimeCaptureService|http|IntegratorKey|sub|Practice time entry: save, retrieve, delete and change the status of time transactions and CPE credits, with the client, project, service code and workstep lookups.
+Calculates-the-adjusted-rate-and-amount|POST|/v1.0/TimeCapture/CalculateAdjustedRateAndAmount||||j
+Creates-CPECourseCredit|POST|/v1.0/TimeCapture/CreateCPECourseCredit||||j
+Deletes-the-transaction|POST|/v1.0/TimeCapture/DeleteTransaction||||j
+Get-client-details|GET|/v1.0/TimeCapture/GetClientDetail/clientGuid?id={CLIENTGUID}|CLIENTGUID
+Get-Client-Lookup|POST|/v1.0/TimeCapture/GetClientLookup||||j
+Get-CPE-category-for-logged-in-firm|GET|/v1.0/TimeCapture/GetAllCPECategory
+Get-CPE-Jurisdiction|GET|/v1.0/TimeCapture/GetCPEJurisdiction?Guid={STAFFGUID}|STAFFGUID
+Get-CPE-type-for-logged-in-firm|GET|/v1.0/TimeCapture/GetAllCPEType
+Get-Project-Lookup|POST|/v1.0/TimeCapture/GetProjectLookUp||||j
+Get-Reason-Code-Lookup|POST|/v1.0/TimeCapture/GetReasonCodeLookUp||||j
+Get-Service-Code-Lookup|POST|/v1.0/TimeCapture/GetServiceCodeLookup||||j
+Get-TimeCapture-CustomFields|GET|/v1.0/TimeCapture/GetTimeCaptureCustomFields
+Get-TimeCapture-User-settings|GET|/v1.0/TimeCapture/GetTimeCaptureUserSettings
+Get-Work-Location-Lookup|GET|/v1.0/TimeCapture/GetWorkLocationLookup?includeNoSel={INCLUDENOSELECTION}|INCLUDENOSELECTION
+Get-Workstep-LookUp|POST|/v1.0/TimeCapture/GetWorkstepLookUp||||j
+Retrieves-CPECourseCredit|POST|/v1.0/TimeCapture/RetrieveCPECourseCredit||||j
+Retrieves-the-transaction|POST|/v1.0/TimeCapture/RetrieveTransaction||||j
+Saves-the-transaction|POST|/v1.0/TimeCapture/SaveTransaction||||j
+Updates-CPECourseCredit|POST|/v1.0/TimeCapture/UpdateCPECourseCredit||||j
+Updates-the-TimeCapture-Status|POST|/v1.0/TimeCapture/UpdateTimeCaptureStatus||||j

@@ -1,0 +1,10 @@
+@|client-contact|1a06ff9715ae40c7b4c41bf858909148|Client Contact||api/ClientContactService|http|IntegratorKey|sub|Contacts that belong to a client organization: search, create, update, and link or unlink them from clients.
+Assign-client-contact|POST|/v1.0/ClientContact/AssignClientContact||||j
+Create-Client-contacts|POST|/v1.0/ClientContact||||j
+Get-linked-clients|GET|/v1.0/ClientContact/GetLinkedClients/{clientContactGuid}|clientContactGuid*
+Gets-the-Assigned-Client-Contacts-based-on-the-Client-Guid|GET|/v1.0/ClientContact/Assigned/{CLIENTGUID}|CLIENTGUID*
+Gets-the-Client-Contact-Assignment-details-based-on-the-Client-Guid|GET|/v1.0/ClientContact/Assignment/{CLIENTGUID}|CLIENTGUID*
+Gets-the-Client-Contact-details-based-on-the-Client-Contact-Guid|GET|/v1.0/ClientContact/{CLIENTCONTACTGUID}|CLIENTCONTACTGUID*
+Gets-the-client-contact-details-based-on-the-Client-Guid|POST|/v1.0/ClientContacts||||j|Search client Contacts
+Unassign-client-contact|DELETE|/v1.0/ClientContact/UnassignClientContact/{clientGuid}/{clientContactGuid}|clientGuid*,clientContactGuid*
+Update-Client-contacts|PUT|/v1.0/ClientContact||||j

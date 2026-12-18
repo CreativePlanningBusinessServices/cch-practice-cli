@@ -1,0 +1,2 @@
+@|client-associate|9fe9e31758324b4f8ac61fc93abdd98f|Client Associate||api/ClientAssociateService|http|IntegratorKey|sub|Read-only lookup of the associates assigned to a client.
+Gets-the-assigned-client-associate-details-based-on-the-Client-Guid|GET|/v1.0/ClientAssociate/{CLIENTGUID}|CLIENTGUID

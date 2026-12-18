@@ -1,6 +1,207 @@
 # cch-practice-cli
 
-Command-line client for the CCH Axcess Practice APIs (https://developers.cchaxcess.com/apis),
-modeled after [netsuite-cli](https://github.com/CreativePlanningBusinessServices/netsuite-cli).
+A single-binary Rust CLI for the CCH Axcess APIs published at
+<https://developers.cchaxcess.com/apis>, built for AI agents and scripting. It covers
+every API listed there (32 APIs, 585 operations), with multi-account OAuth, an offline
+catalog for discovery, and a `raw` escape hatch. stdout is always exactly one JSON value
+(errors are JSON on stderr too), so every command is pipeable to `jq`. Modeled on
+[`netsuite-cli`](https://github.com/CreativePlanningBusinessServices/netsuite-cli).
 
-Work in progress.
+```bash
+cch-practice-cli api search invoice
+cch-practice-cli api describe billing get-open-invoices
+cch-practice-cli billing get-open-invoices --data '{"ClientGuid":"<guid>","PageIndex":1,"PageSize":50}'
+```
+
+## Install
+
+**Release zip:** download the archive for your platform from the
+[latest release](../../releases/latest), unzip, and put `cch-practice-cli` on your
+`PATH`. Prebuilt for `aarch64-apple-darwin`, `x86_64-apple-darwin` and
+`x86_64-pc-windows-msvc`.
+
+**From source:**
+
+```bash
+cargo install --path .
+```
+
+Credentials live in the OS keychain (macOS Keychain, Windows Credential Manager). Linux
+has no keyring backend wired up, so it is supported for CI only.
+
+## Bootstrap (once per machine)
+
+You need three things from CCH Axcess, plus a login:
+
+| Value | Where it comes from |
+| --- | --- |
+| Client id and client secret | The OAuth client application your firm registered in CCH Axcess |
+| Redirect URI | The redirect URI registered on that client application, character for character |
+| Integrator key | Your firm's subscription key from the [developer portal](https://developers.cchaxcess.com) |
+
+```bash
+cch-practice-cli account add prod --client-id <clientId> --redirect-uri <redirectUri>
+cch-practice-cli account test
+```
+
+`account add` prompts for the client secret and the integrator key (or reads
+`CCH_PRACTICE_CLI_CLIENT_SECRET` and `CCH_PRACTICE_CLI_INTEGRATOR_KEY`); they are never
+command-line flags. It then opens the CCH Axcess login page and exchanges the resulting
+authorization code for tokens:
+
+- When the redirect URI points at this machine (`localhost`, `127.0.0.1` or
+  `redirect.localtest.me`, over `http` or `https`), the CLI listens on that port and
+  finishes on its own. An `https` loopback URI is served with a throwaway self-signed
+  certificate, so the browser shows a warning you have to click through.
+- For any other redirect URI, or with `--paste`, the browser ends up on that URI (the
+  page may fail to load). Copy the full URL from the address bar and paste it into the
+  terminal.
+
+`--scope` overrides the requested scopes. The default is
+`openid offline_access IDInfo CCHAxcess_Profile CCHAxcess_data_writeaccess`;
+`offline_access` is what yields a refresh token.
+
+The first account added becomes the default. Select another with `--account <alias>` or
+`CCH_PRACTICE_ACCOUNT`, and manage them with `account list`, `account set-default` and
+`account remove`.
+
+### How authentication works
+
+Each request carries two things: an OAuth 2.0 bearer token for the user who logged in,
+and the integrator key in the `IntegratorKey` header (`Ocp-Apim-Subscription-Key` on the
+APIs that use that name instead). The access token is cached in the keychain and renewed
+with the refresh token when it expires. CCH issues a new refresh token on every renewal,
+so the CLI stores the new one each time and serializes renewals across processes with a
+lock file next to the config.
+
+The config file (alias, client id, redirect URI, scopes) holds no secrets. Its location
+can be overridden with `CCH_PRACTICE_CLI_CONFIG`.
+
+## Commands
+
+Every API is a subcommand, and every operation is a subcommand of its API:
+
+```bash
+cch-practice-cli <api> <operation> [--<parameter> <value>]... [--data '<json>']
+```
+
+| Command | Purpose |
+| --- | --- |
+| `api list` | Every API with its operation count |
+| `api ops <api> [--search <text>]` | One API's operations |
+| `api search <text>` | Find operations across all APIs by name, title or path |
+| `api describe <api> <operation>` | Request line, parameters and their flags, body types, sample body, docs link |
+| `<api> <operation> ...` | Call an operation (see `cch-practice-cli <api> --help`) |
+| `<graphql-api> query --query <doc>` | Run a GraphQL document against a GraphQL API |
+| `raw <METHOD> <path>` | Any request to the gateway, for paths outside the catalog |
+| `account add\|list\|set-default\|remove\|test` | Manage stored accounts |
+| `config get\|set` | Persisted settings (`default_account`) |
+| `skill install` | Install the bundled agent skill into your Claude skills directory |
+| `update [--check]` | Self-update from GitHub releases |
+
+Flags shared by every operation:
+
+| Flag | Meaning |
+| --- | --- |
+| `--data <json\|@file\|->` | JSON request body |
+| `--form name=value\|name=@file` | Multipart field (repeatable) |
+| `--body-file <file> [--content-type <type>]` | Send a file verbatim as the body |
+| `--query key=value` | Extra query parameter (repeatable) |
+| `--header 'Name: value'` | Extra request header (repeatable) |
+| `--output <file>` | Write the response body to a file instead of stdout |
+| `--account <alias>` | Use this account instead of the default |
+| `--pretty` | Indent the JSON output |
+
+An operation's own path and query parameters become flags named after them in
+kebab-case (`clientContactGuid` is `--client-contact-guid`, `$filter` is `--filter`).
+
+### The APIs
+
+`cch-practice-cli api list` prints this table as JSON. The full operation list is in
+[docs/api-inventory.md](docs/api-inventory.md).
+
+| API | Operations | Portal name |
+| --- | ---: | --- |
+| `audit-engagement-v1` | GraphQL | Audit Engagement API v1 |
+| `audit-engagement-v2` | GraphQL | Audit Engagement API v2 |
+| `auth-login` | 3 | Authentication Login |
+| `auth-session` | 3 | Authentication Session and Password |
+| `client` | 42 | Client |
+| `client-associate` | 1 | Client Associate |
+| `client-contact` | 9 | Client Contact |
+| `client-note` | 5 | Client Note |
+| `firm` | 64 | Common Firm Configuration |
+| `data-scan` | 4 | Data Scan |
+| `document` | 42 | Document and Portal |
+| `event-subscription` | 6 | Event Subscription Management API (BETA) |
+| `event-notification` | 11 | EventNotificationsManagementAPI |
+| `iq` | 11 | iQ |
+| `notification` | 3 | Notification |
+| `data-access` | 147 | Oip-data-access |
+| `billing` | 2 | Practice Billing and Accounts Receivable |
+| `mailing-list` | 11 | Practice Client Mailing List |
+| `email-invoice` | 2 | Practice Email Invoice Recipient |
+| `service-code` | 11 | Practice Service Code Structure |
+| `time-capture` | 20 | Practice Time Capture |
+| `time-capture-v2` | 5 | Practice Time Capture V2 |
+| `staff` | 27 | Staff |
+| `efile-status` | 8 | Tax Return eFile Status |
+| `tax-v1` | 17 | Tax Services V1 (Deprecated) |
+| `tax` | 38 | Tax Services v2 |
+| `tax-search` | 2 | TaxSearch |
+| `scan-optimizer-signalr` | 4 | WK Axcess Scan Optimizer SignalR WebSocket Proxy |
+| `workflow-firm` | 19 | Workflow Firm Services |
+| `workflow-scheduler` | 5 | Workflow Scheduler Services |
+| `workflow-task` | 57 | Workflow Task Services |
+| `workstream` | 6 | Workstream Projects |
+
+## Exit codes
+
+| Code | `kind` | Meaning |
+| --- | --- | --- |
+| 0 | | Success; the result is on stdout |
+| 1 | `api` | CCH returned an error status (`status`, `message`, raw body in `details`) |
+| 2 | `usage` | Bad invocation or local input; nothing was sent |
+| 3 | `auth` | Missing or rejected credentials; run `account add` again |
+| 4 | `network` | The request could not be sent or the response could not be read |
+
+The older services (`/api/*Service`) answer some rejected requests with HTTP 200 and an
+HTML "Request Error" page. The CLI recognizes that page and reports an `api` error with
+`status: 200` instead of printing the page as a result.
+
+A 401 is retried once with a refreshed token. A 429 is retried after the wait CCH asks
+for. A 5xx is retried with backoff only for `GET`, `HEAD` and `OPTIONS`, so a failed
+write is never silently sent twice.
+
+## The catalog
+
+The operations are not hand-written commands. `catalog/` holds one text file per API,
+one operation per line (name, method, URL template, parameters, body types, title),
+exported from the developer portal on 2026-12-18 and compiled into the binary.
+`catalog/samples.txt` holds the portal's compact sample request bodies; their values are
+placeholders. The file format is documented at the top of `src/catalog.rs`.
+
+To add or correct an operation, edit its line and run `cargo test`: the tests pin every
+API's operation count and check that slugs are unique, URL templates and parameters
+agree, and generated flags do not collide.
+
+## Development
+
+```bash
+cargo test
+cargo fmt --check
+cargo clippy --all-targets -- -D warnings
+```
+
+After editing `catalog/`, regenerate the inventory document with `scripts/inventory.py`
+(a test fails when it is stale).
+
+Tests run against local mock servers and an in-memory secret store; none needs a CCH
+account or touches the real keychain. `CCH_PRACTICE_API_BASE` and
+`CCH_PRACTICE_LOGIN_BASE` redirect the gateway and the login service for local testing.
+
+### Release procedure
+
+1. Bump `version` in `Cargo.toml`, run `cargo build` to refresh `Cargo.lock`, commit.
+2. Tag `vX.Y.Z` and push the tag. The release workflow builds the macOS and Windows
+   archives and attaches them to a GitHub release, which `cch-practice-cli update` reads.

@@ -1,0 +1,12 @@
+@|event-notification|EventNotificationsManagementAPI|EventNotificationsManagementAPI||EventNotification|http|Ocp-Apim-Subscription-Key|sub|Event notification subscriptions keyed by account number, with internal and external variants.
+get-discoverinternalevents|GET|/DiscoverInternalEvents|||||Retrieves all publisher information asynchronously.
+post-internalsubscriptions-createsubscriptions|POST|/InternalSubscriptions/CreateSubscriptions||||J|The CreateSubscriptions API will help you to create subscriptions for specific events and account numbers.
+post-subscriptions|POST|/Subscriptions||||J|The CreateSubscriptions API will help you to create subscriptions for specific events and account numbers.
+delete-internalsubscriptions-deletesubscription|DELETE|/InternalSubscriptions/DeleteSubscription||||J|The DeleteSubscription API will help you to delete your existing subscriptions.
+delete-subscriptions|DELETE|/Subscriptions||||J|The DeleteSubscription API will help you to delete your existing subscriptions.
+get-internalsubscriptions-getallsubscriptions|GET|/InternalSubscriptions/GetAllSubscriptions||accountNumber|||The GetAllSubscriptions API will help you to fetch all the subscriptions specific to the account number.
+get-subscriptions-getallsubscriptions|GET|/Subscriptions/GetAllSubscriptions||accountNumber|||The GetAllSubscriptions API will help you to fetch all the subscriptions specific to the account number.
+get-internalsubscriptions-getsubscriptiondetails|GET|/InternalSubscriptions/GetSubscriptionDetails||subscriptionName,accountNumber|||The GetSubscriptionDetails API will help you to fetch details of a particular subscription.
+get-subscriptions-getsubscriptiondetails|GET|/Subscriptions/GetSubscriptionDetails||subscriptionName,accountNumber|||The GetSubscriptionDetails API will help you to fetch details of a particular subscription.
+put-internalsubscriptions-updatesubscription-subscriptionid|PUT|/InternalSubscriptions/Updatesubscription/{subscriptionId}|subscriptionId*|||J|The UpdateSubscription API will help you to update your existing subscriptions.
+put-subscriptions-subscriptionid|PUT|/Subscriptions/{subscriptionId}|subscriptionId*|||J|The UpdateSubscription API will help you to update your existing subscriptions.
