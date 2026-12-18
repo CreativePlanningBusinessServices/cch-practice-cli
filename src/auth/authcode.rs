@@ -2,8 +2,7 @@ use std::fs::File;
 use std::future::Future;
 use std::path::PathBuf;
 use std::pin::Pin;
-use std::sync::Arc;
-use std::sync::atomic::{AtomicBool, Ordering};
+use std::sync::{Arc, Mutex};
 
 use rand::Rng;
 
@@ -248,9 +247,10 @@ pub struct AuthCodeProvider {
     client_id: String,
     store: Arc<dyn SecretStore>,
     refresh_lock_path: Option<PathBuf>,
-    /// Set when the gateway rejects the current access token, so the next call refreshes even
-    /// if the cached token could not be deleted and still looks valid.
-    refresh_required: AtomicBool,
+    /// The access token the gateway last rejected. A cached token equal to it is never reused,
+    /// even if deleting it from the store failed; a different one, such as a token another
+    /// process has stored since, is.
+    rejected_token: Mutex<Option<String>>,
 }
 
 impl AuthCodeProvider {
@@ -272,16 +272,22 @@ impl AuthCodeProvider {
             client_id,
             store,
             refresh_lock_path,
-            refresh_required: AtomicBool::new(false),
+            rejected_token: Mutex::new(None),
         }
     }
 
     fn cached_access_token(&self) -> Result<Option<String>, CliError> {
+        let rejected = self
+            .rejected_token
+            .lock()
+            .ok()
+            .and_then(|guard| guard.clone());
         Ok(self
             .store
             .get_token(&self.alias)?
             .filter(|cached| cached.is_valid_at(now_epoch()))
-            .map(|cached| cached.access_token))
+            .map(|cached| cached.access_token)
+            .filter(|access_token| rejected.as_deref() != Some(access_token.as_str())))
     }
 
     /// CCH rotates the refresh token on every use, so two CLI processes refreshing at once would
@@ -290,9 +296,7 @@ impl AuthCodeProvider {
     /// refreshed while this one waited.
     async fn refresh_access_token(&self) -> Result<String, CliError> {
         let _lock = self.acquire_refresh_lock();
-        if !self.refresh_required.load(Ordering::SeqCst)
-            && let Some(access_token) = self.cached_access_token()?
-        {
+        if let Some(access_token) = self.cached_access_token()? {
             return Ok(access_token);
         }
 
@@ -345,7 +349,6 @@ impl AuthCodeProvider {
                 expires_at_epoch: now_epoch() + token.expires_in,
             },
         )?;
-        self.refresh_required.store(false, Ordering::SeqCst);
         Ok(token.access_token)
     }
 
@@ -372,9 +375,7 @@ impl TokenProvider for AuthCodeProvider {
         &'life self,
     ) -> Pin<Box<dyn Future<Output = Result<String, CliError>> + Send + 'life>> {
         Box::pin(async move {
-            if !self.refresh_required.load(Ordering::SeqCst)
-                && let Some(access_token) = self.cached_access_token()?
-            {
+            if let Some(access_token) = self.cached_access_token()? {
                 return Ok(access_token);
             }
             self.refresh_access_token().await
@@ -382,7 +383,11 @@ impl TokenProvider for AuthCodeProvider {
     }
 
     fn invalidate(&self) {
-        self.refresh_required.store(true, Ordering::SeqCst);
+        if let Ok(Some(cached)) = self.store.get_token(&self.alias)
+            && let Ok(mut rejected) = self.rejected_token.lock()
+        {
+            *rejected = Some(cached.access_token);
+        }
         let _ = self.store.delete_token(&self.alias);
     }
 }

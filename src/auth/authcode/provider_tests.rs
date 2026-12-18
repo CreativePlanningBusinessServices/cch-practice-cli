@@ -386,3 +386,44 @@ async fn rejected_token_is_refreshed_even_when_the_cached_copy_cannot_be_deleted
     // back to the cache afterwards: the mock's expect(1) fails the test on a second refresh
     assert_eq!(provider.access_token().await.unwrap(), "replacement");
 }
+
+#[tokio::test]
+async fn token_another_process_stored_after_a_rejection_is_reused_without_refreshing() {
+    let server = MockServer::start().await;
+    Mock::given(method("POST"))
+        .and(path("/connect/token"))
+        .respond_with(ResponseTemplate::new(200).set_body_json(serde_json::json!({
+            "access_token": "should-not-be-requested", "expires_in": 3600, "refresh_token": "x",
+        })))
+        .expect(0)
+        .mount(&server)
+        .await;
+
+    let store = store_with_refresh_token(Some("first"));
+    let cache = |access_token: &str| {
+        store
+            .set_token(
+                "prod",
+                &CachedToken {
+                    access_token: access_token.into(),
+                    expires_at_epoch: now_epoch() + 3600,
+                },
+            )
+            .unwrap();
+    };
+    cache("rejected-by-the-gateway");
+    let provider = provider_for(&server, store.clone());
+    assert_eq!(
+        provider.access_token().await.unwrap(),
+        "rejected-by-the-gateway"
+    );
+
+    provider.invalidate();
+    // another CLI process refreshed while this one was waiting for the lock
+    cache("stored-by-another-process");
+
+    assert_eq!(
+        provider.access_token().await.unwrap(),
+        "stored-by-another-process"
+    );
+}
